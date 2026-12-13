@@ -144,7 +144,7 @@ footer b{color:var(--on)}
     </div>
     <div class="overview">
       <div>
-        <p class="eyebrow">Mt. Bachelor / Season overview</p>
+        <p class="eyebrow">Mt. Bachelor / <span id="season-label">Season</span> overview</p>
         <h1 class="display">How much actually ran?</h1>
         <p class="context">We track the lifts, not the marketing. Closed time counts as closed, whatever the reason.</p>
       </div>
@@ -166,7 +166,7 @@ footer b{color:var(--on)}
   <div class="wrap">
     <p class="eyebrow">Lift by lift</p>
     <h2>The season, chair by chair.</h2>
-    <p class="lede"><span>Same mountain. Different numbers.</span> <b id="lift-status"></b></p>
+    <p class="lede"><span id="lift-sub">Same mountain. Different numbers.</span> <b id="lift-status"></b></p>
     <div class="card">
       <ul class="key" aria-label="Bar key"><li><i class="sq s-ran"></i>Ran</li><li><i class="sq s-closed"></i>Closed</li><li><i class="sq s-none"></i>No check</li></ul>
       <ol class="rows" id="rows"></ol>
@@ -179,12 +179,12 @@ footer b{color:var(--on)}
   <div class="wrap">
     <p class="eyebrow">The data feed</p>
     <h2 id="feed-head">Checking lift status&hellip;</h2>
-    <p class="lede">Every 30 minutes from 9:05 AM to 3:05 PM, the site checks Mt. Bachelor's public lift feed on its own. Nobody enters anything.</p>
+    <p class="lede">Every 30 minutes from 9:05 AM to 3:05 PM, the site checks Mt. Bachelor's public lift feed automatically.</p>
     <p class="notice" id="feed-notice" hidden></p>
     <div class="card">
       <dl class="feed-meta">
         <div><dt>Last successful check</dt><dd id="f-last">&nbsp;</dd></div>
-        <div><dt>Next check</dt><dd id="f-next">&nbsp;</dd></div>
+        <div><dt>Next scheduled check</dt><dd id="f-next">&nbsp;</dd></div>
         <div><dt>Source</dt><dd><a href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></dd></div>
       </dl>
       <div class="scroll">
@@ -195,11 +195,12 @@ footer b{color:var(--on)}
       </div>
     </div>
     <ul class="how">
-      <li>Ran means a lift was observed open at a check. Each check stands for the time around it, up to 45 minutes either side.</li>
+      <li>Ran means a lift was observed open at a check. Holds and delays count as closed. Each check stands for the time around it, up to 45 minutes either side.</li>
       <li>Time with no check counts as neither open nor closed. It's left out of the math and shown as a stripe.</li>
       <li>Only lifts with more than 300 ft of vertical are scored. Smaller lifts are listed but not scored.</li>
-      <li>Dec 12 and the morning of Dec 13 come from first-hand reports. Everything from 1:20 PM on Dec 13 comes from automatic checks.</li>
-      <li>Mt. Bachelor's on-site reporters update the lift report by hand. The scheduled hours are the hours they post.</li>
+      <li>A day counts as open when at least one lift was observed open. The season numbers cover open days only.</li>
+      <li>Scheduled hours are the hours Mt. Bachelor posts for each lift. If a lift has no posted hours, we use its last posted hours, or 9 AM to 3:30 PM if it has never posted any.</li>
+      <li id="provenance">Every observation comes from automatic checks.</li>
     </ul>
   </div>
 </section>

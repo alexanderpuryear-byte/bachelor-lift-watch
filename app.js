@@ -36,21 +36,39 @@ const short = (name) => String(name).replace(/ Express$/, '').replace(/ Carpet$/
 const STATUS = { open: ['Open', 's-ran'], closed: ['Closed', 's-closed'], hold: ['On hold', 's-muted'], expected: ['Expected', 's-muted'] };
 
 /* ---------- scoring ---------- */
-function score(days, lifts) {
+function season(days) {
+  const opened = days.filter((d) => Object.values(d.obs || {}).some((o) => o && !o.err && o.lifts && Object.values(o.lifts).includes('open')));
+  const ref = (opened.length ? opened : days).map((d) => d.date).sort().pop();
+  if (!ref) return { days: [], label: 'Season' };
+  const y = +ref.slice(0, 4), start = +ref.slice(5, 7) >= 8 ? y : y - 1;
+  const from = start + '-08-01', to = (start + 1) + '-07-31';
+  return { days: days.filter((d) => d.date >= from && d.date <= to), label: start + '-' + String((start + 1) % 100).padStart(2, '0') + ' season' };
+}
+
+function score(allDays, lifts) {
   const now = pacific();
+  const sz = season(allDays);
+  const days = sz.days;
   const big = lifts.filter((l) => Number(l.vertical) > MIN_VERTICAL_FT);
   const per = {};
   for (const l of big) per[l.id] = { id: l.id, name: short(l.name), vertical: Number(l.vertical), open: 0, seen: 0, sched: 0, days: 0 };
   let open = 0, seen = 0, sched = 0, daysOpen = 0, first = null, last = null, latest = null, attempt = null;
-  for (const d of days.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)))) {
-    const checks = Object.entries(d.obs || {}).map(([k, o]) => ({ key: k, t: mins(k), o: o || {}, lifts: (o && o.lifts) || {}, hours: (o && o.hours) || {} }))
-      .filter((c) => c.t != null).sort((a, b) => a.t - b.t);
-    const good = checks.filter((c) => !c.o.err && Object.keys(c.lifts).length > 0);
-    for (const c of checks) {
+  const reports = []; // days with first-hand reports: { date, all }
+  const parse = (d) => Object.entries(d.obs || {}).map(([k, o]) => ({ key: k, t: mins(k), o: o || {}, lifts: (o && o.lifts) || {}, hours: (o && o.hours) || {} }))
+    .filter((c) => c.t != null).sort((a, b) => a.t - b.t);
+  for (const d of allDays.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)))) {
+    for (const c of parse(d)) {
       const auto = c.o.src === 'api' || c.o.src === 'none';
       if (auto) attempt = { date: d.date, ...c };
       if (auto && !c.o.err && Object.keys(c.lifts).length) latest = { date: d.date, ...c };
     }
+  }
+  for (const d of days.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)))) {
+    const checks = Object.entries(d.obs || {}).map(([k, o]) => ({ key: k, t: mins(k), o: o || {}, lifts: (o && o.lifts) || {}, hours: (o && o.hours) || {} }))
+      .filter((c) => c.t != null).sort((a, b) => a.t - b.t);
+    const good = checks.filter((c) => !c.o.err && Object.keys(c.lifts).length > 0);
+    const firstHand = good.filter((c) => c.o.src === 'report' || c.o.src === 'screenshot').length;
+    if (firstHand) reports.push({ date: d.date, all: firstHand === good.length });
     if (!good.some((c) => Object.values(c.lifts).includes('open'))) continue;
     daysOpen++; first = first || d.date; last = d.date;
     const cap = d.date === now.date ? now.min : 24 * 60; // today counts only up to now
@@ -74,7 +92,8 @@ function score(days, lifts) {
   }
   const rows = Object.values(per).map((p) => ({ ...p, pct: p.seen ? 100 * p.open / p.seen : null }))
     .sort((a, b) => (b.pct || 0) - (a.pct || 0) || b.open - a.open || b.vertical - a.vertical);
-  return { eff: seen ? 100 * open / seen : null, open, seen, sched, daysOpen, first, last, rows, latest, attempt, big, now };
+  const fresh = Boolean(latest && latest.date === now.date && now.min - latest.t <= MAX_GAP);
+  return { eff: seen ? 100 * open / seen : null, open, seen, sched, daysOpen, first, last, rows, latest, attempt, big, now, reports, fresh, label: sz.label };
 }
 
 /* ---------- masthead numbers ---------- */
@@ -85,6 +104,7 @@ function drawHero(s) {
   else e.textContent = pct(s.eff);
   $('s-eff-note').textContent = s.seen ? hrs(s.open) + ' of ' + hrs(s.seen) + ' checked hours, ' + range(s.first, s.last) : 'No lift observations recorded yet.';
   $('s-days').textContent = String(s.daysOpen);
+  $('season-label').textContent = s.label;
   $('s-days-note').textContent = s.first ? 'Since ' + monthDay(s.first) : '';
   $('updated').textContent = s.latest ? 'Last check: ' + day(s.latest.date) + ', ' + clock(s.latest.t) : 'No lift observations recorded yet.';
 }
@@ -136,7 +156,7 @@ function drawMap(s) {
     const color = run ? C.violet : C.coral;
     g.append(svg('line', { x1, y1, x2, y2, stroke: C.white, 'stroke-width': run ? 9.5 : 7, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round' }));
     g.append(svg('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': run ? 6 : 3.5, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round' }));
-    if (run) g.append(svg('line', { x1, y1, x2, y2, class: 'chairs', stroke: C.white, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round' }));
+    if (run && s.fresh) g.append(svg('line', { x1, y1, x2, y2, class: 'chairs', stroke: C.white, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round' }));
     for (const [cx, cy, r] of [[x1, y1, 4.4], [x2, y2, 5.2]]) {
       g.append(svg('circle', { cx, cy, r: r * k, fill: C.white, stroke: color, 'stroke-width': 2.4, 'vector-effect': 'non-scaling-stroke' }));
     }
@@ -173,13 +193,17 @@ function drawMap(s) {
 /* ---------- lift by lift ---------- */
 function drawLifts(s) {
   const rows = s.rows, M = rows.length;
-  const never = rows.filter((r) => r.seen > 0 && r.open === 0);
-  const allRan = rows.length && rows.every((r) => r.seen > 0 && r.open === r.seen);
-  $('lift-status').textContent = allRan
-    ? 'All tracked lifts were observed open throughout their scheduled hours. A thoroughly uneventful result. Wonderful.'
-    : never.length
-      ? never.length + ' of ' + M + " lifts haven't been observed open yet this season."
-      : 'Every lift has been observed open at least once this season.';
+  const notYet = rows.filter((r) => r.open === 0);
+  const checked = rows.filter((r) => r.seen > 0);
+  const allRan = checked.length === M && rows.every((r) => r.open === r.seen);
+  $('lift-sub').hidden = !(checked.length && new Set(rows.map((r) => Math.round(10 * (r.pct || 0)))).size > 1); // only when the numbers differ
+  $('lift-status').textContent = !checked.length
+    ? 'No lift observations recorded yet this season.'
+    : allRan
+      ? 'All tracked lifts were observed open throughout their scheduled hours. A thoroughly uneventful result. Wonderful.'
+      : notYet.length
+        ? notYet.length + ' of ' + M + (notYet.length === 1 ? " lifts hasn't" : " lifts haven't") + ' been observed open this season.'
+        : 'Every lift has been observed open at least once this season.';
   const live = new Set(s.latest && s.latest.date === s.now.date ? Object.keys(s.latest.lifts).filter((k) => s.latest.lifts[k] === 'open') : []);
   const ol = $('rows');
   ol.replaceChildren();
@@ -210,20 +234,33 @@ function drawFeed(s, lifts) {
   const L = s.latest, A = s.attempt, now = s.now;
   const notice = $('feed-notice');
   notice.hidden = true;
-  if (!L) { $('feed-head').textContent = 'No lift observations recorded yet.'; return; }
+  if (!L) {
+    $('feed-head').textContent = 'No lift observations recorded yet.';
+    $('provenance').textContent = 'No observations recorded yet.';
+    return;
+  }
   const open = s.big.filter((l) => L.lifts[l.id] === 'open').length;
-  $('feed-head').textContent = open + ' of ' + s.big.length + ' lifts open at the ' + clock(L.t) + ' check.';
+  const when = L.date === now.date ? clock(L.t) + ' check.' : clock(L.t) + ' check on ' + day(L.date) + '.';
+  $('feed-head').textContent = open + ' of ' + s.big.length + ' lifts open at the ' + when;
   $('f-last').textContent = day(L.date) + ', ' + clock(L.t);
   let next = null;
   for (const m of SLOTS) if (m > now.min) { next = m; break; }
   $('f-next').textContent = next != null ? clock(next) + ' today' : clock(SLOTS[0]) + ' tomorrow';
+  const lastText = 'Last successful check: ' + day(L.date) + ', ' + clock(L.t) + '.';
   if (A && A.o.err && (A.date > L.date || (A.date === L.date && A.t > L.t))) {
-    notice.textContent = 'The lift feed is temporarily unavailable. Last successful check: ' + clock(L.t) + '.';
+    notice.textContent = 'The lift feed is temporarily unavailable. ' + lastText;
     notice.hidden = false;
-  } else if (L.date !== now.date && now.min < SLOTS[0] + 30) {
-    notice.textContent = 'No lift observations recorded yet today. Check back after the scheduled opening.';
+  } else if (L.date !== now.date) {
+    notice.textContent = now.min < SLOTS[0]
+      ? 'No lift observations recorded yet today. Check back after the scheduled opening.'
+      : 'No lift observations recorded yet today. ' + lastText;
     notice.hidden = false;
   }
+  const rep = s.reports;
+  const listDays = (arr) => (arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1]);
+  $('provenance').textContent = rep.length
+    ? 'First-hand reports cover ' + listDays(rep.map((r) => (r.all ? '' : 'part of ') + monthDay(r.date))) + '. Everything else comes from automatic checks.'
+    : 'Every observation comes from automatic checks.';
   const tb = $('feed-rows');
   tb.replaceChildren();
   const scored = (l) => Number(l.vertical) > MIN_VERTICAL_FT;
