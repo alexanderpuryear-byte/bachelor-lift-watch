@@ -19,7 +19,7 @@
 <style>
 :root{
   /* Brand colors */
-  --midnight:#16115E; --violet:#3730AA; --coral:#FF653F; --gold:#FFC85C;
+  --midnight:#16115E; --violet:#3730AA; --coral:#FF653F; --gold:#FFC85C; --green:#36B77E;
   --paper:#F8F7F3; --white:#FFFFFF; --ink:#222039; --muted:#666580; --border:#E3E1EF;
   /* White text on navy, with softer steps for secondary text */
   --on:#FFFFFF; --on-2:rgba(255,255,255,.8); --on-3:rgba(255,255,255,.62);
@@ -39,7 +39,7 @@ h1,h2{margin:0;color:var(--midnight)}
 h2{font:900 clamp(24px,3vw,32px)/1.15 var(--font)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sq{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
-.s-ran{background:var(--violet)} .s-closed{background:var(--coral)} .s-none{background:var(--nocheck)} .s-muted{background:var(--muted)}
+.s-ran{background:var(--violet)} .s-open{background:var(--green)} .s-closed{background:var(--coral)} .s-none{background:var(--nocheck)} .s-muted{background:var(--muted)}
 .key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none;font:700 13px var(--font)}
 .key li{display:inline-flex;align-items:center;gap:8px}
 
@@ -100,7 +100,7 @@ section h2{margin-top:10px}
 .bar .b-ran{background:var(--violet)} .bar .b-closed{background:var(--coral)} .bar .b-none{background:var(--nocheck)}
 .meta{grid-area:meta;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .meta b{color:var(--ink);font-weight:700}
-.pill{display:inline-flex;align-items:center;margin-left:10px;padding:2px 9px;border-radius:999px;background:var(--violet);color:var(--white);font:700 12px/1.6 var(--font);vertical-align:3px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;margin-left:10px;padding:2px 9px;border-radius:999px;background:var(--green);color:var(--midnight);font:700 12px/1.6 var(--font);vertical-align:3px;white-space:nowrap}
 @media (min-width:760px){
   .row{grid-template-columns:2.4rem minmax(0,15rem) minmax(0,1fr) 5rem 11rem;grid-template-areas:"rank name bar pct meta";align-items:center;row-gap:0}
   .meta{text-align:right;white-space:nowrap}
@@ -153,7 +153,7 @@ footer b{color:var(--on)}
         <div class="stat"><span class="stat-num" id="s-days">&nbsp;</span><span class="stat-label">Days open</span><span class="stat-note" id="s-days-note">&nbsp;</span></div>
       </div>
     </div>
-    <div class="status-row"><span id="updated">Checking lift status&hellip;</span><ul class="key"><li><i class="sq s-ran"></i>Open at last check</li><li><i class="sq s-closed"></i>Closed at last check</li></ul></div>
+    <div class="status-row"><span id="updated">Checking lift status&hellip;</span><ul class="key"><li><i class="sq s-open"></i>Open at last check</li><li><i class="sq s-closed"></i>Closed at last check</li></ul></div>
   </div>
   <figure class="mtn" id="mtn" aria-label="Mt. Bachelor seen from the north, with each lift in its real position">
     <svg id="map" viewBox="0 280 2400 1156" role="img" aria-labelledby="map-title"><title id="map-title">Mt. Bachelor's lifts at the last check</title></svg>

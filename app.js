@@ -7,7 +7,7 @@ const MIN_VERTICAL_FT = 300; // only lifts with more vertical than this are scor
 const MAX_GAP = 45;          // a check stands for at most 45 minutes either side
 const SLOTS = [];            // check times, minutes after midnight: 9:05 AM to 3:05 PM
 for (let m = 9 * 60 + 5; m <= 15 * 60 + 5; m += 30) SLOTS.push(m);
-const C = { violet: '#3730AA', coral: '#FF653F', white: '#FFFFFF', midnight: '#16115E' };
+const C = { violet: '#3730AA', green: '#36B77E', coral: '#FF653F', white: '#FFFFFF', midnight: '#16115E' };
 
 /* ---------- helpers ---------- */
 const $ = (id) => document.getElementById(id);
@@ -33,7 +33,7 @@ const pacific = () => {
 const pct = (v) => (v == null ? 'No data' : (Math.round(v * 10) / 10).toFixed(Math.abs(v - Math.round(v)) < 0.05 ? 0 : 1) + '%');
 const hrs = (m) => { const h = Math.round(m / 6) / 10; return (Number.isInteger(h) ? String(h) : h.toFixed(1)); };
 const short = (name) => String(name).replace(/ Express$/, '').replace(/ Carpet$/, '');
-const STATUS = { open: ['Open', 's-ran'], closed: ['Closed', 's-closed'], hold: ['On hold', 's-muted'], expected: ['Expected', 's-muted'] };
+const STATUS = { open: ['Open', 's-open'], closed: ['Closed', 's-closed'], hold: ['On hold', 's-muted'], expected: ['Expected', 's-muted'] };
 
 /* ---------- scoring ---------- */
 function season(days) {
@@ -153,7 +153,7 @@ function drawMap(s) {
     }
     const st = status[id];
     const run = st === 'open';
-    const color = run ? C.violet : C.coral;
+    const color = run ? C.green : C.coral;
     g.append(svg('line', { x1, y1, x2, y2, stroke: C.white, 'stroke-width': run ? 9.5 : 7, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round' }));
     g.append(svg('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': run ? 6 : 3.5, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round' }));
     if (run && s.fresh) g.append(svg('line', { x1, y1, x2, y2, class: 'chairs', stroke: C.white, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round' }));
