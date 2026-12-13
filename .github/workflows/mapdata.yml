@@ -47,19 +47,27 @@ jobs:
           print(len(got), 'tiles')
           PY
       - name: OpenStreetMap lifts, runs, roads, buildings and land cover
+        continue-on-error: true
         run: |
           B='43.950,-121.760,44.012,-121.620'
           Q="[out:json][timeout:120];(way[\"aerialway\"]($B);way[\"piste:type\"]($B);relation[\"piste:type\"]($B);way[\"building\"]($B);way[\"amenity\"=\"parking\"]($B);way[\"highway\"]($B);way[\"natural\"]($B);way[\"landuse\"]($B);node[\"natural\"=\"peak\"]($B);node[\"aerialway\"]($B););out body;>;out skel qt;"
-          for url in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter; do
-            if curl -sS --fail -m 150 -A "BachelorLiftWatch/1.0 (map picture)" --data-urlencode "data=$Q" "$url" -o mapdata/osm.json; then echo "got OSM from $url"; break; fi
-            sleep 5
+          ok=0
+          for url in https://overpass.private.coffee/api/interpreter https://overpass.kumi.systems/api/interpreter https://overpass-api.de/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter; do
+            curl -sS -m 150 -A "BachelorLiftWatch/1.0 (map picture)" --data-urlencode "data=$Q" "$url" -o /tmp/osm.json || true
+            if python3 -c "import json,sys;d=json.load(open('/tmp/osm.json'));sys.exit(0 if len(d.get('elements',[]))>50 else 1)" 2>/dev/null; then
+              cp /tmp/osm.json mapdata/osm.json; echo "got OSM from $url"; ok=1; break
+            else
+              echo "bad answer from $url:"; head -c 400 /tmp/osm.json; echo
+            fi
+            sleep 3
           done
+          # The main OpenStreetMap API as a backup: everything in the box, as XML.
+          curl -sS -m 150 -A "BachelorLiftWatch/1.0 (map picture)" "https://api.openstreetmap.org/api/0.6/map?bbox=-121.760,43.950,-121.620,44.012" -o mapdata/osm.xml || true
           ls -la mapdata
-          python3 -c "import json;d=json.load(open('mapdata/osm.json'));print(len(d['elements']),'elements')"
       - name: Commit
         run: |
           git config user.name "lift-watch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add mapdata
-          git commit -m "Map data"
+          git commit -m "Map data" || true
           git push
