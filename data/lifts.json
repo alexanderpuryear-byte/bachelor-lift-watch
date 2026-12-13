@@ -1,0 +1,130 @@
+[
+ {
+  "id": "alpenglow",
+  "name": "Alpenglow",
+  "type": "Triple",
+  "vertical": 171,
+  "open": "09:00",
+  "close": "15:30",
+  "wind_limit_mph": 55
+ },
+ {
+  "id": "chipmunk",
+  "name": "Chipmunk Carpet",
+  "type": "Carpet",
+  "vertical": 0,
+  "open": "09:00",
+  "close": "15:30",
+  "wind_limit_mph": 60,
+  "note": "Ski & Ride School only"
+ },
+ {
+  "id": "cloudchaser",
+  "name": "Cloudchaser",
+  "type": "Quad",
+  "vertical": 1448,
+  "open": "09:00",
+  "close": "15:30",
+  "wind_limit_mph": 45
+ },
+ {
+  "id": "early-riser",
+  "name": "Early Riser",
+  "type": "Quad",
+  "vertical": 70,
+  "open": "09:00",
+  "close": "15:30",
+  "wind_limit_mph": 55
+ },
+ {
+  "id": "lava-tube",
+  "name": "Lava Tube",
+  "type": "Carpet",
+  "vertical": 0,
+  "open": "09:00",
+  "close": "15:30",
+  "wind_limit_mph": 60
+ },
+ {
+  "id": "little-pine",
+  "name": "Little Pine",
+  "type": "Quad",
+  "vertical": 257,
+  "open": "09:00",
+  "close": "16:00",
+  "wind_limit_mph": 55
+ },
+ {
+  "id": "northwest",
+  "name": "Northwest",
+  "type": "Quad",
+  "vertical": 2365,
+  "open": "09:00",
+  "close": "15:30",
+  "wind_limit_mph": 45
+ },
+ {
+  "id": "outback",
+  "name": "Outback",
+  "type": "Quad",
+  "vertical": 1780,
+  "open": "09:00",
+  "close": "15:30",
+  "wind_limit_mph": 45
+ },
+ {
+  "id": "pine-marten",
+  "name": "Pine Marten",
+  "type": "Quad",
+  "vertical": 1360,
+  "open": "09:00",
+  "close": "16:00",
+  "wind_limit_mph": 50
+ },
+ {
+  "id": "rainbow",
+  "name": "Rainbow",
+  "type": "Triple",
+  "vertical": 597,
+  "open": "09:00",
+  "close": "15:30",
+  "wind_limit_mph": 55
+ },
+ {
+  "id": "red-chair",
+  "name": "Red Chair",
+  "type": "Triple",
+  "vertical": 1158,
+  "open": "09:00",
+  "close": "15:30",
+  "wind_limit_mph": 55,
+  "note": "Posted as select days only. Scored on 9:00 to 3:30."
+ },
+ {
+  "id": "skyliner",
+  "name": "Skyliner Express",
+  "type": "Six Person",
+  "vertical": 1293,
+  "open": "09:00",
+  "close": "16:00",
+  "wind_limit_mph": 50
+ },
+ {
+  "id": "summit",
+  "name": "Summit",
+  "type": "Quad",
+  "vertical": 1725,
+  "open": "09:00",
+  "close": "15:00",
+  "wind_limit_mph": 40
+ },
+ {
+  "id": "sunrise",
+  "name": "Sunrise",
+  "type": "Quad",
+  "vertical": 808,
+  "open": "09:00",
+  "close": "16:00",
+  "wind_limit_mph": 55
+ }
+]
