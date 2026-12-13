@@ -198,11 +198,7 @@ async function main() {
   } catch { /* wind is optional */ }
   try {
     const snow = await get(SNOW_URL);
-    if (!existsSync('data/raw/snow-sample.txt')) {
-      await mkdir('data/raw', { recursive: true });
-      await writeFile('data/raw/snow-sample.txt', snow.slice(0, 200000));
-    }
-    const base = snow.match(/base[^0-9]{0,40}(\d{1,3})\s*(?:"|”|in\b|inches)/i);
+    const base = snow.match(/base depth[^0-9\n]{0,20}(\d{1,3})/i) || snow.match(/base[^0-9]{0,40}(\d{1,3})\s*(?:"|”|in\b|inches)/i);
     const fresh = snow.match(/(?:24[\s-]*h(?:ou)?rs?|overnight|new snow)[^0-9]{0,40}(\d{1,2})\s*(?:"|”|in\b|inches)/i);
     if (base) day.base = +base[1];
     if (fresh) day.new24 = +fresh[1];
