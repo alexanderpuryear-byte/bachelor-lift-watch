@@ -3,183 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Lift Ledger: how much of Mt. Bachelor actually runs</title>
-<meta name="description" content="An independent, automatic count of how much of Mt. Bachelor's scheduled lift time actually runs. Checked every 30 minutes from the resort's own lift report.">
+<title>The Lift Ledger: All the lifts. None of the spin.</title>
+<meta name="description" content="Independent lift performance tracking for Mt. Bachelor. How much of the scheduled lift time was observed open this season.">
 <meta property="og:title" content="The Lift Ledger">
-<meta property="og:description" content="How much of Mt. Bachelor's scheduled lift time actually runs. Checked every 30 minutes.">
+<meta property="og:description" content="All the lifts. None of the spin. Independent lift performance tracking for Mt. Bachelor.">
 <meta property="og:image" content="assets/mountain-1200.webp">
 <meta name="theme-color" content="#16115E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316115E'/%3E%3Cpath d='M8 50 L32 13 L56 50 Z' fill='%23FFF4E2'/%3E%3Cpath d='M21 50 L39 26' stroke='%232FBF7A' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23FFC85C'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/mountain-2400.webp" media="(min-width: 900px)">
 <link rel="preload" as="image" href="assets/mountain-1200.webp" media="(max-width: 899px)">
 <style>
 :root{
-  /* Brand */
-  --night:#16115E; --indigo:#3730AA; --coral:#FF653F; --gold:#FFC85C; --run:#2FBF7A;
-  /* Neutrals built from the brand */
-  --night-2:#0F0B47; --cream:#FFF4E2; --cream-2:rgba(255,244,226,.74); --cream-3:rgba(255,244,226,.5);
-  --paper:#FFF8EE; --ink:#16115E; --ink-2:#5E5A8F; --line:#ECE3E9; --track:#EEE8F6;
-  --serif:'Fraunces',Georgia,'Times New Roman',serif;
-  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  /* Brand colors */
+  --midnight:#16115E; --violet:#3730AA; --coral:#FF653F; --gold:#FFC85C;
+  --paper:#F8F7F3; --white:#FFFFFF; --ink:#222039; --muted:#666580; --border:#E3E1EF;
+  /* White text on navy, with softer steps for secondary text */
+  --on:#FFFFFF; --on-2:rgba(255,255,255,.8); --on-3:rgba(255,255,255,.62);
+  --nocheck:repeating-linear-gradient(135deg,#C9C6DC 0 2px,#EEEDF5 2px 6px);
+  --font:'Lato',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --pad:clamp(20px,5vw,64px);
-}
-@media (prefers-color-scheme:dark){
-  :root{--paper:#120E4F;--ink:#FFF4E2;--ink-2:rgba(255,244,226,.66);--line:rgba(255,244,226,.12);--track:rgba(255,244,226,.1)}
 }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--night);color:var(--cream);font:400 17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{width:100%;max-width:1180px;margin:0 auto;padding-inline:var(--pad)}
-.kicker{margin:0;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.eyebrow{margin:0;font:900 12px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase}
+h1,h2{margin:0;color:var(--midnight)}
+/* Type scale: display 48-64, section 24-32, body 16, labels 12-14 */
+.display{font:italic 900 clamp(48px,5.4vw,64px)/1.02 var(--font);letter-spacing:-.01em}
+h2{font:900 clamp(24px,3vw,32px)/1.15 var(--font)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sq{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.s-ran{background:var(--violet)} .s-closed{background:var(--coral)} .s-none{background:var(--nocheck)} .s-muted{background:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none;font:700 13px var(--font)}
+.key li{display:inline-flex;align-items:center;gap:8px}
 
-/* ---------- Hero ---------- */
-.hero{position:relative;background:var(--night)}
-.hero-text{position:relative;z-index:2;padding-top:clamp(28px,5vw,64px)}
-.brand{display:flex;align-items:center;gap:10px;margin:0 0 clamp(28px,5vw,56px);font:600 15px var(--sans);letter-spacing:.01em}
-.brand svg{flex:none}
-.hero .kicker{color:var(--gold)}
-h1{margin:12px 0 0;font:600 clamp(34px,4.8vw,62px)/1.03 var(--serif);letter-spacing:-.015em;color:var(--cream);max-width:13ch}
-.stand{margin:16px 0 0;max-width:30rem;font-size:clamp(16px,1.6vw,18.5px);color:var(--cream-2)}
-.stats{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);margin:0}
-.stat-num{display:block;font:600 clamp(72px,11vw,150px)/.9 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
-.stat-num.gold{color:var(--gold)}
-.stat-num small{font-size:.5em;letter-spacing:-.01em}
-.stat-label{display:block;margin-top:10px;max-width:13rem;font:500 15px/1.35 var(--sans);color:var(--cream-2)}
-.byline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:clamp(20px,3vw,32px) 0 0;font-size:13.5px;color:var(--cream-3)}
-.key{display:inline-flex;align-items:center;gap:7px}
-.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
-.d-run{background:var(--run)} .d-closed{background:var(--coral)} .d-hold{background:var(--gold)} .d-exp{background:#9C96FF} .d-none{background:var(--cream-3)}
-.hero-grid{display:grid;gap:clamp(22px,3vw,40px)}
+/* ---------- Masthead and season overview (navy) ---------- */
+.hero{background:var(--midnight);color:var(--on)}
+.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding-top:clamp(18px,3vw,30px)}
+.logo{display:block;padding:10px 0}               /* clear space: at least one ring width */
+.logo img{display:block;width:clamp(200px,20vw,240px);height:auto}
+.tagline{margin:0;text-align:right}
+.tagline b{display:block;font:italic 900 clamp(18px,2vw,22px)/1.2 var(--font)}
+.tagline b span{color:var(--gold)}
+.tagline small{display:block;margin-top:4px;font:400 14px/1.4 var(--font);color:var(--on-3)}
+@media (max-width:699px){.tagline{text-align:left}}
+.overview{display:grid;gap:clamp(24px,3vw,40px);padding-top:clamp(36px,5vw,64px)}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{margin-top:12px;color:var(--on);max-width:12ch}
+.context{margin:16px 0 0;max-width:30rem;font-size:16px;color:var(--on-2)}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px)}
+.stat{min-width:9rem}
+.stat + .stat{min-width:5.5rem}
+.stat-num{display:block;font:900 clamp(64px,8vw,96px)/.95 var(--font);letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.stat-label{display:block;margin-top:10px;padding-bottom:10px;border-bottom:2px solid var(--violet);font:700 16px/1.3 var(--font)}
+.stat-note{display:block;margin-top:8px;font:400 13px/1.45 var(--font);color:var(--on-3);max-width:15rem}
+@media (min-width:900px){
+  .overview{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;column-gap:clamp(32px,5vw,72px)}
+  .stats{justify-content:flex-end}
+}
+.status-row{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:clamp(24px,3vw,36px) 0 0;font-size:13px;color:var(--on-3)}
+.status-row .key{font-size:13px;color:var(--on-2)}
 .mtn{position:relative;margin:clamp(8px,2vw,20px) 0 0}
 .mtn svg{display:block;width:100%;height:auto}
-.mtn-note{margin:0;padding:10px var(--pad) 22px;font-size:12.5px;color:var(--cream-3)}
+.mtn-note{margin:0;padding:10px var(--pad) 24px;font-size:13px;color:var(--on-3)}
 @media (min-width:700px){.mtn{margin-top:-2vw}.mtn-note{position:absolute;left:0;bottom:clamp(8px,2vw,24px);padding:0 var(--pad)}}
-@media (min-width:900px){
-  .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;column-gap:clamp(32px,5vw,72px)}
-  .stats{margin:0;justify-content:flex-end}
-}
 .chairs{stroke-dasharray:1.5 11;animation:ride 1.8s linear infinite}
 @keyframes ride{to{stroke-dashoffset:-25}}
-.lbl{font-family:var(--sans);font-weight:600;fill:#FFF4E2;paint-order:stroke;stroke:rgba(22,17,94,.82);stroke-linejoin:round}
-.place{font-family:var(--sans);font-weight:600;fill:#FFF4E2;paint-order:stroke;stroke:rgba(22,17,94,.75);stroke-linejoin:round}
-.tip{position:absolute;z-index:3;pointer-events:none;max-width:16rem;padding:8px 11px;border-radius:10px;background:#FFF4E2;color:#16115E;font-size:13.5px;line-height:1.35;box-shadow:0 10px 30px rgba(8,6,40,.35)}
+.lbl{font-family:var(--font);font-weight:900;fill:#FFFFFF;paint-order:stroke;stroke:rgba(22,17,94,.85);stroke-linejoin:round}
+.place{font-family:var(--font);font-weight:700;fill:#FFFFFF;paint-order:stroke;stroke:rgba(22,17,94,.8);stroke-linejoin:round}
+.tip{position:absolute;z-index:3;pointer-events:none;max-width:16rem;padding:8px 11px;border-radius:10px;background:var(--white);color:var(--ink);border:1px solid var(--border);font-size:13px;line-height:1.4;box-shadow:0 10px 30px rgba(22,17,94,.25)}
 
-/* ---------- Lift by lift ---------- */
-.ledger{background:var(--paper);color:var(--ink);padding-block:clamp(56px,8vw,110px)}
-.ledger .kicker{color:var(--coral)}
-h2{margin:12px 0 0;font:600 clamp(30px,4.4vw,50px)/1.06 var(--serif);letter-spacing:-.012em;max-width:20ch}
-.lede{margin:14px 0 0;max-width:34rem;font-size:clamp(16px,1.5vw,18px);color:var(--ink-2)}
-.rows{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;border-top:1.5px solid var(--ink)}
-.row{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;grid-template-areas:"rank name pct" ". bar bar" ". meta meta";column-gap:14px;row-gap:9px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
-.rank{grid-area:rank;font:600 15px var(--serif);color:var(--ink-2);font-variant-numeric:tabular-nums}
+/* ---------- Lift by lift (paper) ---------- */
+section{padding-block:clamp(56px,8vw,104px)}
+section .eyebrow{color:var(--violet)}
+section h2{margin-top:10px}
+.lede{margin:10px 0 0;max-width:36rem;font-size:16px;color:var(--muted)}
+.lede b{color:var(--ink);font-weight:700}
+.card{margin-top:clamp(24px,3vw,36px);background:var(--white);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+.card .key{color:var(--ink);margin-bottom:6px}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;grid-template-areas:"rank name pct" ". bar bar" ". meta meta";column-gap:14px;row-gap:9px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0;padding-bottom:4px}
+.rank{grid-area:rank;font:900 14px var(--font);color:var(--muted);font-variant-numeric:tabular-nums}
 .who{grid-area:name}
-.name{font:600 clamp(19px,2vw,23px)/1.2 var(--serif)}
-.vert{display:block;margin-top:2px;font:400 13.5px var(--sans);color:var(--ink-2)}
-.pct{grid-area:pct;font:600 clamp(26px,3vw,34px)/1 var(--serif);text-align:right;font-variant-numeric:tabular-nums}
-.bar{grid-area:bar;height:10px;border-radius:999px;background:var(--track);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:999px;background:var(--run);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
-.meta{grid-area:meta;font-size:14.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.meta b{color:var(--ink);font-weight:600}
-.live{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:2px 9px 2px 8px;border-radius:999px;background:rgba(47,191,122,.14);color:#167a4c;font:600 12px/1.6 var(--sans);vertical-align:3px;white-space:nowrap}
-@media (prefers-color-scheme:dark){.live{color:#7CE6B2}}
-.live .dot{width:7px;height:7px}
-@media (prefers-reduced-motion:no-preference){.live .dot{animation:pulse 1.6s ease-in-out infinite}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,191,122,.55)}60%{box-shadow:0 0 0 6px rgba(47,191,122,0)}100%{box-shadow:0 0 0 0 rgba(47,191,122,0)}}
+.name{font:900 19px/1.25 var(--font);color:var(--midnight)}
+.vert{display:block;margin-top:2px;font:400 13px var(--font);color:var(--muted)}
+.pct{grid-area:pct;font:900 clamp(24px,2.6vw,28px)/1 var(--font);color:var(--midnight);text-align:right;font-variant-numeric:tabular-nums}
+.bar{grid-area:bar;display:flex;height:12px;border-radius:999px;background:var(--border);overflow:hidden}
+.bar i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.bar .b-ran{background:var(--violet)} .bar .b-closed{background:var(--coral)} .bar .b-none{background:var(--nocheck)}
+.meta{grid-area:meta;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink);font-weight:700}
+.pill{display:inline-flex;align-items:center;margin-left:10px;padding:2px 9px;border-radius:999px;background:var(--violet);color:var(--white);font:700 12px/1.6 var(--font);vertical-align:3px;white-space:nowrap}
 @media (min-width:760px){
-  .row{grid-template-columns:2.6rem minmax(0,15rem) minmax(0,1fr) 5.5rem 11.5rem;grid-template-areas:"rank name bar pct meta";align-items:center;row-gap:0}
-  .bar{height:12px}
+  .row{grid-template-columns:2.4rem minmax(0,15rem) minmax(0,1fr) 5rem 11rem;grid-template-areas:"rank name bar pct meta";align-items:center;row-gap:0}
   .meta{text-align:right;white-space:nowrap}
 }
-.def{margin:22px 0 0;max-width:40rem;font-size:14px;color:var(--ink-2)}
+.note{margin:18px 0 0;max-width:44rem;font-size:14px;color:var(--muted)}
 
-/* ---------- Data feed ---------- */
-.feed{padding-block:clamp(56px,8vw,110px)}
-.feed .kicker{color:var(--gold)}
-.feed h2{color:var(--cream);max-width:22ch}
-.feed .lede{color:var(--cream-2)}
-.feed-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:18px 28px;margin:clamp(28px,4vw,44px) 0 0;padding:20px 0;border-top:1px solid rgba(255,244,226,.18);border-bottom:1px solid rgba(255,244,226,.18)}
-.feed-meta dt{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--cream-3)}
-.feed-meta dd{margin:6px 0 0;font:600 20px/1.25 var(--serif);color:var(--cream)}
-.feed-meta a{text-decoration-color:var(--gold);text-underline-offset:3px}
-.scroll{overflow-x:auto;margin-top:clamp(24px,3vw,36px)}
+/* ---------- Data feed (paper) ---------- */
+.feed{padding-top:0}
+.feed-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:16px 28px;margin:0 0 6px;padding:0 0 18px;border-bottom:1px solid var(--border)}
+.feed-meta dt{font:700 13px var(--font);color:var(--muted)}
+.feed-meta dd{margin:4px 0 0;font:900 18px/1.3 var(--font);color:var(--midnight)}
+.feed-meta a{color:var(--violet);text-decoration-thickness:2px;text-underline-offset:3px}
+.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
-th,td{padding:12px 10px;text-align:left;border-bottom:1px solid rgba(255,244,226,.12);white-space:nowrap}
-th{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--cream-3);border-bottom-color:rgba(255,244,226,.3)}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+th{font:700 13px var(--font);color:var(--muted)}
 th:first-child,td:first-child{padding-left:0}
-td.num,th.num{text-align:right}
-td.small{color:var(--cream-3)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;padding-right:0}
+td.small{color:var(--muted)}
 .st{display:inline-flex;align-items:center;gap:8px}
-.note{margin:16px 0 0;font-size:14px;color:var(--cream-3);max-width:44rem}
-@media (max-width:520px){th,td{padding:11px 6px;font-size:14px}td.hrs{white-space:normal;min-width:6.5rem}.vcol{display:none}}
-footer{padding-block:28px 40px;border-top:1px solid rgba(255,244,226,.12);font-size:13px;color:var(--cream-3)}
+@media (max-width:520px){th,td{padding:10px 6px;font-size:14px}td.hrs{white-space:normal;min-width:6.5rem}.vcol{display:none}}
+.how{margin:clamp(28px,4vw,40px) 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:46rem;font-size:15px;color:var(--ink)}
+.how li{padding-left:18px;position:relative}
+.how li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--violet)}
+.notice{margin:14px 0 0;font-size:14px;color:var(--ink)}
+
+footer{background:var(--midnight);color:var(--on-2);padding-block:32px 44px;font-size:14px}
 footer p{margin:4px 0}
+footer b{color:var(--on)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 
 <header class="hero" id="top">
-  <div class="hero-text wrap">
-    <p class="brand"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 54 L32 12 L58 54 Z" fill="#FFF4E2"/><path d="M20 54 L39 25" stroke="#2FBF7A" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="14" r="6" fill="#FFC85C"/></svg>The Lift Ledger</p>
-    <div class="hero-grid">
+  <div class="wrap">
+    <div class="mast">
+      <a class="logo" href="#top" aria-label="The Lift Ledger"><img src="assets/logo-reverse.png" width="230" height="70" alt="The Lift Ledger"></a>
+      <p class="tagline"><b>All the lifts. <span>None of the spin.</span></b><small>Independent lift performance tracking for Mt. Bachelor.</small></p>
+    </div>
+    <div class="overview">
       <div>
-        <p class="kicker">Mt. Bachelor &middot; 2026-27 season</p>
-        <h1>How much of the mountain actually runs?</h1>
+        <p class="eyebrow">Mt. Bachelor / Season overview</p>
+        <h1 class="display">How much actually ran?</h1>
+        <p class="context">We track the lifts, not the marketing. Closed time counts as closed, whatever the reason.</p>
       </div>
       <div class="stats">
-        <div><span class="stat-num gold" id="s-eff">&nbsp;</span><span class="stat-label">of scheduled lift time ran this season</span></div>
-        <div><span class="stat-num" id="s-days">&nbsp;</span><span class="stat-label">days open</span></div>
+        <div class="stat"><span class="stat-num" id="s-eff">&nbsp;</span><span class="stat-label">Scheduled hours run</span><span class="stat-note" id="s-eff-note">Checking lift status&hellip;</span></div>
+        <div class="stat"><span class="stat-num" id="s-days">&nbsp;</span><span class="stat-label">Days open</span><span class="stat-note" id="s-days-note">&nbsp;</span></div>
       </div>
     </div>
-    <p class="byline"><span id="updated">Loading the latest check</span><span class="key"><i class="dot d-run"></i>Running</span><span class="key"><i class="dot d-closed"></i>Closed</span></p>
+    <div class="status-row"><span id="updated">Checking lift status&hellip;</span><ul class="key"><li><i class="sq s-ran"></i>Open at last check</li><li><i class="sq s-closed"></i>Closed at last check</li></ul></div>
   </div>
   <figure class="mtn" id="mtn" aria-label="Mt. Bachelor seen from the north, with each lift in its real position">
-    <svg id="map" viewBox="0 200 2400 1236" role="img" aria-labelledby="map-title"><title id="map-title">Mt. Bachelor's lifts at the last check</title></svg>
+    <svg id="map" viewBox="0 280 2400 1156" role="img" aria-labelledby="map-title"><title id="map-title">Mt. Bachelor's lifts at the last check</title></svg>
     <p class="mtn-note" id="map-note"></p>
   </figure>
 </header>
 
 <main>
-<section class="ledger" id="lifts">
+<section id="lifts">
   <div class="wrap">
-    <p class="kicker">Lift by lift</p>
-    <h2 id="lift-head">&nbsp;</h2>
-    <p class="lede" id="lift-lede">&nbsp;</p>
-    <ol class="rows" id="rows"></ol>
-    <p class="def">Ran is the share of each lift's scheduled minutes that it actually ran, all season. 100% means open to close, every open day. Only lifts with more than 300 ft of vertical count.</p>
+    <p class="eyebrow">Lift by lift</p>
+    <h2>The season, chair by chair.</h2>
+    <p class="lede"><span>Same mountain. Different numbers.</span> <b id="lift-status"></b></p>
+    <div class="card">
+      <ul class="key" aria-label="Bar key"><li><i class="sq s-ran"></i>Ran</li><li><i class="sq s-closed"></i>Closed</li><li><i class="sq s-none"></i>No check</li></ul>
+      <ol class="rows" id="rows"></ol>
+    </div>
+    <p class="note">Ran is the share of a lift's scheduled time that it was observed open, out of the time we have checks for. 100% means observed open from open to close on every open day.</p>
   </div>
 </section>
 
 <section class="feed" id="feed">
   <div class="wrap">
-    <p class="kicker">The data feed</p>
-    <h2 id="feed-head">&nbsp;</h2>
-    <p class="lede">Every 30 minutes from 9:05 AM to 3:05 PM, the site reads Mt. Bachelor's lift and trail report on its own. Nobody enters anything.</p>
-    <dl class="feed-meta">
-      <div><dt>Last update</dt><dd id="f-last">&nbsp;</dd></div>
-      <div><dt>Next check</dt><dd id="f-next">&nbsp;</dd></div>
-      <div><dt>Source</dt><dd><a href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">Mt. Bachelor lift report</a></dd></div>
-    </dl>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Lift</th><th>Status</th><th>Posted hours</th><th class="num vcol">Vertical</th></tr></thead>
-        <tbody id="feed-rows"></tbody>
-      </table>
+    <p class="eyebrow">The data feed</p>
+    <h2 id="feed-head">Checking lift status&hellip;</h2>
+    <p class="lede">Every 30 minutes from 9:05 AM to 3:05 PM, the site checks Mt. Bachelor's public lift feed on its own. Nobody enters anything.</p>
+    <p class="notice" id="feed-notice" hidden></p>
+    <div class="card">
+      <dl class="feed-meta">
+        <div><dt>Last successful check</dt><dd id="f-last">&nbsp;</dd></div>
+        <div><dt>Next check</dt><dd id="f-next">&nbsp;</dd></div>
+        <div><dt>Source</dt><dd><a href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></dd></div>
+      </dl>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Lift</th><th>Status</th><th>Posted hours</th><th class="num vcol">Vertical</th></tr></thead>
+          <tbody id="feed-rows"></tbody>
+        </table>
+      </div>
     </div>
-    <p class="note">Lifts under 300 ft of vertical are listed but not scored. Mt. Bachelor's reporters update the lift report by hand.</p>
+    <ul class="how">
+      <li>Ran means a lift was observed open at a check. Each check stands for the time around it, up to 45 minutes either side.</li>
+      <li>Time with no check counts as neither open nor closed. It's left out of the math and shown as a stripe.</li>
+      <li>Only lifts with more than 300 ft of vertical are scored. Smaller lifts are listed but not scored.</li>
+      <li>Dec 12 and the morning of Dec 13 come from first-hand reports. Everything from 1:20 PM on Dec 13 comes from automatic checks.</li>
+      <li>Mt. Bachelor's on-site reporters update the lift report by hand. The scheduled hours are the hours they post.</li>
+    </ul>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>An independent tracker. Not affiliated with Mt. Bachelor.</p>
-    <p>Terrain: USGS 3DEP via AWS Terrain Tiles. Lift lines: &copy; OpenStreetMap contributors.</p>
+    <p><b>Independent. Not affiliated with Mt. Bachelor.</b></p>
+    <p>Sources: Mt. Bachelor public lift feed. Terrain: USGS 3DEP via AWS Terrain Tiles. Lift lines: &copy; OpenStreetMap contributors.</p>
   </div>
 </footer>
 
