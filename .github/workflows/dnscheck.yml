@@ -1,0 +1,26 @@
+name: DNS check
+# One-off: reads theliftledger.com's records from Squarespace's own nameservers and from public resolvers.
+on:
+  push:
+    branches: [dnscheck]
+jobs:
+  dig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          NS=$(dig +short NS theliftledger.com | head -1)
+          echo "NAMESERVERS: $(dig +short NS theliftledger.com | tr '\n' ' ')"
+          echo "=== AUTHORITATIVE ($NS)"
+          dig +noall +answer www.theliftledger.com @$NS
+          dig +noall +answer theliftledger.com A @$NS
+          dig +noall +answer theliftledger.com AAAA @$NS
+          dig +noall +answer theliftledger.com TYPE65 @$NS
+          dig +noall +answer www.theliftledger.com TYPE65 @$NS
+          for r in 8.8.8.8 1.1.1.1 9.9.9.9; do
+            echo "=== PUBLIC $r"
+            dig +noall +answer www.theliftledger.com @$r
+            dig +noall +answer theliftledger.com A @$r
+          done
+          echo "=== SITE"
+          curl -sSI -m 20 http://www.theliftledger.com/ | head -6 || true
