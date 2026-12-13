@@ -110,8 +110,10 @@ function fromTable(text) {
     const st = statusOf(r[iStatus]);
     if (!id || !st || out[id]) continue;
     const rec = { status: st };
-    const span = iHours >= 0 ? hoursOf(r[iHours]) : null;
+    const hoursText = iHours >= 0 ? String(r[iHours] || '').trim() : '';
+    const span = hoursOf(hoursText);
     if (span) rec.hours = span;
+    else if (hoursText && !/^n\/?a$/i.test(hoursText)) rec.posted = hoursText.replace(/\s+/g, ' ').slice(0, 40); // e.g. Select Days Only
     const note = iNote >= 0 ? r[iNote] || '' : '';
     if (st !== 'open' && REASON.test(note)) rec.why = note.replace(/\s+/g, ' ').slice(0, 80);
     else if (st === 'hold' && /hold|wind/i.test(r[iStatus])) rec.why = r[iStatus].slice(0, 80);
@@ -190,6 +192,7 @@ async function main() {
       rec.lifts[id] = r.status;
       if (r.hours) (rec.hours = rec.hours || {})[id] = r.hours;
       if (r.why) (rec.why = rec.why || {})[id] = r.why;
+      if (r.posted) (rec.posted = rec.posted || {})[id] = r.posted;
     }
     if (!existsSync('data/raw/lifts-sample.txt')) {
       await mkdir('data/raw', { recursive: true });
