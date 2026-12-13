@@ -90,10 +90,43 @@ function fromJson(data) {
   return out;
 }
 
-// Lifts from text or Markdown: one line per lift.
+// Words that make a posted note a reason for a closure or hold.
+const REASON = /wind|weather|visib|storm|icing|\bice\b|rime|lightning|fog|whiteout|avalanche|snow safety|control work|coverage|low snow|snowpack|mechanic|maintenance|repair|electric|power|technical|inspection|staff|crew|personnel|hold|delay/i;
+
+// Lifts from the feed's Markdown table: Name, Sector, Status, Type, Vertical Rise, Hours, Additional Notes.
+function fromTable(text) {
+  const out = {};
+  const rows = String(text).split(/\r?\n/).filter((l) => /^\s*\|/.test(l))
+    .map((l) => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim()));
+  const head = rows.find((r) => r.some((c) => /^name$/i.test(c)) && r.some((c) => /status/i.test(c)));
+  if (!head) return out;
+  const col = (re) => head.findIndex((c) => re.test(c));
+  const iName = col(/^name$/i), iStatus = col(/status/i), iHours = col(/hours/i), iNote = col(/note|comment|reason/i), iSector = col(/sector|area/i);
+  for (const r of rows) {
+    if (r === head || r.every((c) => !c || /^:?-+:?$/.test(c))) continue;
+    const name = r[iName] || '';
+    if (/summer|bike/i.test(name + ' ' + (iSector >= 0 ? r[iSector] || '' : ''))) continue; // bike park rows share lift names
+    const id = liftId(name);
+    const st = statusOf(r[iStatus]);
+    if (!id || !st || out[id]) continue;
+    const rec = { status: st };
+    const span = iHours >= 0 ? hoursOf(r[iHours]) : null;
+    if (span) rec.hours = span;
+    const note = iNote >= 0 ? r[iNote] || '' : '';
+    if (st !== 'open' && REASON.test(note)) rec.why = note.replace(/\s+/g, ' ').slice(0, 80);
+    else if (st === 'hold' && /hold|wind/i.test(r[iStatus])) rec.why = r[iStatus].slice(0, 80);
+    out[id] = rec;
+  }
+  return out;
+}
+
+// Lifts from plain text: one line per lift. Used only when the table is missing.
 function fromText(text) {
+  const table = fromTable(text);
+  if (Object.keys(table).length >= 5) return table;
   const out = {};
   for (const line of String(text).split(/\r?\n/)) {
+    if (/summer|bike park/i.test(line)) continue;
     const id = liftId(line.replace(/\*|#|\|/g, ' '));
     if (!id || out[id]) continue;
     const t = line.toLowerCase();
@@ -165,6 +198,10 @@ async function main() {
   } catch { /* wind is optional */ }
   try {
     const snow = await get(SNOW_URL);
+    if (!existsSync('data/raw/snow-sample.txt')) {
+      await mkdir('data/raw', { recursive: true });
+      await writeFile('data/raw/snow-sample.txt', snow.slice(0, 200000));
+    }
     const base = snow.match(/base[^0-9]{0,40}(\d{1,3})\s*(?:"|”|in\b|inches)/i);
     const fresh = snow.match(/(?:24[\s-]*h(?:ou)?rs?|overnight|new snow)[^0-9]{0,40}(\d{1,2})\s*(?:"|”|in\b|inches)/i);
     if (base) day.base = +base[1];
