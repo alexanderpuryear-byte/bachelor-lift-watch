@@ -2,10 +2,10 @@ name: Lift check
 
 on:
   schedule:
-    # Every 30 minutes, 9:05 AM to 3:05 PM Pacific. Times are UTC, so this fires at :05 and :35
-    # from 16:00 to 23:35 UTC to cover both standard and daylight time. The script saves only
-    # the runs that land between 9:00 AM and 3:30 PM Pacific.
-    - cron: '5,35 16-23 * * *'
+    # Every 15 minutes, 9:00 AM to 3:30 PM Pacific. Times are UTC, so this fires at :00, :15, :30
+    # and :45 from 16:00 to 23:45 UTC to cover both standard and daylight time. The script saves
+    # only the runs for 9:00 AM to 3:30 PM Pacific.
+    - cron: '0,15,30,45 16-23 * * *'
   workflow_dispatch:
 
 permissions:

@@ -1,12 +1,12 @@
 /* The Lift Ledger: how much of Mt. Bachelor's scheduled lift time was observed open.
-   Data lives in data/, written every 30 minutes by scripts/collect.mjs. */
+   Data lives in data/, written every 15 minutes by scripts/collect.mjs. */
 (() => {
 'use strict';
 
 const MIN_VERTICAL_FT = 300; // only lifts with more vertical than this are scored
 const MAX_GAP = 45;          // a check stands for at most 45 minutes either side
-const SLOTS = [];            // check times, minutes after midnight: 9:05 AM to 3:05 PM
-for (let m = 9 * 60 + 5; m <= 15 * 60 + 5; m += 30) SLOTS.push(m);
+const SLOTS = [];            // check times, minutes after midnight: 9:00 AM to 3:30 PM
+for (let m = 9 * 60; m <= 15 * 60 + 30; m += 15) SLOTS.push(m);
 const C = { violet: '#3730AA', green: '#36B77E', coral: '#FF653F', white: '#FFFFFF', midnight: '#16115E' };
 
 /* ---------- helpers ---------- */
