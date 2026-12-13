@@ -45,6 +45,22 @@ function season(days) {
   return { days: days.filter((d) => d.date >= from && d.date <= to), label: start + '-' + String((start + 1) % 100).padStart(2, '0') + ' season' };
 }
 
+/* Scheduled hours are the hours Mt. Bachelor posts for the lift that day. A posted note
+   in place of hours, such as "Select days only", means no scheduled hours that day.
+   A day with nothing posted uses the last posted hours from data/lifts.json. */
+function scheduled(l, checks) {
+  let win = null, note = false;
+  for (const c of checks) {
+    const s = span(c.hours[l.id]);
+    if (s) win = s;
+    else if (c.posted[l.id]) note = true;
+  }
+  if (win) return win;
+  if (note || l.posted) return null;
+  const s = [mins(l.open), mins(l.close)];
+  return s[0] != null && s[1] != null && s[1] > s[0] ? s : null;
+}
+
 function score(allDays, lifts) {
   const now = pacific();
   const sz = season(allDays);
@@ -54,7 +70,7 @@ function score(allDays, lifts) {
   for (const l of big) per[l.id] = { id: l.id, name: short(l.name), vertical: Number(l.vertical), open: 0, seen: 0, sched: 0, days: 0 };
   let open = 0, seen = 0, sched = 0, daysOpen = 0, first = null, last = null, latest = null, attempt = null;
   const reports = []; // days with first-hand reports: { date, all }
-  const parse = (d) => Object.entries(d.obs || {}).map(([k, o]) => ({ key: k, t: mins(k), o: o || {}, lifts: (o && o.lifts) || {}, hours: (o && o.hours) || {} }))
+  const parse = (d) => Object.entries(d.obs || {}).map(([k, o]) => ({ key: k, t: mins(k), o: o || {}, lifts: (o && o.lifts) || {}, hours: (o && o.hours) || {}, posted: (o && o.posted) || {} }))
     .filter((c) => c.t != null).sort((a, b) => a.t - b.t);
   for (const d of allDays.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)))) {
     for (const c of parse(d)) {
@@ -64,8 +80,7 @@ function score(allDays, lifts) {
     }
   }
   for (const d of days.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)))) {
-    const checks = Object.entries(d.obs || {}).map(([k, o]) => ({ key: k, t: mins(k), o: o || {}, lifts: (o && o.lifts) || {}, hours: (o && o.hours) || {} }))
-      .filter((c) => c.t != null).sort((a, b) => a.t - b.t);
+    const checks = parse(d);
     const good = checks.filter((c) => !c.o.err && Object.keys(c.lifts).length > 0);
     const firstHand = good.filter((c) => c.o.src === 'report' || c.o.src === 'screenshot').length;
     if (firstHand) reports.push({ date: d.date, all: firstHand === good.length });
@@ -73,9 +88,8 @@ function score(allDays, lifts) {
     daysOpen++; first = first || d.date; last = d.date;
     const cap = d.date === now.date ? now.min : 24 * 60; // today counts only up to now
     for (const l of big) {
-      let win = [mins(l.open), mins(l.close)];
-      for (const c of good) { const s = span(c.hours[l.id]); if (s) win = s; } // posted hours win
-      if (win[0] == null || win[1] == null || win[1] <= win[0]) continue;
+      const win = scheduled(l, good);
+      if (!win) continue;
       const end = Math.min(win[1], cap);
       let o = 0, s = 0;
       for (let m = win[0]; m < end; m++) {
@@ -90,10 +104,10 @@ function score(allDays, lifts) {
       open += o; seen += s; sched += Math.max(0, end - win[0]);
     }
   }
-  const rows = Object.values(per).map((p) => ({ ...p, pct: p.seen ? 100 * p.open / p.seen : null }))
-    .sort((a, b) => (b.pct || 0) - (a.pct || 0) || b.open - a.open || b.vertical - a.vertical);
+  const rows = Object.values(per).map((p) => ({ ...p, pct: p.sched ? 100 * p.open / p.sched : null }))
+    .sort((a, b) => (b.sched > 0) - (a.sched > 0) || (b.pct || 0) - (a.pct || 0) || b.open - a.open || b.vertical - a.vertical);
   const fresh = Boolean(latest && latest.date === now.date && now.min - latest.t <= MAX_GAP);
-  return { eff: seen ? 100 * open / seen : null, open, seen, sched, daysOpen, first, last, rows, latest, attempt, big, now, reports, fresh, label: sz.label };
+  return { eff: sched ? 100 * open / sched : null, open, seen, sched, daysOpen, first, last, rows, latest, attempt, big, now, reports, fresh, label: sz.label };
 }
 
 /* ---------- masthead numbers ---------- */
@@ -102,7 +116,7 @@ function drawHero(s) {
   e.replaceChildren();
   if (s.eff == null) e.textContent = 'No data';
   else e.textContent = pct(s.eff);
-  $('s-eff-note').textContent = s.seen ? hrs(s.open) + ' of ' + hrs(s.seen) + ' checked hours, ' + range(s.first, s.last) : 'No lift observations recorded yet.';
+  $('s-eff-note').textContent = s.sched ? hrs(s.open) + ' of ' + hrs(s.sched) + ' posted hours, ' + range(s.first, s.last) : 'No lift observations recorded yet.';
   $('s-days').textContent = String(s.daysOpen);
   $('season-label').textContent = s.label;
   $('s-days-note').textContent = s.first ? 'Since ' + monthDay(s.first) : '';
@@ -173,7 +187,7 @@ function drawMap(s) {
       g.append(label);
     }
     const r = byId[id];
-    const text = (names[id] || id) + ': ' + (STATUS[st] ? STATUS[st][0].toLowerCase() : 'not listed') + ' at the last check. Observed open ' + pct(r ? r.pct : null) + ' of its checked scheduled time this season.';
+    const text = (names[id] || id) + ': ' + (STATUS[st] ? STATUS[st][0].toLowerCase() : 'not listed') + ' at the last check. Observed open ' + pct(r ? r.pct : null) + ' of its posted hours this season.';
     const hit = svg('line', { x1, y1, x2, y2, stroke: 'transparent', 'stroke-width': 18, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'stroke', tabindex: 0 });
     hit.append(svg('title', {})); hit.firstChild.textContent = text;
     hit.addEventListener('pointermove', (ev) => showTip(ev, text));
@@ -195,12 +209,13 @@ function drawLifts(s) {
   const rows = s.rows, M = rows.length;
   const notYet = rows.filter((r) => r.open === 0);
   const checked = rows.filter((r) => r.seen > 0);
-  const allRan = checked.length === M && rows.every((r) => r.open === r.seen);
+  const posted = rows.filter((r) => r.sched > 0);
+  const allRan = posted.length > 0 && posted.every((r) => r.open === r.sched);
   $('lift-sub').hidden = !(checked.length && new Set(rows.map((r) => Math.round(10 * (r.pct || 0)))).size > 1); // only when the numbers differ
   $('lift-status').textContent = !checked.length
     ? 'No lift observations recorded yet this season.'
     : allRan
-      ? 'All tracked lifts were observed open throughout their scheduled hours. A thoroughly uneventful result. Wonderful.'
+      ? 'Every lift with posted hours was observed open throughout them. A thoroughly uneventful result. Wonderful.'
       : notYet.length
         ? notYet.length + ' of ' + M + (notYet.length === 1 ? " lifts hasn't" : " lifts haven't") + ' been observed open this season.'
         : 'Every lift has been observed open at least once this season.';
@@ -221,7 +236,7 @@ function drawLifts(s) {
     bar.setAttribute('aria-label', r.name + ': ran ' + hrs(r.open) + ' h, closed ' + hrs(r.seen - r.open) + ' h, no check ' + hrs(r.sched - r.seen) + ' h');
     const meta = el('span', 'meta');
     meta.append(el('b', null, String(r.days)), r.days === 1 ? ' day open' : ' days open', ' · ', el('b', null, hrs(r.open) + ' h'), ' run');
-    li.append(who, el('span', 'pct', pct(r.pct)), bar, meta);
+    li.append(who, r.sched ? el('span', 'pct', pct(r.pct)) : el('span', 'pct pct-none', 'No posted hours'), bar, meta);
     ol.append(li);
     requestAnimationFrame(() => requestAnimationFrame(() => {
       for (const [seg, v] of fills) seg.style.width = (r.sched ? Math.max(0, 100 * v / r.sched) : 0) + '%';

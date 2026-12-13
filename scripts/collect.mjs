@@ -224,17 +224,26 @@ async function main() {
   doc.obs[key] = rec;
   Object.assign(doc, day);
   await writeFile(path, JSON.stringify(doc));
-  if (rec.hours) {
+  // Scheduled hours are the hours Mt. Bachelor posts. Keep each lift's last posted hours,
+  // or its posted note (such as Select Days Only) when the feed posts a note in place of hours.
+  if (rec.hours || rec.posted) {
     const lifts = await readJson('data/lifts.json', []);
     const changed = [];
     for (const l of lifts) {
-      const posted = rec.hours[l.id];
-      if (!posted) continue;
-      const [open, close] = posted.split('-');
-      if (open !== l.open || close !== l.close) {
-        changed.push(l.name + ' ' + l.open + '-' + l.close + ' to ' + posted);
-        l.open = open;
-        l.close = close;
+      const posted = rec.hours && rec.hours[l.id];
+      const note = rec.posted && rec.posted[l.id];
+      if (posted) {
+        const [open, close] = posted.split('-');
+        if (open !== l.open || close !== l.close || l.posted) {
+          changed.push(l.name + ' ' + (l.posted || l.open + '-' + l.close) + ' to ' + posted);
+          l.open = open;
+          l.close = close;
+          delete l.posted;
+          l.hours_changed = date;
+        }
+      } else if (note && note !== l.posted) {
+        changed.push(l.name + ' ' + (l.posted || l.open + '-' + l.close) + ' to ' + note);
+        l.posted = note;
         l.hours_changed = date;
       }
     }

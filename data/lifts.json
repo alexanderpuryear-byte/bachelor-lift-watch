@@ -98,7 +98,7 @@
   "open": "09:00",
   "close": "15:30",
   "wind_limit_mph": 55,
-  "note": "Posted as select days only. Scored on 9:00 to 3:30."
+  "posted": "Select Days Only"
  },
  {
   "id": "skyliner",

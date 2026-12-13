@@ -13,14 +13,16 @@ Nobody enters anything.
 ## The score
 
 - Only lifts with more than 300 ft of vertical count.
-- A lift's score is the share of its scheduled minutes that it ran. 100% means open to close on every open day.
+- Scheduled hours are the operating hours Mt. Bachelor posts for each lift that day. Every hour and percentage is calculated against those posted hours.
+- A lift posted with a note in place of hours, such as Select Days Only, has no scheduled hours that day. If the feed posts nothing for a lift, its last posted hours apply.
+- A lift's score is the share of its posted minutes that it was observed open. Posted time with no check does not count as run. 100% means open to close on every open day.
 - The season score adds up every lift's minutes across every open day. Weather, snow and staffing all count the same: closed is closed.
 
 ## Files
 
 | Path | What it holds |
 |---|---|
-| `data/lifts.json` | Each lift's vertical and current posted hours |
+| `data/lifts.json` | Each lift's vertical and last posted hours, or its posted note when no hours are posted |
 | `data/index.json` | The list of days with checks |
 | `data/days/YYYY-MM-DD.json` | Every check that day, keyed by Pacific time |
 | `assets/` | The mountain picture and the lift positions drawn on it |
