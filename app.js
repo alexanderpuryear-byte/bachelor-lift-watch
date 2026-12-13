@@ -45,18 +45,13 @@ function season(days) {
   return { days: days.filter((d) => d.date >= from && d.date <= to), label: start + '-' + String((start + 1) % 100).padStart(2, '0') + ' season' };
 }
 
-/* Scheduled hours are the hours Mt. Bachelor posts for the lift that day. A posted note
-   in place of hours, such as "Select days only", means no scheduled hours that day.
-   A day with nothing posted uses the last posted hours from data/lifts.json. */
+/* Scheduled hours are the hours Mt. Bachelor posts for the lift that day. With no hours
+   posted that day, the lift's last posted hours in data/lifts.json apply. Red Chair posts
+   "Select days only" and is scored on 9:00 AM to 3:30 PM, set in data/lifts.json. */
 function scheduled(l, checks) {
-  let win = null, note = false;
-  for (const c of checks) {
-    const s = span(c.hours[l.id]);
-    if (s) win = s;
-    else if (c.posted[l.id]) note = true;
-  }
+  let win = null;
+  for (const c of checks) { const s = span(c.hours[l.id]); if (s) win = s; }
   if (win) return win;
-  if (note || l.posted) return null;
   const s = [mins(l.open), mins(l.close)];
   return s[0] != null && s[1] != null && s[1] > s[0] ? s : null;
 }
