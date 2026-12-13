@@ -14,7 +14,7 @@ Nobody enters anything.
 
 - Only lifts with more than 300 ft of vertical count.
 - A lift's score is the share of its scheduled minutes that it ran. 100% means open to close on every open day.
-- The season score adds up every big lift's minutes across every open day. Weather, snow and staffing all count the same: closed is closed.
+- The season score adds up every lift's minutes across every open day. Weather, snow and staffing all count the same: closed is closed.
 
 ## Files
 
