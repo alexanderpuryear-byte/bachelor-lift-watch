@@ -1,0 +1,65 @@
+name: Map data
+
+# One-off: downloads open elevation tiles and OpenStreetMap lift and run lines
+# for the Mt. Bachelor picture. Runs on pushes to this branch only.
+on:
+  push:
+    branches: [mapdata]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Elevation tiles (AWS Terrain Tiles, terrarium, zoom 14)
+        run: |
+          mkdir -p mapdata/tiles
+          python3 - <<'PY'
+          import json, math, time, urllib.request
+          z = 14
+          def tile(lat, lon):
+              n = 2 ** z
+              x = int((lon + 180) / 360 * n)
+              y = int((1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2 * n)
+              return x, y
+          x0, y0 = tile(44.012, -121.760)
+          x1, y1 = tile(43.950, -121.620)
+          got = []
+          for x in range(x0, x1 + 1):
+              for y in range(y0, y1 + 1):
+                  url = f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'
+                  data = None
+                  for attempt in range(3):
+                      try:
+                          data = urllib.request.urlopen(url, timeout=30).read()
+                          break
+                      except Exception as e:
+                          print('retry', url, e)
+                          time.sleep(2)
+                  if data:
+                      open(f'mapdata/tiles/{z}_{x}_{y}.png', 'wb').write(data)
+                      got.append([x, y])
+          json.dump({'z': z, 'x0': x0, 'x1': x1, 'y0': y0, 'y1': y1, 'got': got}, open('mapdata/tiles/index.json', 'w'))
+          print(len(got), 'tiles')
+          PY
+      - name: OpenStreetMap lifts, runs, roads, buildings and land cover
+        run: |
+          B='43.950,-121.760,44.012,-121.620'
+          Q="[out:json][timeout:120];(way[\"aerialway\"]($B);way[\"piste:type\"]($B);relation[\"piste:type\"]($B);way[\"building\"]($B);way[\"amenity\"=\"parking\"]($B);way[\"highway\"]($B);way[\"natural\"]($B);way[\"landuse\"]($B);node[\"natural\"=\"peak\"]($B);node[\"aerialway\"]($B););out body;>;out skel qt;"
+          for url in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter; do
+            if curl -sS --fail -m 150 -A "BachelorLiftWatch/1.0 (map picture)" --data-urlencode "data=$Q" "$url" -o mapdata/osm.json; then echo "got OSM from $url"; break; fi
+            sleep 5
+          done
+          ls -la mapdata
+          python3 -c "import json;d=json.load(open('mapdata/osm.json'));print(len(d['elements']),'elements')"
+      - name: Commit
+        run: |
+          git config user.name "lift-watch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mapdata
+          git commit -m "Map data"
+          git push
