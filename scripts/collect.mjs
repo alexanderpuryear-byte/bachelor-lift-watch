@@ -161,8 +161,17 @@ function pacificNow() {
 
 const readJson = async (path, fallback) => { try { return JSON.parse(await readFile(path, 'utf8')); } catch { return fallback; } };
 
+// Scheduled runs fire at :05 and :35 from 16:00 to 23:59 UTC, which covers both standard and daylight time.
+// Only runs that land between 9:00 AM and 3:30 PM Pacific are saved: the 9:05 AM to 3:05 PM checks.
+const FIRST_MIN = 9 * 60, LAST_MIN = 15 * 60 + 30;
+
 async function main() {
   const { date, key } = pacificNow();
+  const nowMin = +key.slice(0, 2) * 60 + +key.slice(2);
+  if (process.env.GITHUB_EVENT_NAME === 'schedule' && (nowMin < FIRST_MIN || nowMin >= LAST_MIN)) {
+    console.log(date + ' ' + key + ' is outside 9:05 AM to 3:05 PM. Nothing saved.');
+    return;
+  }
   const rec = { at: new Date().toISOString() };
   let day = {};
   try {
@@ -212,6 +221,25 @@ async function main() {
   doc.obs[key] = rec;
   Object.assign(doc, day);
   await writeFile(path, JSON.stringify(doc));
+  if (rec.hours) {
+    const lifts = await readJson('data/lifts.json', []);
+    const changed = [];
+    for (const l of lifts) {
+      const posted = rec.hours[l.id];
+      if (!posted) continue;
+      const [open, close] = posted.split('-');
+      if (open !== l.open || close !== l.close) {
+        changed.push(l.name + ' ' + l.open + '-' + l.close + ' to ' + posted);
+        l.open = open;
+        l.close = close;
+        l.hours_changed = date;
+      }
+    }
+    if (changed.length) {
+      await writeFile('data/lifts.json', JSON.stringify(lifts, null, 2) + '\n');
+      console.log('Posted hours changed: ' + changed.join('; '));
+    }
+  }
   const index = await readJson('data/index.json', []);
   if (!index.includes(date)) { index.push(date); index.sort(); }
   await writeFile('data/index.json', JSON.stringify(index));
