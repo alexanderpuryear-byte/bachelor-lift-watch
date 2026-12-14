@@ -1,18 +1,24 @@
 /* Larry, Chief Chairlift Correspondent. An editorial aside, never a status indicator.
-   He pops up from behind the snow line when his strip scrolls into view, walks over, says one
-   line and then stands still. No constant motion beside the charts. Tap him for another line.
-   With reduced motion he simply stands there with his line. Art: assets/larry/. */
+   When his strip scrolls into view he peeks over the snow line, looks around, climbs out,
+   walks over and says one line. Then he stands still: no constant motion beside the charts.
+   Tap him for another line. With reduced motion he simply stands there with his line.
+   Art: assets/larry/. */
 (() => {
 'use strict';
 
-// Evergreen lines from the Larry copy bank. None of them states live lift status.
+// Evergreen lines in Larry's voice. None of them states live lift status.
 const LINES = [
   "I live here. I have a pencil. We're off to a good start.",
+  'It was supposed to be a small spreadsheet. It has tabs now. The tabs have tabs.',
+  'I was told to get a hobby. I made a column for it.',
+  "Bigfoot got a documentary. I got conditional formatting. I'm at peace with it.",
+  "My favorite number is 100%. My second favorite is the denominator. I don't get invited to many parties.",
   "I'm not complaining. I'm documenting. There's a difference.",
-  'There are people who ski and never think about the denominator. I envy them.',
-  'It was supposed to be a small spreadsheet.',
+  'There are people who ski and never think about the denominator. I envy them. Briefly.',
+  "Coffee, skiing, numbers. On a powder day I've been known to rearrange the list.",
 ];
-const SPEED = 110; // px per second while walking
+const TAPPED = "You've tapped me four times. I've started a column.";
+const SPEED = 95; // px per second at full stride
 
 const band = document.getElementById('larry');
 const stage = document.getElementById('larry-stage');
@@ -24,15 +30,21 @@ const pop = stage.querySelector('.larry-pop');
 const say = document.getElementById('larry-say');
 const line = document.getElementById('larry-line');
 const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-let x = 0, n = 0, busy = false, started = false;
+let rest = 0, lean = null, x = 0, n = 0, busy = false, started = false, taps = 0, lastTap = 0;
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const width = () => btn.getBoundingClientRect().width || 120;
 const room = () => Math.max(0, stage.clientWidth - width());
 const anim = (node, frames, opts) => node.animate ? node.animate(frames, opts).finished.catch(() => {}) : Promise.resolve();
+const on = (cls, yes = true) => btn.classList.toggle(cls, yes);
+async function act(cls, ms) { on(cls); await wait(ms); on(cls, false); }
 
 function place(nx) { x = nx; pos.style.transform = 'translateX(' + Math.round(x) + 'px)'; }
 function face(dir) { flip.style.transform = dir < 0 ? 'scaleX(-1)' : ''; }
+const blink = () => act('blink', 140);
+// A little squash when he lands or stops, like weight settling into his feet.
+const settle = () => anim(lean, [{ transform: 'scale(1.05, .93)' }, { transform: 'scale(.98, 1.03)' }, { transform: 'none' }],
+  { duration: 320, easing: 'ease-out' });
 
 // The speech bubble sits beside Larry, on whichever side has room.
 function bubble(text) {
@@ -41,25 +53,41 @@ function bubble(text) {
   const w = width(), W = stage.clientWidth, gap = 10;
   const spaceR = W - (x + w + gap), spaceL = x - gap;
   const right = spaceR >= Math.min(220, spaceL);
-  say.style.maxWidth = Math.max(120, Math.min(290, right ? spaceR : spaceL)) + 'px';
+  say.style.maxWidth = Math.max(120, Math.min(300, right ? spaceR : spaceL)) + 'px';
   say.classList.toggle('left', !right);
   const left = right ? x + w + gap : Math.max(0, x - gap - say.offsetWidth);
   say.style.left = Math.round(left) + 'px';
 }
 
+// Turn, lean back a touch, then step off: speeds up, strolls, slows down, settles.
 async function walk(to) {
   const from = x, dist = Math.abs(to - from);
   if (dist < 4) return;
-  face(to < from ? -1 : 1);
-  btn.classList.add('walk');
+  const dir = to < from ? -1 : 1;
+  face(dir);
+  await act('ready', 220);
+  on('walk'); on('lean');
   await anim(pos, [{ transform: 'translateX(' + from + 'px)' }, { transform: 'translateX(' + to + 'px)' }],
-    { duration: 1000 * dist / SPEED, easing: 'linear' });
+    { duration: 1000 * dist / SPEED + 350, easing: 'cubic-bezier(.45,.05,.55,.95)' });
   place(to);
-  btn.classList.remove('walk');
-  face(1);
+  on('walk', false); on('lean', false);
+  await settle();
+  if (dir < 0) { face(1); await wait(200); }
 }
 
-async function act(cls, ms) { btn.classList.add(cls); await wait(ms); btn.classList.remove(cls); }
+// Look at the reader, raise a brow, say the line, tap the pencil.
+async function speak(text) {
+  await blink();
+  on('viewer'); on('curious');
+  bubble(text);
+  on('talk');
+  await wait(Math.min(2400, 500 + text.length * 22));
+  on('talk', false);
+  await act('tap', 720);
+  // Ease back to his resting face without holding up the next tap.
+  clearTimeout(rest);
+  rest = setTimeout(() => { on('curious', false); rest = setTimeout(() => on('viewer', false), 1200); }, 500);
+}
 
 async function enter() {
   started = true;
@@ -67,43 +95,51 @@ async function enter() {
   if (still.matches) { place(target); pop.style.transform = ''; bubble(LINES[0]); return; }
   busy = true;
   place(0);
-  await anim(pop, [{ transform: 'translateY(105%)' }, { transform: 'translateY(-14%)', offset: 0.7 }, { transform: 'translateY(0)' }],
-    { duration: 700, easing: 'cubic-bezier(.2,.75,.3,1)' });
+  // Peek: just the hat and glasses over the snow line.
+  await anim(pop, [{ transform: 'translateY(105%)' }, { transform: 'translateY(62%)' }], { duration: 520, easing: 'ease-out', fill: 'forwards' });
+  await act('look', 1100);
+  await blink();
+  // Climb out: dip, hop, land.
+  await anim(pop, [{ transform: 'translateY(62%)' }, { transform: 'translateY(70%)', offset: 0.25 }, { transform: 'translateY(-12%)', offset: 0.75 }, { transform: 'translateY(0)' }],
+    { duration: 560, easing: 'ease-in-out', fill: 'forwards' });
+  pop.getAnimations().forEach((a) => a.cancel());
   pop.style.transform = '';
-  await act('look', 900);
+  await settle();
+  await wait(250);
   await walk(target);
-  btn.classList.add('curious');
-  bubble(LINES[0]);
-  await act('tap', 700);
-  await wait(900);
-  btn.classList.remove('curious');
+  await speak(LINES[0]);
   busy = false;
 }
 
 async function next() {
-  if (!started || busy) return;
-  n = (n + 1) % LINES.length;
-  if (still.matches) { bubble(LINES[n]); return; }
+  if (!started) return;
+  const now = Date.now();
+  taps = now - lastTap < 1500 ? taps + 1 : 1;
+  lastTap = now;
+  if (busy) return;
+  const text = taps >= 4 ? TAPPED : LINES[n = (n + 1) % LINES.length];
+  if (taps >= 4) taps = 0;
+  if (still.matches) { bubble(text); return; }
   busy = true;
+  clearTimeout(rest); on('curious', false); on('viewer', false);
   say.hidden = true;
-  await anim(pop, [{ transform: 'translateY(0)' }, { transform: 'translateY(-18%)' }, { transform: 'translateY(0)' }],
-    { duration: 380, easing: 'ease-out' });
-  // Walk somewhere new, at least a fifth of the strip away.
+  // A startled little hop, then off to a new spot at least a fifth of the strip away.
+  await anim(pop, [{ transform: 'translateY(0)' }, { transform: 'translateY(-16%)', offset: 0.45 }, { transform: 'translateY(0)' }],
+    { duration: 420, easing: 'ease-out' });
+  await settle();
   const R = room();
   let to = Math.random() * R;
   if (Math.abs(to - x) < R / 5) to = x > R / 2 ? to / 3 : R - (R - to) / 3;
   await walk(to);
-  btn.classList.add('curious');
-  bubble(LINES[n]);
-  await act('tap', 700);
-  btn.classList.remove('curious');
+  await speak(text);
   busy = false;
 }
 
 fetch('assets/larry/larry_classic_full_color_v1.svg')
   .then((r) => { if (!r.ok) throw new Error('larry ' + r.status); return r.text(); })
   .then((text) => {
-    flip.innerHTML = text;
+    flip.innerHTML = '<span class="larry-lean">' + text + '</span>';
+    lean = flip.firstElementChild;
     const art = flip.querySelector('svg');
     art.setAttribute('aria-hidden', 'true');
     art.setAttribute('focusable', 'false');

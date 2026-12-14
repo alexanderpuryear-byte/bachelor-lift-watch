@@ -97,7 +97,8 @@ glasses=(f'<rect x="99" y="109" width="44" height="33" rx="11" fill="none" strok
 brows=(f'<g class="lr-browL">{L("M100 103 Q118 92 140 99",7.5)}</g>'
        f'<g class="lr-browR">{L("M160 99 Q182 90 202 101",7.5)}</g>')
 nose=f'<ellipse cx="150" cy="152" rx="14" ry="11" fill="{FUR}" stroke="{NAVY}" stroke-width="4"/>'+L("M144 148 Q147 145 151 145",2,' opacity=".6"')
-mouth=L("M136 172 Q151 180 166 167",3.6)
+mouth=(f'<g class="lr-mouth">'+L("M136 172 Q151 180 166 167",3.6,' class="lr-smile"')
+       +f'<path class="lr-talk" d="M141 170 Q151 168 161 169 Q158 182 150 182 Q143 181 141 170Z" fill="{NAVY}" opacity="0"/></g>')
 head=f'<g class="lr-head">{mane}<g class="lr-hat" transform="rotate(-5 150 96)">{hat}</g>{eyes}{glasses}{brows}{nose}{mouth}</g>'
 
 armR_pts=[(212,202),(236,208),(264,228),(276,256),(284,280),(280,300),(264,304),(252,290),(234,266),(220,240),(210,222)]
