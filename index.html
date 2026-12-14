@@ -113,12 +113,6 @@ section h2{margin-top:10px}
 }
 .note{margin:18px 0 0;max-width:44rem;font-size:14px;color:var(--muted)}
 
-/* ---------- Data feed (paper) ---------- */
-.feed{padding-top:0}
-.feed-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:16px 28px;margin:0 0 6px;padding:0 0 18px;border-bottom:1px solid var(--border)}
-.feed-meta dt{font:700 13px var(--font);color:var(--muted)}
-.feed-meta dd{margin:4px 0 0;font:900 18px/1.3 var(--font);color:var(--midnight)}
-.feed-meta a{color:var(--violet);text-decoration-thickness:2px;text-underline-offset:3px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
@@ -133,25 +127,17 @@ td.small{color:var(--muted)}
 .how li{padding-left:18px;position:relative}
 .how li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--violet)}
 .notice{margin:14px 0 0;font-size:14px;color:var(--ink)}
+.note .src{color:var(--violet);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
 
 /* ---------- Day by day (paper) ---------- */
 .days{padding-top:0}
 .pick{display:inline-flex;flex-direction:column;gap:6px;font:700 13px var(--font);color:var(--muted)}
 .pick select{min-width:14rem;padding:10px 40px 10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316115E' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--midnight);font:900 17px var(--font);appearance:none;-webkit-appearance:none;cursor:pointer}
 .pick select:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
-.day-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:20px 32px;margin-top:22px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.day-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:20px 32px;margin-top:22px;}
 .day-num{display:block;font:900 clamp(40px,5vw,56px)/1 var(--font);color:var(--midnight);font-variant-numeric:tabular-nums lining-nums}
 .day-label{display:block;margin-top:8px;padding-bottom:8px;border-bottom:2px solid var(--violet);font:700 15px/1.3 var(--font);color:var(--ink)}
 .day-names{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
-.checks{margin-top:16px}
-.checks summary{cursor:pointer;font:900 16px var(--font);color:var(--violet);padding:6px 0}
-.checks summary:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
-.sheet{margin-top:10px;font-size:14px}
-.sheet th,.sheet td{padding:8px 10px;border:1px solid var(--border)}
-.sheet th:first-child,.sheet td:first-child{padding-left:10px;position:sticky;left:0;background:var(--white)}
-.sheet thead th{background:var(--paper)}
-.sheet tr:last-child td{border-bottom:1px solid var(--border)}
-.sheet tbody tr:nth-child(even) td{background:#FBFAF7}
 
 footer{background:var(--midnight);color:var(--on-2);padding-block:32px 44px;font-size:14px}
 footer p{margin:4px 0}
@@ -209,7 +195,7 @@ footer b{color:var(--on)}
   <div class="wrap">
     <p class="eyebrow">Day by day</p>
     <h2>What ran each day.</h2>
-    <p class="lede">Pick a day to see which lifts ran and every 15-minute check behind it.</p>
+    <p class="lede">Pick a day to see which lifts ran.</p>
     <div class="card">
       <label class="pick"><span>Day</span><select id="h-day"><option>Loading&hellip;</option></select></label>
       <div class="day-stats">
@@ -217,45 +203,11 @@ footer b{color:var(--on)}
         <div class="day-stat"><span class="day-num" id="h-not">&nbsp;</span><span class="day-label" id="h-not-label">lifts didn't run</span><span class="day-names" id="h-not-names"></span></div>
         <div class="day-stat"><span class="day-num" id="h-pct">&nbsp;</span><span class="day-label">Lifts ran that day</span><span class="day-names">Share of posted lift time the checks found open.</span></div>
       </div>
-      <details class="checks">
-        <summary id="h-checks-sum">15-minute checks</summary>
-        <div class="scroll" id="h-checks"></div>
-      </details>
     </div>
+    <p class="note">Lift status is checked every 15 minutes from 9 AM to 3:30 PM Pacific. The page updates once a day at 5 PM Pacific. Only lifts with more than 300 ft of vertical are scored, against the hours Mt. Bachelor posts. Closed time counts as closed. <a class="src" href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></p>
   </div>
 </section>
 
-<section class="feed" id="feed">
-  <div class="wrap">
-    <p class="eyebrow">The data feed</p>
-    <h2 id="feed-head">Checking lift status&hellip;</h2>
-    <p class="lede">Every 15 minutes from 9 AM to 3:30 PM Pacific, the site checks Mt. Bachelor's public lift feed automatically. The page updates once a day at 5 PM Pacific.</p>
-    <p class="notice" id="feed-notice" hidden></p>
-    <div class="card">
-      <dl class="feed-meta">
-        <div><dt>Last check shown</dt><dd id="f-last">&nbsp;</dd></div>
-        <div><dt>Next update</dt><dd id="f-next">&nbsp;</dd></div>
-        <div><dt>Source</dt><dd><a href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></dd></div>
-      </dl>
-      <div class="scroll">
-        <table>
-          <thead><tr><th>Lift</th><th>Status</th><th>Posted hours</th><th class="num vcol">Vertical</th></tr></thead>
-          <tbody id="feed-rows"></tbody>
-        </table>
-      </div>
-    </div>
-    <ul class="how">
-      <li>Each check's status holds until the next check or the end of posted hours. The first check of the day also covers up to 45 minutes before it. Holds and delays count as closed.</li>
-      <li>Every percentage is measured against the hours Mt. Bachelor posts. Posted time that no check covers is not counted as run. It's shown as a stripe.</li>
-      <li>Only lifts with more than 300 ft of vertical are scored. Smaller lifts are listed but not scored.</li>
-      <li>A day's percent is the share of that day's posted lift time the checks found open. The season number is the average of the daily percents. Every open day counts the same.</li>
-      <li>A day counts as open when at least one lift was observed open. The season numbers cover open days only.</li>
-      <li>The page updates once a day at 5 PM Pacific. A day's checks appear after 5 PM that day.</li>
-      <li>Scheduled hours are the operating hours Mt. Bachelor posts for each lift that day. If a lift has no hours posted that day, we use its last posted hours. Red Chair is posted as select days only and is scored on 9 AM to 3:30 PM.</li>
-      <li id="provenance">Every observation comes from automatic checks.</li>
-    </ul>
-  </div>
-</section>
 </main>
 
 <footer>

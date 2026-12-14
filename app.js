@@ -71,21 +71,16 @@ function score(rawDays, lifts) {
   const big = lifts.filter((l) => Number(l.vertical) > MIN_VERTICAL_FT);
   const per = {};
   for (const l of big) per[l.id] = { id: l.id, name: short(l.name), vertical: Number(l.vertical), daily: [], ranShare: [], closedShare: [], noneShare: [], days: 0 };
-  let daysOpen = 0, first = null, last = null, latest = null, attempt = null;
-  const reports = []; // days with first-hand reports: { date, all }
+  let daysOpen = 0, first = null, last = null, latest = null;
   const history = []; // one entry per open day: { date, pct, ran, notRan, checks }
   for (const d of allDays.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)))) {
     for (const c of parse(d)) {
-      const auto = c.o.src === 'api' || c.o.src === 'none';
-      if (auto) attempt = { date: d.date, ...c };
       if (!c.o.err && Object.keys(c.lifts).length) latest = { date: d.date, ...c };
     }
   }
   for (const d of days.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)))) {
     const checks = parse(d);
     const good = checks.filter((c) => !c.o.err && Object.keys(c.lifts).length > 0);
-    const firstHand = good.filter((c) => c.o.src === 'report' || c.o.src === 'screenshot').length;
-    if (firstHand) reports.push({ date: d.date, all: firstHand === good.length });
     if (!good.some((c) => Object.values(c.lifts).includes('open'))) continue;
     daysOpen++; first = first || d.date; last = d.date;
     const cap = d.date === now.date ? now.min : 24 * 60; // a day still in progress counts only up to now
@@ -123,7 +118,7 @@ function score(rawDays, lifts) {
   const rows = Object.values(per).map((p) => ({ ...p, pct: p.daily.length ? 100 * mean(p.daily) : null,
     ran: mean(p.ranShare) || 0, closed: mean(p.closedShare) || 0, none: mean(p.noneShare) || 0 }))
     .sort((a, b) => (b.pct != null) - (a.pct != null) || (b.pct || 0) - (a.pct || 0) || b.days - a.days || b.vertical - a.vertical);
-  return { eff, daysOpen, first, last, rows, latest, attempt, big, now, reports, history, label: sz.label };
+  return { eff, daysOpen, first, last, rows, latest, big, now, history, label: sz.label };
 }
 
 /* ---------- masthead numbers ---------- */
@@ -251,50 +246,6 @@ function drawLifts(s) {
   });
 }
 
-/* ---------- the data feed ---------- */
-function drawFeed(s, lifts) {
-  const L = s.latest, A = s.attempt, now = s.now;
-  const notice = $('feed-notice');
-  notice.hidden = true;
-  if (!L) {
-    $('feed-head').textContent = 'No lift observations recorded yet.';
-    $('provenance').textContent = 'No observations recorded yet.';
-    return;
-  }
-  const open = s.big.filter((l) => L.lifts[l.id] === 'open').length;
-  const when = L.date === now.date ? clock(L.t) + ' check.' : clock(L.t) + ' check on ' + day(L.date) + '.';
-  $('feed-head').textContent = open + ' of ' + s.big.length + ' lifts open at the ' + when;
-  $('f-last').textContent = day(L.date) + ', ' + clock(L.t);
-  $('f-next').textContent = hour(PUBLISH_MIN) + (now.min < PUBLISH_MIN ? ' today' : ' tomorrow');
-  const lastText = 'Last successful check: ' + day(L.date) + ', ' + clock(L.t) + '.';
-  if (A && A.o.err && (A.date > L.date || (A.date === L.date && A.t > L.t))) {
-    notice.textContent = 'The lift feed is temporarily unavailable. ' + lastText;
-    notice.hidden = false;
-  }
-  const rep = s.reports;
-  const listDays = (arr) => (arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1]);
-  $('provenance').textContent = rep.length
-    ? 'First-hand reports cover ' + listDays(rep.map((r) => (r.all ? '' : 'part of ') + monthDay(r.date))) + '. Everything else comes from automatic checks.'
-    : 'Every observation comes from automatic checks.';
-  const tb = $('feed-rows');
-  tb.replaceChildren();
-  const scored = (l) => Number(l.vertical) > MIN_VERTICAL_FT;
-  const sorted = lifts.slice().sort((a, b) => scored(b) - scored(a) || Number(b.vertical) - Number(a.vertical));
-  for (const l of sorted) {
-    const small = !scored(l);
-    const st = STATUS[L.lifts[l.id]] || ['Not listed', 's-muted'];
-    const s1 = el('span', 'st'); s1.append(el('i', 'sq ' + st[1]), st[0]);
-    const posted = span(L.hours[l.id]);
-    const raw = L.o.posted && L.o.posted[l.id];
-    const hours = posted ? hour(posted[0]) + ' to ' + hour(posted[1]) : raw ? raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase() : 'Not posted';
-    const tr = el('tr');
-    const td2 = el('td'); td2.append(s1);
-    tr.append(el('td', small ? 'small' : null, l.name), td2, el('td', 'hrs' + (small ? ' small' : ''), hours),
-      el('td', 'num vcol' + (small ? ' small' : ''), Number(l.vertical).toLocaleString('en-US') + ' ft'));
-    tb.append(tr);
-  }
-}
-
 /* ---------- day picker on the mountain ---------- */
 let PICK = null;
 function drawPicker(s) {
@@ -327,8 +278,6 @@ function drawHistory(s) {
     $('h-ran').textContent = $('h-not').textContent = $('h-pct').textContent = '0';
     $('h-pct').textContent = 'No data';
     $('h-ran-names').textContent = $('h-not-names').textContent = '';
-    $('h-checks-sum').textContent = '15-minute checks';
-    $('h-checks').replaceChildren();
     return;
   }
   sel.disabled = false;
@@ -346,32 +295,6 @@ function drawHistory(s) {
   $('h-not-label').textContent = 'of ' + total + (h.notRan.length === 1 ? " lift didn't run" : " lifts didn't run");
   $('h-not-names').textContent = h.notRan.length ? list(h.notRan) + '.' : 'None.';
   $('h-pct').textContent = pct(h.pct);
-  // The 15-minute checks for that day, one row per check, one column per scored lift.
-  const ids = s.big.slice().sort((a, b) => Number(b.vertical) - Number(a.vertical)).map((l) => l.id);
-  $('h-checks-sum').textContent = h.checks.length + (h.checks.length === 1 ? ' check' : ' checks') + ' on ' + monthDay(h.date);
-  const t = el('table', 'sheet');
-  const hr = el('tr');
-  hr.append(el('th', null, 'Time'));
-  for (const id of ids) hr.append(el('th', null, names[id] || id));
-  hr.append(el('th', null, 'Source'));
-  const thead = el('thead'); thead.append(hr);
-  const tb = el('tbody');
-  const SRC = { api: 'Automatic', none: 'Automatic', report: 'Report', screenshot: 'Screenshot' };
-  for (const c of h.checks) {
-    const tr = el('tr');
-    tr.append(el('td', null, clock(c.t)));
-    for (const id of ids) {
-      const st = c.o.err ? null : STATUS[c.lifts[id]];
-      const td = el('td');
-      if (st) { const x = el('span', 'st'); x.append(el('i', 'sq ' + st[1]), st[0]); td.append(x); } else td.textContent = c.o.err ? 'Check failed' : 'Not listed';
-      if (!st) td.className = 'small';
-      tr.append(td);
-    }
-    tr.append(el('td', 'small', SRC[c.o.src] || 'Unknown'));
-    tb.append(tr);
-  }
-  t.append(thead, tb);
-  $('h-checks').replaceChildren(t);
 }
 
 /* ---------- load ---------- */
@@ -383,7 +306,7 @@ async function load() {
     const days = (await Promise.all(index.map((d) => get('data/days/' + d + '.json').catch(() => null)))).filter(Boolean);
     LIFTS = lifts; MTN = mtn;
     STATE = score(days, lifts);
-    drawHero(STATE); drawPicker(STATE); drawMap(STATE); drawLifts(STATE); drawHistory(STATE); drawFeed(STATE, lifts);
+    drawHero(STATE); drawPicker(STATE); drawMap(STATE); drawLifts(STATE); drawHistory(STATE);
   } catch (e) {
     $('updated').textContent = "The lift data didn't load. Refresh the page to try again.";
     $('s-eff-note').textContent = '';
