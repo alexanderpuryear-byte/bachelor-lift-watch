@@ -152,14 +152,16 @@ function drawMap(s) {
   const k = vb[2] / Math.max(box.clientWidth, 1);        // SVG units per screen pixel
   const dpr = window.devicePixelRatio || 1;
   box.replaceChildren(svg('title', { id: 'map-title' }));
-  box.firstChild.textContent = "Mt. Bachelor's lifts at the last check";
+  box.firstChild.textContent = "Mt. Bachelor's lifts on the chosen day";
   box.append(svg('image', { href: box.clientWidth * dpr > 1300 ? 'assets/mountain-2400.webp' : 'assets/mountain-1200.webp', x: 0, y: 0, width: W, height: H }));
   const defs = svg('defs', {});
   const grad = svg('linearGradient', { id: 'fade-top', x1: 0, y1: 0, x2: 0, y2: 1 });
   grad.append(svg('stop', { offset: 0, 'stop-color': C.midnight, 'stop-opacity': 1 }), svg('stop', { offset: 1, 'stop-color': C.midnight, 'stop-opacity': 0 }));
   defs.append(grad);
   box.append(defs, svg('rect', { x: vb[0], y: vb[1], width: vb[2], height: vb[3] * 0.16, fill: 'url(#fade-top)' }));
-  const status = s.latest ? s.latest.lifts : {};
+  // The map shows the chosen day: green if the lift ran that day, coral if it didn't.
+  const D = s.history.find((h) => h.date === PICK) || s.history[s.history.length - 1] || null;
+  const ranSet = new Set(D ? D.ran : []);
   const big = new Set(s.big.map((l) => l.id));
   const byId = Object.fromEntries(s.rows.map((r) => [r.id, r]));
   const names = Object.fromEntries((LIFTS || []).map((l) => [l.id, short(l.name)]));
@@ -182,8 +184,7 @@ function drawMap(s) {
       box.append(g);
       continue;
     }
-    const st = status[id];
-    const run = st === 'open';
+    const run = ranSet.has(id);
     const color = run ? C.green : C.coral;
     g.append(svg('line', { x1, y1, x2, y2, stroke: C.white, 'stroke-width': run ? 9.5 : 7, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round' }));
     g.append(svg('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': run ? 6 : 3.5, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round' }));
@@ -203,7 +204,7 @@ function drawMap(s) {
       g.append(label);
     }
     const r = byId[id];
-    const text = (names[id] || id) + ': ' + (STATUS[st] ? STATUS[st][0].toLowerCase() : 'not listed') + ' at the last check. Ran ' + pct(r ? r.pct : null) + ' this season.';
+    const text = (names[id] || id) + (D ? (run ? ' ran on ' : " didn't run on ") + monthDay(D.date) + '. ' : ': ') + 'Ran ' + pct(r ? r.pct : null) + ' this season.';
     const hit = svg('line', { x1, y1, x2, y2, stroke: 'transparent', 'stroke-width': 18, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'stroke', tabindex: 0 });
     hit.append(svg('title', {})); hit.firstChild.textContent = text;
     hit.addEventListener('pointermove', (ev) => showTip(ev, text));
@@ -217,23 +218,16 @@ function drawMap(s) {
     t.textContent = 'Summit 9,065 ft';
     box.append(t);
   }
-  $('map-note').textContent = s.latest ? 'Lift status at the ' + clock(s.latest.t) + ' check, ' + day(s.latest.date) + '.' : '';
+  $('map-note').textContent = D ? 'Lifts that ran on ' + day(D.date) + ': ' + D.ran.length + ' of ' + (D.ran.length + D.notRan.length) + '.' : '';
 }
 
 /* ---------- lift by lift ---------- */
 function drawLifts(s) {
   const rows = s.rows, M = rows.length;
-  const notYet = rows.filter((r) => r.days === 0);
-  const checked = rows.filter((r) => r.pct != null);
-  const allRan = checked.length > 0 && checked.every((r) => r.pct === 100);
-  $('lift-sub').hidden = !(checked.length && new Set(rows.map((r) => Math.round(10 * (r.pct || 0)))).size > 1); // only when the numbers differ
-  $('lift-status').textContent = !checked.length
-    ? 'No lift observations recorded yet this season.'
-    : allRan
-      ? 'Every lift with posted hours was observed open throughout them. A thoroughly uneventful result. Wonderful.'
-      : notYet.length
-        ? notYet.length + ' of ' + M + (notYet.length === 1 ? " lifts hasn't" : " lifts haven't") + ' been observed open this season.'
-        : 'Every lift has been observed open at least once this season.';
+  // Built only from the counts, so it stays true as the data changes.
+  $('lift-lede').textContent = s.daysOpen
+    ? M + ' lifts, ranked by the average share of their posted hours that ran across ' + s.daysOpen + (s.daysOpen === 1 ? ' open day.' : ' open days.')
+    : 'No lift observations recorded yet this season.';
   const ol = $('rows');
   ol.replaceChildren();
   rows.forEach((r, i) => {
@@ -301,8 +295,27 @@ function drawFeed(s, lifts) {
   }
 }
 
-/* ---------- day by day ---------- */
+/* ---------- day picker on the mountain ---------- */
 let PICK = null;
+function drawPicker(s) {
+  const H = s.history; // oldest first, so the slider moves forward in time
+  const sel = $('m-day'), rng = $('m-slide');
+  sel.replaceChildren();
+  if (!H.length) { sel.disabled = rng.disabled = true; sel.append(el('option', null, 'No open days yet')); return; }
+  sel.disabled = false; rng.disabled = H.length < 2;
+  for (const h of H.slice().reverse()) { const o = el('option', null, day(h.date)); o.value = h.date; sel.append(o); }
+  if (!PICK || !H.some((h) => h.date === PICK)) PICK = H[H.length - 1].date;
+  sel.value = PICK;
+  rng.min = 0; rng.max = H.length - 1; rng.value = H.findIndex((h) => h.date === PICK);
+  rng.setAttribute('aria-valuetext', day(PICK));
+}
+function pick(date) {
+  if (!STATE || !date) return;
+  PICK = date;
+  drawPicker(STATE); drawMap(STATE); drawHistory(STATE);
+}
+
+/* ---------- day by day ---------- */
 function drawHistory(s) {
   const H = s.history.slice().reverse(); // newest first
   const sel = $('h-day');
@@ -370,7 +383,7 @@ async function load() {
     const days = (await Promise.all(index.map((d) => get('data/days/' + d + '.json').catch(() => null)))).filter(Boolean);
     LIFTS = lifts; MTN = mtn;
     STATE = score(days, lifts);
-    drawHero(STATE); drawMap(STATE); drawLifts(STATE); drawHistory(STATE); drawFeed(STATE, lifts);
+    drawHero(STATE); drawPicker(STATE); drawMap(STATE); drawLifts(STATE); drawHistory(STATE); drawFeed(STATE, lifts);
   } catch (e) {
     $('updated').textContent = "The lift data didn't load. Refresh the page to try again.";
     $('s-eff-note').textContent = '';
@@ -382,7 +395,9 @@ new ResizeObserver(() => {
   if (!STATE || Math.abs(w - lastW) < 2) return;
   lastW = w; cancelAnimationFrame(frame); frame = requestAnimationFrame(() => drawMap(STATE));
 }).observe($('mtn'));
-$('h-day').addEventListener('change', (e) => { PICK = e.target.value; if (STATE) drawHistory(STATE); });
+$('h-day').addEventListener('change', (e) => pick(e.target.value));
+$('m-day').addEventListener('change', (e) => pick(e.target.value));
+$('m-slide').addEventListener('input', (e) => { if (STATE && STATE.history[+e.target.value]) pick(STATE.history[+e.target.value].date); });
 setInterval(() => { if (document.visibilityState === 'visible') load(); }, 5 * 60 * 1000);
 load();
 })();

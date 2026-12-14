@@ -69,6 +69,11 @@ h2{font:900 clamp(24px,3vw,32px)/1.15 var(--font)}
 }
 .status-row{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:clamp(24px,3vw,36px) 0 0;font-size:13px;color:var(--on-3)}
 .status-row .key{font-size:13px;color:var(--on-2)}
+.day-pick{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;font:700 14px var(--font);color:var(--on-2)}
+.day-pick select{padding:9px 38px 9px 12px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--on);font:900 16px var(--font);appearance:none;-webkit-appearance:none;cursor:pointer}
+.day-pick select option{color:var(--ink);background:var(--white)}
+.day-pick input[type=range]{flex:1 1 12rem;max-width:26rem;height:44px;accent-color:var(--gold);cursor:pointer}
+.day-pick :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .mtn{position:relative;margin:clamp(8px,2vw,20px) 0 0}
 .mtn svg{display:block;width:100%;height:auto}
 .mtn-note{margin:0;padding:10px var(--pad) 24px;font-size:13px;color:var(--on-3)}
@@ -173,10 +178,15 @@ footer b{color:var(--on)}
         <div class="stat"><span class="stat-num" id="s-days">&nbsp;</span><span class="stat-label">Days open</span><span class="stat-note" id="s-days-note">&nbsp;</span></div>
       </div>
     </div>
-    <div class="status-row"><span id="updated">Checking lift status&hellip;</span><ul class="key"><li><i class="sq s-open"></i>Open at last check shown</li><li><i class="sq s-closed"></i>Closed at last check shown</li></ul></div>
+    <div class="status-row"><span id="updated">Checking lift status&hellip;</span><ul class="key"><li><i class="sq s-open"></i>Ran that day</li><li><i class="sq s-closed"></i>Didn't run that day</li></ul></div>
+    <div class="day-pick">
+      <label for="m-day">Show the lifts on</label>
+      <select id="m-day"><option>Loading&hellip;</option></select>
+      <input type="range" id="m-slide" min="0" max="0" step="1" value="0" aria-label="Slide through the days">
+    </div>
   </div>
   <figure class="mtn" id="mtn" aria-label="Mt. Bachelor seen from the north, with each lift in its real position">
-    <svg id="map" viewBox="0 280 2400 1156" role="img" aria-labelledby="map-title"><title id="map-title">Mt. Bachelor's lifts at the last check</title></svg>
+    <svg id="map" viewBox="0 280 2400 1156" role="img" aria-labelledby="map-title"><title id="map-title">Mt. Bachelor's lifts on the chosen day</title></svg>
     <p class="mtn-note" id="map-note"></p>
   </figure>
 </header>
@@ -186,7 +196,7 @@ footer b{color:var(--on)}
   <div class="wrap">
     <p class="eyebrow">Lift by lift</p>
     <h2>The season, chair by chair.</h2>
-    <p class="lede"><span id="lift-sub">Same mountain. Different numbers.</span> <b id="lift-status"></b></p>
+    <p class="lede" id="lift-lede"></p>
     <div class="card">
       <ul class="key" aria-label="Bar key"><li><i class="sq s-ran"></i>Ran</li><li><i class="sq s-closed"></i>Closed</li><li><i class="sq s-none"></i>No check</li></ul>
       <ol class="rows" id="rows"></ol>
