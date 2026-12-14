@@ -7,7 +7,12 @@
 <meta name="description" content="Independent lift performance tracking for Mt. Bachelor. How much of the posted lift time ran this season.">
 <meta property="og:title" content="The Lift Ledger">
 <meta property="og:description" content="All the lifts. None of the spin. Independent lift performance tracking for Mt. Bachelor.">
-<meta property="og:image" content="assets/mountain-1200.webp">
+<meta property="og:image" content="https://www.theliftledger.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Lift Ledger: the season average of Mt. Bachelor's posted lift time that ran.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.theliftledger.com/assets/share.png">
 <meta name="theme-color" content="#16115E">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -62,7 +67,7 @@ h2{font:900 clamp(24px,3vw,32px)/1.15 var(--font)}
 .stat{min-width:9rem}
 .stat + .stat{min-width:5.5rem}
 .stat-num{display:block;font:900 clamp(64px,8vw,96px)/.95 var(--font);letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
-.stat-label{display:block;margin-top:10px;padding-bottom:10px;border-bottom:2px solid var(--violet);font:700 16px/1.3 var(--font)}
+.stat-label{display:block;margin-top:10px;padding-bottom:10px;border-bottom:2px solid var(--gold);font:700 16px/1.3 var(--font)}
 .stat-note{display:block;margin-top:8px;font:400 13px/1.45 var(--font);color:var(--on-3);max-width:15rem}
 @media (min-width:900px){
   .overview{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;column-gap:clamp(32px,5vw,72px)}
@@ -70,11 +75,25 @@ h2{font:900 clamp(24px,3vw,32px)/1.15 var(--font)}
 }
 .status-row{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:clamp(24px,3vw,36px) 0 0;font-size:13px;color:var(--on-3)}
 .status-row .key{font-size:13px;color:var(--on-2)}
-.day-pick{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;font:700 14px var(--font);color:var(--on-2)}
-.day-pick select{padding:9px 38px 9px 12px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--on);font:900 16px var(--font);appearance:none;-webkit-appearance:none;cursor:pointer}
-.day-pick select option{color:var(--ink);background:var(--white)}
-.day-pick input[type=range]{flex:1 1 12rem;max-width:26rem;height:44px;accent-color:var(--gold);cursor:pointer}
-.day-pick :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.secnav{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:14px;font:700 14px var(--font)}
+.secnav a{color:var(--on-2);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.secnav a:hover,.secnav a:focus-visible{color:var(--on);border-bottom-color:var(--gold);outline:none}
+@media (max-width:699px){.secnav{flex-wrap:nowrap;overflow-x:auto;gap:18px}.secnav a{flex:none}}
+.days-pick{position:relative;z-index:2;margin-top:18px}
+.pick-label{margin:0 0 8px;font-size:13px;color:var(--on-3)}
+.pick-label b{color:var(--on);font-weight:700}
+.days-chart{display:flex;align-items:flex-end;gap:4px;height:96px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.dbar{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;width:34px;height:100%;padding:0;border:0;background:none;color:var(--on-3);font:700 11px var(--font);cursor:pointer}
+.dcol{position:relative;flex:1;width:100%;border-radius:5px;background:rgba(255,255,255,.10);overflow:hidden}
+.dcol i{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.72);border-radius:5px 5px 0 0}
+.dbar:hover .dcol i{background:#FFFFFF}
+.dbar.on .dcol{box-shadow:inset 0 0 0 2px var(--gold)}
+.dbar.on .dcol i{background:var(--gold)}
+.dbar.on{color:var(--gold)}
+.dbar:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.dlab{white-space:nowrap;font-size:10.5px}
+@media (max-width:520px){.stat-num{font-size:60px}.stat{min-width:0}}
+.chart-empty{margin:0;font-size:14px;color:var(--on-2)}
 .mtn{position:relative;margin:clamp(8px,2vw,20px) 0 0}
 .mtn svg{display:block;width:100%;height:auto}
 .mtn-note{margin:0;padding:10px var(--pad) 24px;font-size:13px;color:var(--on-3)}
@@ -104,7 +123,7 @@ section h2{margin-top:10px}
 .pct.pct-none{font-size:14px;color:var(--muted)}
 .bar{grid-area:bar;display:flex;height:12px;border-radius:999px;background:var(--border);overflow:hidden}
 .bar i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
-.bar .b-ran{background:var(--violet)} .bar .b-closed{background:var(--coral)} .bar .b-none{background:var(--nocheck)}
+.bar .b-ran{background:var(--violet)} .bar .b-hold{background:var(--gold)} .bar .b-expected{background:#8E8CB0} .bar .b-closed{background:var(--coral)} .bar .b-none{background:var(--nocheck)}
 .meta{grid-area:meta;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .meta b{color:var(--ink);font-weight:700}
 .pill{display:inline-flex;align-items:center;margin-left:10px;padding:2px 9px;border-radius:999px;background:var(--green);color:var(--midnight);font:700 12px/1.6 var(--font);vertical-align:3px;white-space:nowrap}
@@ -131,17 +150,16 @@ td.small{color:var(--muted)}
 .note .src{color:var(--violet);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
 
 /* ---------- Day by day (paper) ---------- */
-.days{padding-top:0}
-.pick{display:inline-flex;flex-direction:column;gap:6px;font:700 13px var(--font);color:var(--muted)}
-.pick select{min-width:14rem;padding:10px 40px 10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316115E' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--midnight);font:900 17px var(--font);appearance:none;-webkit-appearance:none;cursor:pointer}
-.pick select:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
-.day-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:20px 32px;margin-top:22px;}
+.days{padding-bottom:0}
+.lede b{color:var(--midnight);font-weight:900}
+.day-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:20px 32px}
 .day-num{display:block;font:900 clamp(40px,5vw,56px)/1 var(--font);color:var(--midnight);font-variant-numeric:tabular-nums lining-nums}
 .day-label{display:block;margin-top:8px;padding-bottom:8px;border-bottom:2px solid var(--violet);font:700 15px/1.3 var(--font);color:var(--ink)}
 .day-names{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 
 footer{background:var(--midnight);color:var(--on-2);padding-block:32px 44px;font-size:14px}
 footer p{margin:4px 0}
+footer a{color:var(--on);text-underline-offset:3px}
 footer b{color:var(--on)}
 [hidden]{display:none!important}
 </style>
@@ -154,6 +172,7 @@ footer b{color:var(--on)}
       <a class="logo" href="#top" aria-label="The Lift Ledger"><img src="assets/logo-reverse.png" width="230" height="70" alt="The Lift Ledger"></a>
       <p class="tagline"><b>All the lifts. <span>None of the spin.</span></b><small>Independent lift performance tracking for Mt. Bachelor.</small></p>
     </div>
+    <nav class="secnav" aria-label="Sections"><a href="#top">Season</a><a href="#days">The day</a><a href="#lifts">Lift by lift</a><a href="#how">How we count</a></nav>
     <div class="overview">
       <div>
         <p class="eyebrow">Mt. Bachelor / <span id="season-label">Season</span></p>
@@ -166,10 +185,9 @@ footer b{color:var(--on)}
       </div>
     </div>
     <div class="status-row"><span id="updated">Checking lift status&hellip;</span><ul class="key" id="map-key" aria-label="Lift status key"></ul></div>
-    <div class="day-pick">
-      <label for="m-day">Pick a day</label>
-      <select id="m-day"><option>Loading&hellip;</option></select>
-      <input type="range" id="m-slide" min="0" max="0" step="1" value="0" aria-label="Slide through the days">
+    <div class="days-pick">
+      <p class="pick-label"><b>Every open day.</b> Each bar is one day. Pick one to see it on the mountain.</p>
+      <div class="days-chart" id="days-chart" role="group" aria-label="Every open day"></div>
     </div>
   </div>
   <figure class="mtn" id="mtn" aria-label="Mt. Bachelor seen from the north, with each lift in its real position">
@@ -179,43 +197,46 @@ footer b{color:var(--on)}
 </header>
 
 <main>
-<section id="lifts">
-  <div class="wrap">
-    <p class="eyebrow">Lift by lift</p>
-    <h2>The season, chair by chair.</h2>
-    <p class="lede" id="lift-lede"></p>
-    <div class="card">
-      <ul class="key" aria-label="Bar key"><li><i class="sq s-ran"></i>Ran</li><li><i class="sq s-closed"></i>Closed</li><li><i class="sq s-none"></i>No check</li></ul>
-      <ol class="rows" id="rows"></ol>
-    </div>
-    <p class="note">Each lift's number is its average day. A day's number is the share of its posted hours that ran. 100% means open to close, every open day.</p>
-  </div>
-</section>
-
 <section class="days" id="days">
   <div class="wrap">
     <p class="eyebrow">Day by day</p>
     <h2>The day, lift by lift.</h2>
-    <p class="lede">Pick a date to see what ran and what didn't.</p>
+    <p class="lede"><b id="h-date">&nbsp;</b> Pick another day on the chart above.</p>
     <div class="card">
-      <label class="pick"><span>Day</span><select id="h-day"><option>Loading&hellip;</option></select></label>
       <div class="day-stats">
         <div class="day-stat"><span class="day-num" id="h-ran">&nbsp;</span><span class="day-label" id="h-ran-label">lifts ran</span><span class="day-names" id="h-ran-names"></span></div>
         <div class="day-stat"><span class="day-num" id="h-not">&nbsp;</span><span class="day-label" id="h-not-label">lifts didn't run</span><span class="day-names" id="h-not-names"></span></div>
         <div class="day-stat"><span class="day-num" id="h-pct">&nbsp;</span><span class="day-label">Lifts ran that day</span><span class="day-names">Share of the day's posted lift hours that ran.</span></div>
       </div>
     </div>
-    <p class="note">How we count. We check Mt. Bachelor's lift feed every 15 minutes from 9 AM to 3:30 PM Pacific, which is a perfectly normal way to spend a day. The page updates once a day at 5 PM Pacific. Every lift with more than 300 ft of vertical is scored against the hours Mt. Bachelor posts. A day counts once any public lift opens. Holds and delays count as closed. <a class="src" href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></p>
+
   </div>
 </section>
+
+<section id="lifts">
+  <div class="wrap">
+    <p class="eyebrow">Lift by lift</p>
+    <h2>The season, chair by chair.</h2>
+    <p class="lede" id="lift-lede"></p>
+    <div class="card">
+      <ul class="key" aria-label="Bar key"><li><i class="sq s-ran"></i>Ran</li><li><i class="sq s-hold"></i>On hold</li><li><i class="sq s-expected"></i>Expected</li><li><i class="sq s-closed"></i>Closed</li><li><i class="sq s-none"></i>No check</li></ul>
+      <ol class="rows" id="rows"></ol>
+    </div>
+    <p class="note">Each lift's number is its average day. A day's number is the share of its posted hours that ran. 100% means open to close, every open day.</p>
+    <p class="note how" id="how"><b>How we count.</b> We check Mt. Bachelor's lift feed every 15 minutes from 9 AM to 3:30 PM Pacific, which is a perfectly normal way to spend a day. The page updates once a day at 5 PM Pacific. Every lift with more than 300 ft of vertical is scored against the hours Mt. Bachelor posts. A day counts once any public lift opens. Holds and delays count as closed. <a class="src" href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></p>
+  </div>
+</section>
+
 
 </main>
 
 <footer>
   <div class="wrap">
     <p><b>Independent. Not affiliated with Mt. Bachelor.</b></p>
+    <p id="foot-updated">Updates daily at 5 PM Pacific.</p>
+    <p>Source: <a href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">Mt. Bachelor's lift and trail report</a>, checked every 15 minutes from 9 AM to 3:30 PM Pacific.</p>
     <p>Anyway, that's the ledger. We're going skiing.</p>
-    <p>Sources: Mt. Bachelor public lift feed. Terrain: USGS 3DEP via AWS Terrain Tiles. Lift lines: &copy; OpenStreetMap contributors.</p>
+    <p>Terrain: USGS 3DEP via AWS Terrain Tiles. Lift lines: &copy; OpenStreetMap contributors.</p>
   </div>
 </footer>
 

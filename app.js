@@ -83,7 +83,7 @@ function score(rawDays, lifts) {
   const days = sz.days;
   const big = lifts.filter((l) => Number(l.vertical) > MIN_VERTICAL_FT);
   const per = {};
-  for (const l of big) per[l.id] = { id: l.id, name: short(l.name), vertical: Number(l.vertical), daily: [], ranShare: [], closedShare: [], noneShare: [], days: 0 };
+  for (const l of big) per[l.id] = { id: l.id, name: short(l.name), vertical: Number(l.vertical), daily: [], shares: [], days: 0 };
   let daysOpen = 0, first = null, last = null, latest = null;
   const history = []; // one entry per open day: { date, pct, ran, notRan, checks }
   for (const d of allDays.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)))) {
@@ -126,7 +126,10 @@ function score(rawDays, lifts) {
       segs[l.id] = seg;
       const sched = end - win[0];
       const p = per[l.id];
-      p.daily.push(o / sched); p.ranShare.push(o / sched); p.closedShare.push((s - o) / sched); p.noneShare.push((sched - s) / sched);
+      p.daily.push(o / sched);
+      const sh = {};
+      for (const [k2, m2] of seg) sh[k2] = (sh[k2] || 0) + m2 / sched;
+      p.shares.push(sh);
       if (o > 0) { p.days++; ran.push(l.id); } else notRan.push(l.id);
       dayOpen += o; daySched += sched;
     }
@@ -135,8 +138,10 @@ function score(rawDays, lifts) {
   }
   // The season number is the average of the daily percents. Every open day counts the same.
   const eff = mean(history.filter((h) => h.pct != null).map((h) => h.pct));
+  // Each lift's bar: the average day's share of posted time in each status.
+  const avgShare = (p, k2) => mean(p.shares.map((sh) => sh[k2] || 0)) || 0;
   const rows = Object.values(per).map((p) => ({ ...p, pct: p.daily.length ? 100 * mean(p.daily) : null,
-    ran: mean(p.ranShare) || 0, closed: mean(p.closedShare) || 0, none: mean(p.noneShare) || 0 }))
+    share: Object.fromEntries(['open', 'hold', 'expected', 'closed', 'none'].map((k2) => [k2, avgShare(p, k2)])) }))
     .sort((a, b) => (b.pct != null) - (a.pct != null) || (b.pct || 0) - (a.pct || 0) || b.vertical - a.vertical);
   return { eff, daysOpen, first, last, rows, latest, big, now, history, label: sz.label };
 }
@@ -154,7 +159,9 @@ function drawHero(s) {
   $('s-days').textContent = String(s.daysOpen);
   $('season-label').textContent = s.label;
   $('s-days-note').textContent = s.first ? 'Since ' + monthDay(s.first) : '';
-  $('updated').textContent = s.latest ? 'Last checked ' + day(s.latest.date) + ' at ' + clock(s.latest.t) : 'No lift observations recorded yet.';
+  const last = s.latest ? 'Last checked ' + day(s.latest.date) + ' at ' + clock(s.latest.t) + '. Updates daily at 5 PM Pacific.' : 'No lift observations recorded yet. Updates daily at 5 PM Pacific.';
+  $('updated').textContent = last;
+  $('foot-updated').textContent = last;
 }
 
 /* ---------- the mountain ---------- */
@@ -185,6 +192,7 @@ function drawMap(s) {
   const fig = $('mtn');
   fig.querySelectorAll('.tip').forEach((t) => t.remove());
   const tip = el('div', 'tip'); tip.hidden = true; fig.append(tip);
+  fig.onclick = () => { tip.hidden = true; }; // a tap off the lines closes the note
   const showTip = (ev, text) => {
     const r = fig.getBoundingClientRect();
     tip.textContent = text; tip.hidden = false;
@@ -215,15 +223,16 @@ function drawMap(s) {
     for (const [cx, cy, r, st] of [[x1, y1, 4.4, seg[0][0]], [x2, y2, 5.2, seg[seg.length - 1][0]]]) {
       g.append(svg('circle', { cx, cy, r: r * k, fill: C.white, stroke: SCOLOR[st], 'stroke-width': 2.4, 'vector-effect': 'non-scaling-stroke' }));
     }
-    if (box.clientWidth >= 700) {
+    { // every lift is named, on phones too
+      const fs = wide ? 13 : 11;
       const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
       const flip = ang > 90 || ang < -90;
       const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
       const a = flip ? ang + 180 : ang;
       const len = Math.hypot(x2 - x1, y2 - y1) || 1;
-      const off = 12 * k, nx = (y2 - y1) / len, ny = -(x2 - x1) / len;
+      const off = (wide ? 12 : 9) * k, nx = (y2 - y1) / len, ny = -(x2 - x1) / len;
       const sx = mx + nx * off * (flip ? -1 : 1), sy = my + ny * off * (flip ? -1 : 1);
-      const label = svg('text', { x: sx, y: sy, class: 'lbl', 'text-anchor': 'middle', transform: 'rotate(' + a.toFixed(1) + ' ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ')', 'font-size': 13 * k, 'stroke-width': 3.4 * k });
+      const label = svg('text', { x: sx, y: sy, class: 'lbl', 'text-anchor': 'middle', transform: 'rotate(' + a.toFixed(1) + ' ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ')', 'font-size': fs * k, 'stroke-width': 3.4 * k });
       label.textContent = names[id] || id;
       g.append(label);
     }
@@ -236,7 +245,10 @@ function drawMap(s) {
     const hit = svg('line', { x1, y1, x2, y2, stroke: 'transparent', 'stroke-width': 18, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'stroke', tabindex: 0 });
     hit.append(svg('title', {})); hit.firstChild.textContent = text;
     hit.addEventListener('pointermove', (ev) => showTip(ev, text));
-    hit.addEventListener('pointerleave', () => { tip.hidden = true; });
+    hit.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse') tip.hidden = true; });
+    hit.addEventListener('click', (ev) => { ev.stopPropagation(); showTip(ev, text); });
+    hit.addEventListener('focus', () => { const b = hit.getBoundingClientRect(); showTip({ clientX: b.left + b.width / 2, clientY: b.top + b.height / 2 }, text); });
+    hit.addEventListener('blur', () => { tip.hidden = true; });
     g.append(hit);
     box.append(g);
   }
@@ -267,10 +279,10 @@ function drawLifts(s) {
     const n = el('span', 'name', r.name);
     who.append(n, el('span', 'vert', r.vertical.toLocaleString('en-US') + ' ft vertical'));
     const bar = el('span', 'bar');
-    const parts = [['b-ran', r.ran], ['b-closed', r.closed], ['b-none', r.none]];
-    const fills = parts.map(([cls, v]) => { const seg = el('i', cls); bar.append(seg); return [seg, v]; });
+    const order = [['open', 'b-ran', 'ran'], ['hold', 'b-hold', 'on hold'], ['expected', 'b-expected', 'expected'], ['closed', 'b-closed', 'closed'], ['none', 'b-none', 'no check']];
+    const fills = order.map(([k2, cls]) => { const seg = el('i', cls); bar.append(seg); return [seg, r.share[k2]]; });
     bar.setAttribute('role', 'img');
-    bar.setAttribute('aria-label', r.name + ': ran ' + pct(100 * r.ran) + ', closed ' + pct(100 * r.closed) + ', no check ' + pct(100 * r.none));
+    bar.setAttribute('aria-label', r.name + ': ' + order.filter(([k2]) => r.share[k2] > 0).map(([k2, , word]) => word + ' ' + pct(100 * r.share[k2])).join(', '));
     const meta = el('span', 'meta');
     meta.append(el('b', null, String(r.days)), (r.days === 1 ? ' day ran' : ' days ran') + ' of ' + s.daysOpen + (s.daysOpen === 1 ? ' day open' : ' days open'));
     li.append(who, r.pct != null ? el('span', 'pct', pct(r.pct)) : el('span', 'pct pct-none', 'No posted hours'), bar, meta);
@@ -288,17 +300,36 @@ function drawKey() {
   if (ul.childElementCount) return;
   for (const st of ['open', 'closed', 'hold', 'expected']) { const li = el('li'); li.append(icon(st), STATUS[st][0]); ul.append(li); }
 }
+// Every open day as a bar, oldest on the left. A bar's height is that day's percent. Picking a
+// bar shows that day on the mountain and in the day numbers below it.
 function drawPicker(s) {
-  const H = s.history; // oldest first, so the slider moves forward in time
-  const sel = $('m-day'), rng = $('m-slide');
-  sel.replaceChildren();
-  if (!H.length) { sel.disabled = rng.disabled = true; sel.append(el('option', null, 'No open days yet')); return; }
-  sel.disabled = false; rng.disabled = H.length < 2;
-  for (const h of H.slice().reverse()) { const o = el('option', null, day(h.date)); o.value = h.date; sel.append(o); }
+  const H = s.history;
+  const box = $('days-chart');
+  box.replaceChildren();
+  if (!H.length) { box.append(el('p', 'chart-empty', 'No open days yet.')); return; }
   if (!PICK || !H.some((h) => h.date === PICK)) PICK = H[H.length - 1].date;
-  sel.value = PICK;
-  rng.min = 0; rng.max = H.length - 1; rng.value = H.findIndex((h) => h.date === PICK);
-  rng.setAttribute('aria-valuetext', day(PICK));
+  let month = '';
+  H.forEach((h, i) => {
+    const b = el('button', 'dbar' + (h.date === PICK ? ' on' : ''));
+    b.type = 'button';
+    b.dataset.date = h.date;
+    b.setAttribute('aria-pressed', String(h.date === PICK));
+    b.setAttribute('aria-label', day(h.date) + ': ' + pct(h.pct) + ' of posted lift time ran');
+    b.title = day(h.date) + ': ' + pct(h.pct);
+    const col = el('span', 'dcol'); const fill = el('i'); fill.style.height = Math.max(2, h.pct || 0) + '%'; col.append(fill);
+    const m = h.date.slice(0, 7);
+    const lab = el('span', 'dlab', m !== month ? monthDay(h.date) : String(Number(h.date.slice(8))));
+    month = m;
+    b.append(col, lab);
+    b.addEventListener('click', () => pick(h.date));
+    b.addEventListener('keydown', (ev) => {
+      const j = ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'ArrowRight' ? i + 1 : -1;
+      if (j >= 0 && j < H.length) { ev.preventDefault(); pick(H[j].date); box.querySelector('[data-date="' + H[j].date + '"]').focus(); }
+    });
+    box.append(b);
+  });
+  const on = box.querySelector('.on');
+  if (on && box.scrollWidth > box.clientWidth) box.scrollLeft = on.offsetLeft - box.clientWidth / 2;
 }
 function pick(date) {
   if (!STATE || !date) return;
@@ -308,26 +339,20 @@ function pick(date) {
 
 /* ---------- day by day ---------- */
 function drawHistory(s) {
-  const H = s.history.slice().reverse(); // newest first
-  const sel = $('h-day');
-  const box = $('h-body');
-  sel.replaceChildren();
+  const H = s.history;
   if (!H.length) {
-    sel.disabled = true;
-    sel.append(el('option', null, 'No open days yet'));
-    $('h-ran').textContent = $('h-not').textContent = $('h-pct').textContent = '0';
+    $('h-date').textContent = 'No open days yet.';
+    $('h-ran').textContent = $('h-not').textContent = '0';
     $('h-pct').textContent = 'No data';
     $('h-ran-names').textContent = $('h-not-names').textContent = '';
     return;
   }
-  sel.disabled = false;
-  for (const h of H) { const o = el('option', null, day(h.date, { year: 'numeric' })); o.value = h.date; sel.append(o); }
-  if (!PICK || !H.some((h) => h.date === PICK)) PICK = H[0].date;
-  sel.value = PICK;
+  if (!PICK || !H.some((h) => h.date === PICK)) PICK = H[H.length - 1].date;
   const h = H.find((x) => x.date === PICK);
   const names = Object.fromEntries(s.rows.map((r) => [r.id, r.name]));
   const list = (ids) => ids.map((id) => names[id] || id).join(', ');
   const total = h.ran.length + h.notRan.length;
+  $('h-date').textContent = day(h.date);
   $('h-ran').textContent = String(h.ran.length);
   $('h-ran-label').textContent = 'of ' + total + (h.ran.length === 1 ? ' lift ran' : ' lifts ran');
   $('h-ran-names').textContent = h.ran.length ? list(h.ran) + '.' : 'None.';
@@ -358,9 +383,6 @@ new ResizeObserver(() => {
   if (!STATE || Math.abs(w - lastW) < 2) return;
   lastW = w; cancelAnimationFrame(frame); frame = requestAnimationFrame(() => drawMap(STATE));
 }).observe($('mtn'));
-$('h-day').addEventListener('change', (e) => pick(e.target.value));
-$('m-day').addEventListener('change', (e) => pick(e.target.value));
-$('m-slide').addEventListener('input', (e) => { if (STATE && STATE.history[+e.target.value]) pick(STATE.history[+e.target.value].date); });
 setInterval(() => { if (document.visibilityState === 'visible') load(); }, 5 * 60 * 1000);
 load();
 })();

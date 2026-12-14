@@ -40,6 +40,11 @@ Rendered from USGS 3DEP elevation (AWS Terrain Tiles) with lift lines, runs and 
 
 ## The mountain map
 
-- A date dropdown and slider pick the day.
+- An "Every open day" bar chart picks the day. One bar per open day, height = that day's percent. It drives the map and the day section.
 - The key uses Mt. Bachelor's four statuses and symbols in brand colors: open (check, green), closed (x, coral), on hold (minus, gold), expected (plus, lavender). Posted time with no check is pale.
 - Each lift line runs in time order from the posted open at the bottom terminal to the posted close at the top. Each status gets a stretch of line in proportion to its minutes. Only open time counts as run.
+
+## The share card
+
+`assets/share.png` is the link preview image. `.github/workflows/share-card.yml` redraws it just after 5 PM Pacific:
+`node scripts/season.mjs | python3 scripts/share_card.py`. `season.mjs` runs the scoring code from `app.js`, so the card always matches the page. Fonts are Lato under the SIL Open Font License (`assets/fonts/OFL.txt`).
