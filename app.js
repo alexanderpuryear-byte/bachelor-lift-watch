@@ -230,7 +230,7 @@ function drawLifts(s) {
   const rows = s.rows, M = rows.length;
   // Built only from the counts, so it stays true as the data changes.
   $('lift-lede').textContent = s.daysOpen
-    ? 'All ' + M + ' lifts, ranked by how much of their posted hours they ran across ' + s.daysOpen + (s.daysOpen === 1 ? ' open day.' : ' open days.') + ' Ties go to the taller lift.'
+    ? 'All ' + M + ' lifts, ranked by how much of their posted hours they ran across ' + s.daysOpen + (s.daysOpen === 1 ? ' open day.' : ' open days.') + ' Ties go to the lift with more vertical.'
     : 'No lift observations recorded yet this season.';
   const ol = $('rows');
   ol.replaceChildren();
