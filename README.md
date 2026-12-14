@@ -37,3 +37,9 @@ Nobody enters anything.
 ## The mountain picture
 
 Rendered from USGS 3DEP elevation (AWS Terrain Tiles) with lift lines, runs and forest from OpenStreetMap. See `tools/mountain/README.md`.
+
+## The mountain map
+
+- A date dropdown and slider pick the day.
+- The key uses Mt. Bachelor's four statuses and symbols in brand colors: open (check, green), closed (x, coral), on hold (minus, gold), expected (plus, lavender). Posted time with no check is pale.
+- Each lift line runs in time order from the posted open at the bottom terminal to the posted close at the top. Each status gets a stretch of line in proportion to its minutes. Only open time counts as run.
