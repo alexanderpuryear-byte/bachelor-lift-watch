@@ -2,10 +2,11 @@ name: Lift check
 
 on:
   schedule:
-    # Every 15 minutes, 9:00 AM to 3:30 PM Pacific. Times are UTC, so this fires at :00, :15, :30
-    # and :45 from 16:00 to 23:45 UTC to cover both standard and daylight time. The script saves
-    # only the runs for 9:00 AM to 3:30 PM Pacific.
-    - cron: '0,15,30,45 16-23 * * *'
+    # Every 15 minutes, 9:00 AM to 3:30 PM Pacific. Times are UTC, so this fires at :02, :17, :32
+    # and :47 from 16:00 to 23:47 UTC to cover both standard and daylight time. GitHub delays and
+    # drops scheduled runs at busy minutes such as the top of the hour, so the runs sit 2 minutes
+    # past each quarter hour. The script saves only the runs for 9:00 AM to 3:30 PM Pacific.
+    - cron: '2,17,32,47 16-23 * * *'
   workflow_dispatch:
 
 permissions:

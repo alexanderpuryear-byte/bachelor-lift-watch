@@ -5,8 +5,8 @@
 
 const MIN_VERTICAL_FT = 300; // only lifts with more vertical than this are scored
 const MAX_GAP = 45;          // a check stands for at most 45 minutes either side
-const SLOTS = [];            // check times, minutes after midnight: 9:00 AM to 3:30 PM
-for (let m = 9 * 60; m <= 15 * 60 + 30; m += 15) SLOTS.push(m);
+const SLOTS = [];            // scheduled check times, minutes after midnight: 9:02 AM to 3:32 PM
+for (let m = 9 * 60 + 2; m <= 15 * 60 + 32; m += 15) SLOTS.push(m);
 const C = { violet: '#3730AA', green: '#36B77E', coral: '#FF653F', white: '#FFFFFF', midnight: '#16115E' };
 
 /* ---------- helpers ---------- */
