@@ -162,6 +162,46 @@ footer p{margin:4px 0}
 footer a{color:var(--on);text-underline-offset:3px}
 footer b{color:var(--on)}
 [hidden]{display:none!important}
+
+/* Larry, the mascot. An editorial aside: never over charts, keys or controls. */
+.larry-band{padding-top:clamp(40px,6vw,64px)}
+.larry-band[hidden]{display:none}
+#lifts{padding-top:clamp(36px,5vw,56px)}
+.larry-stage{position:relative;height:200px;overflow:hidden;border-bottom:2px solid var(--border)}
+.larry-pos{position:absolute;left:0;bottom:-2px;will-change:transform}
+.larry{display:block;width:120px;height:160px;padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.larry:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:12px}
+.larry-pop,.larry-flip{display:block;width:100%;height:100%}
+.larry-flip svg{display:block;width:100%;height:100%;overflow:visible}
+.larry .lr-mark{display:none} /* garment lettering is illegible this small */
+.larry svg *{transform-box:view-box}
+.larry .lr-legL{transform-origin:118px 318px} .larry .lr-legR{transform-origin:182px 318px}
+.larry .lr-upper{transform-origin:150px 340px}
+.larry .lr-pom{transform-origin:150px 44px}
+.larry .lr-armL{transform-origin:84px 214px}
+.larry .lr-browR,.larry .lr-browL{transition:transform .25s ease}
+.larry .lr-pupil{transition:transform .25s ease}
+.larry.walk .lr-legL{animation:lr-step .46s ease-in-out infinite}
+.larry.walk .lr-legR{animation:lr-step .46s ease-in-out -.23s infinite}
+.larry.walk .lr-upper{animation:lr-bob .23s ease-in-out infinite alternate}
+.larry.walk .larry-flip svg{animation:lr-waddle .46s ease-in-out infinite;transform-origin:50% 100%}
+.larry.walk .lr-pom{animation:lr-pom .46s ease-in-out infinite}
+.larry.curious .lr-browR{transform:translateY(-6px) rotate(-5deg)}
+.larry.tap .lr-armL{animation:lr-tap .35s ease-in-out 2}
+.larry.look .lr-pupil{animation:lr-look .9s ease-in-out}
+@keyframes lr-step{0%,50%,100%{transform:none}25%{transform:translateY(-12px) rotate(-4deg)}}
+@keyframes lr-bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes lr-waddle{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes lr-pom{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes lr-tap{50%{transform:rotate(-7deg)}}
+@keyframes lr-look{0%,100%{transform:none}30%{transform:translateX(-7px)}65%{transform:translateX(3px)}}
+.larry-say{position:absolute;bottom:78px;left:0;width:max-content;margin:0;padding:12px 16px;background:var(--white);border:2px solid var(--midnight);border-radius:14px;font:700 15px/1.4 var(--font);color:var(--ink);animation:lr-say .25s ease-out}
+.larry-say::before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:var(--white);border-left:2px solid var(--midnight);border-bottom:2px solid var(--midnight);transform:rotate(45deg)}
+.larry-say.left::before{left:auto;right:-9px;transform:rotate(-135deg)}
+.larry-who{display:block;margin-bottom:4px;white-space:nowrap;font:900 11px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+@keyframes lr-say{from{opacity:0;transform:translateY(6px)}}
+@media (max-width:520px){.larry-stage{height:176px}.larry{width:96px;height:128px}.larry-say{bottom:60px;font-size:14px;padding:10px 12px}.larry-who{white-space:normal;font-size:10px}}
+@media (prefers-reduced-motion:reduce){.larry *,.larry-say{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -213,6 +253,19 @@ footer b{color:var(--on)}
   </div>
 </section>
 
+<aside class="larry-band" id="larry" aria-label="Larry, Chief Chairlift Correspondent" hidden>
+  <div class="wrap">
+    <div class="larry-stage" id="larry-stage">
+      <div class="larry-pos">
+        <button class="larry" type="button" aria-label="Larry, our mascot. Tap for another line.">
+          <span class="larry-pop"><span class="larry-flip"></span></span>
+        </button>
+      </div>
+      <p class="larry-say" id="larry-say" aria-live="polite" hidden><span class="larry-who">Larry / Chief Chairlift Correspondent</span><span id="larry-line"></span></p>
+    </div>
+  </div>
+</aside>
+
 <section id="lifts">
   <div class="wrap">
     <p class="eyebrow">Lift by lift</p>
@@ -241,5 +294,6 @@ footer b{color:var(--on)}
 </footer>
 
 <script src="app.js"></script>
+<script src="larry.js" defer></script>
 </body>
 </html>

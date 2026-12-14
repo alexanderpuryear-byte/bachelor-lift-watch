@@ -48,3 +48,11 @@ Rendered from USGS 3DEP elevation (AWS Terrain Tiles) with lift lines, runs and 
 
 `assets/share.png` is the link preview image. `.github/workflows/share-card.yml` redraws it just after 5 PM Pacific:
 `node scripts/season.mjs | python3 scripts/share_card.py`. `season.mjs` runs the scoring code from `app.js`, so the card always matches the page. Fonts are Lato under the SIL Open Font License (`assets/fonts/OFL.txt`).
+
+## Larry
+
+Larry, the Chief Chairlift Correspondent, lives in a strip between the day section and the lift list. He pops up from behind the snow line when the strip scrolls into view, walks over, says one line from the copy bank and stands still. Tap him for another line. He never covers a chart, key or control, and with reduced motion he just stands there with his line.
+
+- Art: `assets/larry/larry_classic_full_color_v1.svg`, drawn by `tools/larry/gen.py` (named groups for legs, arms, head, brows, eyes, pom and pencil, so they can move).
+- Motion and lines: `larry.js`. His lines are evergreen and never state live lift status.
+- Rules: the Larry mascot guidelines v1.3. The master brand guidelines win where they differ.

@@ -382,6 +382,8 @@ async function load() {
     $('updated').textContent = "The lift data didn't load. Refresh the page to try again.";
     $('s-eff-note').textContent = '';
   }
+  // The page has its full height now. Larry waits for this before he looks for his spot.
+  if (!load.done) { load.done = true; document.dispatchEvent(new Event('ledger:drawn')); }
 }
 let lastW = 0, frame = 0;
 new ResizeObserver(() => {
