@@ -34,8 +34,12 @@ const short = (name) => String(name).replace(/ Express$/, '').replace(/ Carpet$/
 const STATUS = { open: ['Open', 's-open'], closed: ['Closed', 's-closed'], hold: ['On hold', 's-muted'], expected: ['Expected', 's-muted'] };
 
 /* ---------- scoring ---------- */
+/* A day counts as open when any lift open to the public ran. Lifts marked "public": false in
+   data/lifts.json (Chipmunk Carpet, ski school only) don't open the day on their own. */
+let NOT_PUBLIC = new Set();
+const publicOpen = (lifts) => Object.entries(lifts).some(([id, st]) => st === 'open' && !NOT_PUBLIC.has(id));
 function season(days) {
-  const opened = days.filter((d) => Object.values(d.obs || {}).some((o) => o && !o.err && o.lifts && Object.values(o.lifts).includes('open')));
+  const opened = days.filter((d) => Object.values(d.obs || {}).some((o) => o && !o.err && o.lifts && publicOpen(o.lifts)));
   const ref = (opened.length ? opened : days).map((d) => d.date).sort().pop();
   if (!ref) return { days: [], label: 'Season' };
   const y = +ref.slice(0, 4), start = +ref.slice(5, 7) >= 8 ? y : y - 1;
@@ -64,6 +68,7 @@ const parse = (d) => Object.entries(d.obs || {}).map(([k, o]) => ({ key: k, t: m
 const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 
 function score(rawDays, lifts) {
+  NOT_PUBLIC = new Set(lifts.filter((l) => l.public === false).map((l) => l.id));
   const now = pacific();
   const allDays = publishedDays(rawDays, now);
   const sz = season(allDays);
@@ -81,7 +86,7 @@ function score(rawDays, lifts) {
   for (const d of days.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)))) {
     const checks = parse(d);
     const good = checks.filter((c) => !c.o.err && Object.keys(c.lifts).length > 0);
-    if (!good.some((c) => Object.values(c.lifts).includes('open'))) continue;
+    if (!good.some((c) => publicOpen(c.lifts))) continue; // a day is open when any public lift ran
     daysOpen++; first = first || d.date; last = d.date;
     const cap = d.date === now.date ? now.min : 24 * 60; // a day still in progress counts only up to now
     let dayOpen = 0, daySched = 0;
