@@ -39,7 +39,8 @@ h1,h2{margin:0;color:var(--midnight)}
 h2{font:900 clamp(24px,3vw,32px)/1.15 var(--font)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sq{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
-.s-ran{background:var(--violet)} .s-open{background:var(--green)} .s-closed{background:var(--coral)} .s-none{background:var(--nocheck)} .s-muted{background:var(--muted)}
+.s-ran{background:var(--violet)} .s-hold{background:var(--gold)} .s-expected{background:#8E8CB0}
+.key .ico{display:block;flex:none} .s-open{background:var(--green)} .s-closed{background:var(--coral)} .s-none{background:var(--nocheck)} .s-muted{background:var(--muted)}
 .key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding:0;list-style:none;font:700 13px var(--font)}
 .key li{display:inline-flex;align-items:center;gap:8px}
 
@@ -164,7 +165,7 @@ footer b{color:var(--on)}
         <div class="stat"><span class="stat-num" id="s-days">&nbsp;</span><span class="stat-label">Days open</span><span class="stat-note" id="s-days-note">&nbsp;</span></div>
       </div>
     </div>
-    <div class="status-row"><span id="updated">Checking lift status&hellip;</span><ul class="key"><li><i class="sq s-open"></i>Ran that day</li><li><i class="sq s-closed"></i>Didn't run that day</li></ul></div>
+    <div class="status-row"><span id="updated">Checking lift status&hellip;</span><ul class="key" id="map-key" aria-label="Lift status key"></ul></div>
     <div class="day-pick">
       <label for="m-day">Pick a day</label>
       <select id="m-day"><option>Loading&hellip;</option></select>

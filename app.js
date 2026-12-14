@@ -31,7 +31,15 @@ const pacific = () => {
 };
 const pct = (v) => (v == null ? 'No data' : (Math.round(v * 10) / 10).toFixed(Math.abs(v - Math.round(v)) < 0.05 ? 0 : 1) + '%');
 const short = (name) => String(name).replace(/ Express$/, '').replace(/ Carpet$/, '');
-const STATUS = { open: ['Open', 's-open'], closed: ['Closed', 's-closed'], hold: ['On hold', 's-muted'], expected: ['Expected', 's-muted'] };
+// Mt. Bachelor's four lift statuses, in brand colors. 'none' is posted time no check covered.
+const STATUS = { open: ['Open', 's-open'], closed: ['Closed', 's-closed'], hold: ['On hold', 's-hold'], expected: ['Expected', 's-expected'] };
+const SCOLOR = { open: '#36B77E', closed: '#FF653F', hold: '#FFC85C', expected: '#8E8CB0', none: '#C9C6DC' };
+const GLYPH = { open: 'M5 10.5l3.2 3.2L15 7', closed: 'M6.5 6.5l7 7M13.5 6.5l-7 7', hold: 'M5.5 10h9', expected: 'M10 5.5v9M5.5 10h9' };
+const icon = (st) => {
+  const e = svg('svg', { viewBox: '0 0 20 20', width: 18, height: 18, class: 'ico', 'aria-hidden': 'true' });
+  e.append(svg('circle', { cx: 10, cy: 10, r: 10, fill: SCOLOR[st] }), svg('path', { d: GLYPH[st], fill: 'none', stroke: '#16115E', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  return e;
+};
 
 /* ---------- scoring ---------- */
 /* A day counts as open when any lift open to the public ran. Lifts marked "public": false in
@@ -90,6 +98,7 @@ function score(rawDays, lifts) {
     daysOpen++; first = first || d.date; last = d.date;
     const cap = d.date === now.date ? now.min : 24 * 60; // a day still in progress counts only up to now
     let dayOpen = 0, daySched = 0;
+    const segs = {}; // each lift's day in order: [[status, minutes], ...]
     const ran = [], notRan = [];
     for (const l of big) {
       const win = scheduled(l, good);
@@ -97,6 +106,7 @@ function score(rawDays, lifts) {
       const end = Math.min(win[1], cap);
       if (end <= win[0]) continue;
       let o = 0, s = 0;
+      const seg = [];
       // A check's status holds until the next check or the end of posted hours. Checks from
       // before the posted open don't count. The first check after the open also covers up to
       // 45 minutes before it. Posted time with no check that covers it is not counted as run.
@@ -105,10 +115,15 @@ function score(rawDays, lifts) {
         let best = null;
         for (const c of inHours) { if (c.t <= m) best = c; else break; }
         if (!best) { const next = inHours[0]; if (next && next.t - m <= MAX_GAP) best = next; }
-        if (!best || best.lifts[l.id] === undefined) continue;
+        const st = best ? best.lifts[l.id] : undefined;
+        const key = st === undefined ? 'none' : STATUS[st] ? st : 'closed';
+        const run = seg[seg.length - 1];
+        if (run && run[0] === key) run[1]++; else seg.push([key, 1]);
+        if (st === undefined) continue;
         s++;
-        if (best.lifts[l.id] === 'open') o++;
+        if (st === 'open') o++;
       }
+      segs[l.id] = seg;
       const sched = end - win[0];
       const p = per[l.id];
       p.daily.push(o / sched); p.ranShare.push(o / sched); p.closedShare.push((s - o) / sched); p.noneShare.push((sched - s) / sched);
@@ -116,7 +131,7 @@ function score(rawDays, lifts) {
       dayOpen += o; daySched += sched;
     }
     // A day's percent: the share of that day's posted lift time that the checks found open.
-    history.push({ date: d.date, pct: daySched ? 100 * dayOpen / daySched : null, ran, notRan, checks });
+    history.push({ date: d.date, pct: daySched ? 100 * dayOpen / daySched : null, ran, notRan, checks, segs });
   }
   // The season number is the average of the daily percents. Every open day counts the same.
   const eff = mean(history.filter((h) => h.pct != null).map((h) => h.pct));
@@ -187,11 +202,18 @@ function drawMap(s) {
       continue;
     }
     const run = ranSet.has(id);
-    const color = run ? C.green : C.coral;
-    g.append(svg('line', { x1, y1, x2, y2, stroke: C.white, 'stroke-width': run ? 9.5 : 7, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round' }));
-    g.append(svg('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': run ? 6 : 3.5, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round' }));
-    for (const [cx, cy, r] of [[x1, y1, 4.4], [x2, y2, 5.2]]) {
-      g.append(svg('circle', { cx, cy, r: r * k, fill: C.white, stroke: color, 'stroke-width': 2.4, 'vector-effect': 'non-scaling-stroke' }));
+    // The line reads like the day: opening time at the bottom terminal, closing time at the top.
+    const seg = (D && D.segs[id] && D.segs[id].length) ? D.segs[id] : [['none', 1]];
+    const total = seg.reduce((a, x) => a + x[1], 0);
+    g.append(svg('line', { x1, y1, x2, y2, stroke: C.white, 'stroke-width': 9.5, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round' }));
+    let at = 0;
+    for (const [st, m] of seg) {
+      const f0 = at / total, f1 = (at + m) / total; at += m;
+      g.append(svg('line', { x1: x1 + (x2 - x1) * f0, y1: y1 + (y2 - y1) * f0, x2: x1 + (x2 - x1) * f1, y2: y1 + (y2 - y1) * f1,
+        stroke: SCOLOR[st], 'stroke-width': 6, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'butt' }));
+    }
+    for (const [cx, cy, r, st] of [[x1, y1, 4.4, seg[0][0]], [x2, y2, 5.2, seg[seg.length - 1][0]]]) {
+      g.append(svg('circle', { cx, cy, r: r * k, fill: C.white, stroke: SCOLOR[st], 'stroke-width': 2.4, 'vector-effect': 'non-scaling-stroke' }));
     }
     if (box.clientWidth >= 700) {
       const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
@@ -206,7 +228,11 @@ function drawMap(s) {
       g.append(label);
     }
     const r = byId[id];
-    const text = (names[id] || id) + (D ? (run ? ' ran on ' : " didn't run on ") + monthDay(D.date) + '. ' : ': ') + pct(r ? r.pct : null) + ' this season.';
+    const share = {};
+    for (const [st, m] of seg) share[st] = (share[st] || 0) + m;
+    const parts = ['open', 'hold', 'expected', 'closed', 'none'].filter((st) => share[st])
+      .map((st) => (st === 'none' ? 'no check' : STATUS[st][0].toLowerCase()) + ' ' + pct(100 * share[st] / total));
+    const text = (names[id] || id) + (D ? ', ' + monthDay(D.date) + ': ' + parts.join(', ') + '. ' : '. ') + pct(r ? r.pct : null) + ' this season.';
     const hit = svg('line', { x1, y1, x2, y2, stroke: 'transparent', 'stroke-width': 18, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'stroke', tabindex: 0 });
     hit.append(svg('title', {})); hit.firstChild.textContent = text;
     hit.addEventListener('pointermove', (ev) => showTip(ev, text));
@@ -222,7 +248,7 @@ function drawMap(s) {
   }
   $('map-note').textContent = !D ? ''
     : D.pct === 100 ? day(D.date) + ': every lift ran open to close. Exactly the kind of boring we like.'
-      : day(D.date) + ': ' + D.ran.length + ' of ' + (D.ran.length + D.notRan.length) + ' lifts ran.';
+      : day(D.date) + ': ' + D.ran.length + ' of ' + (D.ran.length + D.notRan.length) + ' lifts ran. Each line reads bottom to top, opening to close.';
 }
 
 /* ---------- lift by lift ---------- */
@@ -257,6 +283,11 @@ function drawLifts(s) {
 
 /* ---------- day picker on the mountain ---------- */
 let PICK = null;
+function drawKey() {
+  const ul = $('map-key');
+  if (ul.childElementCount) return;
+  for (const st of ['open', 'closed', 'hold', 'expected']) { const li = el('li'); li.append(icon(st), STATUS[st][0]); ul.append(li); }
+}
 function drawPicker(s) {
   const H = s.history; // oldest first, so the slider moves forward in time
   const sel = $('m-day'), rng = $('m-slide');
@@ -315,7 +346,7 @@ async function load() {
     const days = (await Promise.all(index.map((d) => get('data/days/' + d + '.json').catch(() => null)))).filter(Boolean);
     LIFTS = lifts; MTN = mtn;
     STATE = score(days, lifts);
-    drawHero(STATE); drawPicker(STATE); drawMap(STATE); drawLifts(STATE); drawHistory(STATE);
+    drawHero(STATE); drawKey(); drawPicker(STATE); drawMap(STATE); drawLifts(STATE); drawHistory(STATE);
   } catch (e) {
     $('updated').textContent = "The lift data didn't load. Refresh the page to try again.";
     $('s-eff-note').textContent = '';
