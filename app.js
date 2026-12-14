@@ -37,7 +37,8 @@ const SCOLOR = { open: '#36B77E', closed: '#FF653F', hold: '#FFC85C', expected: 
 const GLYPH = { open: 'M5 10.5l3.2 3.2L15 7', closed: 'M6.5 6.5l7 7M13.5 6.5l-7 7', hold: 'M5.5 10h9', expected: 'M10 5.5v9M5.5 10h9' };
 const icon = (st) => {
   const e = svg('svg', { viewBox: '0 0 20 20', width: 18, height: 18, class: 'ico', 'aria-hidden': 'true' });
-  e.append(svg('circle', { cx: 10, cy: 10, r: 10, fill: SCOLOR[st] }), svg('path', { d: GLYPH[st], fill: 'none', stroke: '#16115E', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  e.append(svg('circle', { cx: 10, cy: 10, r: 10, fill: SCOLOR[st] }));
+  if (GLYPH[st]) e.append(svg('path', { d: GLYPH[st], fill: 'none', stroke: '#16115E', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return e;
 };
 
@@ -279,7 +280,8 @@ function drawLifts(s) {
     const n = el('span', 'name', r.name);
     who.append(n, el('span', 'vert', r.vertical.toLocaleString('en-US') + ' ft vertical'));
     const bar = el('span', 'bar');
-    const order = [['open', 'b-ran', 'ran'], ['hold', 'b-hold', 'on hold'], ['expected', 'b-expected', 'expected'], ['closed', 'b-closed', 'closed'], ['none', 'b-none', 'no check']];
+    // Same order and colors as the key at the top of the page.
+    const order = [['open', 'b-open', 'open'], ['closed', 'b-closed', 'closed'], ['hold', 'b-hold', 'on hold'], ['expected', 'b-expected', 'expected'], ['none', 'b-none', 'no check']];
     const fills = order.map(([k2, cls]) => { const seg = el('i', cls); bar.append(seg); return [seg, r.share[k2]]; });
     bar.setAttribute('role', 'img');
     bar.setAttribute('aria-label', r.name + ': ' + order.filter(([k2]) => r.share[k2] > 0).map(([k2, , word]) => word + ' ' + pct(100 * r.share[k2])).join(', '));
@@ -295,10 +297,14 @@ function drawLifts(s) {
 
 /* ---------- day picker on the mountain ---------- */
 let PICK = null;
+// One key, drawn twice: on the mountain and over the lift bars. The bars add posted time no check covered.
 function drawKey() {
-  const ul = $('map-key');
-  if (ul.childElementCount) return;
-  for (const st of ['open', 'closed', 'hold', 'expected']) { const li = el('li'); li.append(icon(st), STATUS[st][0]); ul.append(li); }
+  const fill = (ul, sts) => {
+    if (!ul || ul.childElementCount) return;
+    for (const st of sts) { const li = el('li'); li.append(icon(st), st === 'none' ? 'No check' : STATUS[st][0]); ul.append(li); }
+  };
+  fill($('map-key'), ['open', 'closed', 'hold', 'expected']);
+  fill($('bar-key'), ['open', 'closed', 'hold', 'expected', 'none']);
 }
 // Every open day as a bar, oldest on the left. A bar's height is that day's percent. Picking a
 // bar shows that day on the mountain and in the day numbers below it.

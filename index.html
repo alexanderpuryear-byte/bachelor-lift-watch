@@ -123,7 +123,7 @@ section h2{margin-top:10px}
 .pct.pct-none{font-size:14px;color:var(--muted)}
 .bar{grid-area:bar;display:flex;height:12px;border-radius:999px;background:var(--border);overflow:hidden}
 .bar i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
-.bar .b-ran{background:var(--violet)} .bar .b-hold{background:var(--gold)} .bar .b-expected{background:#8E8CB0} .bar .b-closed{background:var(--coral)} .bar .b-none{background:var(--nocheck)}
+.bar .b-open{background:var(--green)} .bar .b-hold{background:var(--gold)} .bar .b-expected{background:#8E8CB0} .bar .b-closed{background:var(--coral)} .bar .b-none{background:#C9C6DC}
 .meta{grid-area:meta;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .meta b{color:var(--ink);font-weight:700}
 .pill{display:inline-flex;align-items:center;margin-left:10px;padding:2px 9px;border-radius:999px;background:var(--green);color:var(--midnight);font:700 12px/1.6 var(--font);vertical-align:3px;white-space:nowrap}
@@ -219,7 +219,7 @@ footer b{color:var(--on)}
     <h2>The season, chair by chair.</h2>
     <p class="lede" id="lift-lede"></p>
     <div class="card">
-      <ul class="key" aria-label="Bar key"><li><i class="sq s-ran"></i>Ran</li><li><i class="sq s-hold"></i>On hold</li><li><i class="sq s-expected"></i>Expected</li><li><i class="sq s-closed"></i>Closed</li><li><i class="sq s-none"></i>No check</li></ul>
+      <ul class="key" id="bar-key" aria-label="Bar key"></ul>
       <ol class="rows" id="rows"></ol>
     </div>
     <p class="note">Each lift's number is its average day. A day's number is the share of its posted hours that ran. 100% means open to close, every open day.</p>
