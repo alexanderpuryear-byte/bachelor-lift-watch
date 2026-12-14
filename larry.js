@@ -127,9 +127,11 @@ async function next() {
   await anim(pop, [{ transform: 'translateY(0)' }, { transform: 'translateY(-16%)', offset: 0.45 }, { transform: 'translateY(0)' }],
     { duration: 420, easing: 'ease-out' });
   await settle();
-  const R = room();
-  let to = Math.random() * R;
-  if (Math.abs(to - x) < R / 5) to = x > R / 2 ? to / 3 : R - (R - to) / 3;
+  // Stop only where one side has room for the bubble: near the left or near the right.
+  const R = room(), W = stage.clientWidth, need = Math.min(270, W * 0.62) + 10;
+  const lo = Math.max(0, Math.min(R, W - width() - need)), hi = Math.min(R, need);
+  let to = x > R / 2 ? Math.random() * lo : hi + Math.random() * (R - hi);
+  if (hi > R) to = Math.random() * lo;
   await walk(to);
   await speak(text);
   busy = false;
