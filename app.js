@@ -237,7 +237,7 @@ function drawLifts(s) {
     bar.setAttribute('role', 'img');
     bar.setAttribute('aria-label', r.name + ': ran ' + pct(100 * r.ran) + ', closed ' + pct(100 * r.closed) + ', no check ' + pct(100 * r.none));
     const meta = el('span', 'meta');
-    meta.append(el('b', null, String(r.days)), ' of ' + s.daysOpen + (s.daysOpen === 1 ? ' day spinning' : ' days spinning'));
+    meta.append(el('b', null, String(r.days)), (r.days === 1 ? ' day ran' : ' days ran') + ' of ' + s.daysOpen + (s.daysOpen === 1 ? ' day open' : ' days open'));
     li.append(who, r.pct != null ? el('span', 'pct', pct(r.pct)) : el('span', 'pct pct-none', 'No posted hours'), bar, meta);
     ol.append(li);
     requestAnimationFrame(() => requestAnimationFrame(() => {
