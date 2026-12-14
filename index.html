@@ -172,7 +172,7 @@ footer b{color:var(--on)}
       <ul class="key" aria-label="Bar key"><li><i class="sq s-ran"></i>Ran</li><li><i class="sq s-closed"></i>Closed</li><li><i class="sq s-none"></i>No check</li></ul>
       <ol class="rows" id="rows"></ol>
     </div>
-    <p class="note">Ran is the share of a lift's posted hours that it was observed open. 100% means observed open from open to close on every open day.</p>
+    <p class="note">Ran is the share of a lift's posted hours that the checks found it open. 100% means open from open to close on every open day.</p>
   </div>
 </section>
 
@@ -196,8 +196,8 @@ footer b{color:var(--on)}
       </div>
     </div>
     <ul class="how">
-      <li>Ran means a lift was observed open at a check. Holds and delays count as closed. Each check stands for the time around it, up to 45 minutes either side.</li>
-      <li>Every percentage is measured against the hours Mt. Bachelor posts. Posted time with no check is not counted as run. It's shown as a stripe.</li>
+      <li>Each check's status holds until the next check or the end of posted hours. The first check of the day also covers up to 45 minutes before it. Holds and delays count as closed.</li>
+      <li>Every percentage is measured against the hours Mt. Bachelor posts. Posted time that no check covers is not counted as run. It's shown as a stripe.</li>
       <li>Only lifts with more than 300 ft of vertical are scored. Smaller lifts are listed but not scored.</li>
       <li>A day counts as open when at least one lift was observed open. The season numbers cover open days only.</li>
       <li>Scheduled hours are the operating hours Mt. Bachelor posts for each lift that day. If a lift has no hours posted that day, we use its last posted hours. Red Chair is posted as select days only and is scored on 9 AM to 3:30 PM.</li>

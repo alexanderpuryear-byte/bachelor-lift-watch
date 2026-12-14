@@ -4,7 +4,7 @@
 'use strict';
 
 const MIN_VERTICAL_FT = 300; // only lifts with more vertical than this are scored
-const MAX_GAP = 45;          // a check stands for at most 45 minutes either side
+const MAX_GAP = 45;          // the first check covers up to 45 minutes before it; chairs move for 45 minutes
 const SLOTS = [];            // scheduled check times, minutes after midnight: 9:02 AM to 3:32 PM
 for (let m = 9 * 60 + 2; m <= 15 * 60 + 32; m += 15) SLOTS.push(m);
 const C = { violet: '#3730AA', green: '#36B77E', coral: '#FF653F', white: '#FFFFFF', midnight: '#16115E' };
@@ -87,10 +87,15 @@ function score(allDays, lifts) {
       if (!win) continue;
       const end = Math.min(win[1], cap);
       let o = 0, s = 0;
+      // A check's status holds until the next check or the end of posted hours. Checks from
+      // before the posted open don't count. The first check after the open also covers up to
+      // 45 minutes before it. Posted time with no check that covers it is not counted as run.
+      const inHours = good.filter((c) => c.t >= win[0]);
       for (let m = win[0]; m < end; m++) {
-        let best = null, gap = Infinity;
-        for (const c of good) { const g = Math.abs(c.t - m); if (g < gap) { gap = g; best = c; } }
-        if (!best || gap > MAX_GAP || best.lifts[l.id] === undefined) continue;
+        let best = null;
+        for (const c of inHours) { if (c.t <= m) best = c; else break; }
+        if (!best) { const next = inHours[0]; if (next && next.t - m <= MAX_GAP) best = next; }
+        if (!best || best.lifts[l.id] === undefined) continue;
         s++;
         if (best.lifts[l.id] === 'open') o++;
       }
@@ -182,7 +187,7 @@ function drawMap(s) {
       g.append(label);
     }
     const r = byId[id];
-    const text = (names[id] || id) + ': ' + (STATUS[st] ? STATUS[st][0].toLowerCase() : 'not listed') + ' at the last check. Observed open ' + pct(r ? r.pct : null) + ' of its posted hours this season.';
+    const text = (names[id] || id) + ': ' + (STATUS[st] ? STATUS[st][0].toLowerCase() : 'not listed') + ' at the last check. Open ' + pct(r ? r.pct : null) + ' of its posted hours this season.';
     const hit = svg('line', { x1, y1, x2, y2, stroke: 'transparent', 'stroke-width': 18, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'stroke', tabindex: 0 });
     hit.append(svg('title', {})); hit.firstChild.textContent = text;
     hit.addEventListener('pointermove', (ev) => showTip(ev, text));

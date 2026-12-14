@@ -15,7 +15,8 @@ Nobody enters anything.
 - Only lifts with more than 300 ft of vertical count.
 - Scheduled hours are the operating hours Mt. Bachelor posts for each lift that day. Every hour and percentage is calculated against those posted hours.
 - If no hours are posted for a lift that day, its last posted hours in `data/lifts.json` apply. Red Chair is posted as Select Days Only and is scored on 9:00 AM to 3:30 PM.
-- A lift's score is the share of its posted minutes that it was observed open. Posted time with no check does not count as run. 100% means open to close on every open day.
+- Each check's status holds until the next check or the end of posted hours. Checks from before the posted open don't count, and the first check after it also covers up to 45 minutes before it.
+- A lift's score is the share of its posted minutes that the checks found it open. Posted time that no check covers does not count as run. 100% means open to close on every open day.
 - The season score adds up every lift's minutes across every open day. Weather, snow and staffing all count the same: closed is closed.
 
 ## Files
