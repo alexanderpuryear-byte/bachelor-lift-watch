@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Lift Ledger: All the lifts. None of the spin.</title>
-<meta name="description" content="Independent lift performance tracking for Mt. Bachelor. How much of the scheduled lift time was observed open this season.">
+<meta name="description" content="Independent lift performance tracking for Mt. Bachelor. How much of the posted lift time ran this season.">
 <meta property="og:title" content="The Lift Ledger">
 <meta property="og:description" content="All the lifts. None of the spin. Independent lift performance tracking for Mt. Bachelor.">
 <meta property="og:image" content="assets/mountain-1200.webp">
@@ -129,6 +129,25 @@ td.small{color:var(--muted)}
 .how li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--violet)}
 .notice{margin:14px 0 0;font-size:14px;color:var(--ink)}
 
+/* ---------- Day by day (paper) ---------- */
+.days{padding-top:0}
+.pick{display:inline-flex;flex-direction:column;gap:6px;font:700 13px var(--font);color:var(--muted)}
+.pick select{min-width:14rem;padding:10px 40px 10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316115E' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--midnight);font:900 17px var(--font);appearance:none;-webkit-appearance:none;cursor:pointer}
+.pick select:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.day-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:20px 32px;margin-top:22px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.day-num{display:block;font:900 clamp(40px,5vw,56px)/1 var(--font);color:var(--midnight);font-variant-numeric:tabular-nums lining-nums}
+.day-label{display:block;margin-top:8px;padding-bottom:8px;border-bottom:2px solid var(--violet);font:700 15px/1.3 var(--font);color:var(--ink)}
+.day-names{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+.checks{margin-top:16px}
+.checks summary{cursor:pointer;font:900 16px var(--font);color:var(--violet);padding:6px 0}
+.checks summary:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.sheet{margin-top:10px;font-size:14px}
+.sheet th,.sheet td{padding:8px 10px;border:1px solid var(--border)}
+.sheet th:first-child,.sheet td:first-child{padding-left:10px;position:sticky;left:0;background:var(--white)}
+.sheet thead th{background:var(--paper)}
+.sheet tr:last-child td{border-bottom:1px solid var(--border)}
+.sheet tbody tr:nth-child(even) td{background:#FBFAF7}
+
 footer{background:var(--midnight);color:var(--on-2);padding-block:32px 44px;font-size:14px}
 footer p{margin:4px 0}
 footer b{color:var(--on)}
@@ -150,11 +169,11 @@ footer b{color:var(--on)}
         <p class="context">We track the lifts, not the marketing. Closed time counts as closed, whatever the reason.</p>
       </div>
       <div class="stats">
-        <div class="stat"><span class="stat-num" id="s-eff">&nbsp;</span><span class="stat-label">Scheduled hours run</span><span class="stat-note" id="s-eff-note">Checking lift status&hellip;</span></div>
+        <div class="stat"><span class="stat-num" id="s-eff">&nbsp;</span><span class="stat-label">Lifts ran this season</span><span class="stat-note" id="s-eff-note">Checking lift status&hellip;</span></div>
         <div class="stat"><span class="stat-num" id="s-days">&nbsp;</span><span class="stat-label">Days open</span><span class="stat-note" id="s-days-note">&nbsp;</span></div>
       </div>
     </div>
-    <div class="status-row"><span id="updated">Checking lift status&hellip;</span><ul class="key"><li><i class="sq s-open"></i>Open at last check</li><li><i class="sq s-closed"></i>Closed at last check</li></ul></div>
+    <div class="status-row"><span id="updated">Checking lift status&hellip;</span><ul class="key"><li><i class="sq s-open"></i>Open at last check shown</li><li><i class="sq s-closed"></i>Closed at last check shown</li></ul></div>
   </div>
   <figure class="mtn" id="mtn" aria-label="Mt. Bachelor seen from the north, with each lift in its real position">
     <svg id="map" viewBox="0 280 2400 1156" role="img" aria-labelledby="map-title"><title id="map-title">Mt. Bachelor's lifts at the last check</title></svg>
@@ -172,7 +191,27 @@ footer b{color:var(--on)}
       <ul class="key" aria-label="Bar key"><li><i class="sq s-ran"></i>Ran</li><li><i class="sq s-closed"></i>Closed</li><li><i class="sq s-none"></i>No check</li></ul>
       <ol class="rows" id="rows"></ol>
     </div>
-    <p class="note">Ran is the share of a lift's posted hours that the checks found it open. 100% means open from open to close on every open day.</p>
+    <p class="note">A lift's percent is the average of its daily percents. Each day's percent is the share of its posted hours the checks found it open. 100% means open from open to close on every open day.</p>
+  </div>
+</section>
+
+<section class="days" id="days">
+  <div class="wrap">
+    <p class="eyebrow">Day by day</p>
+    <h2>What ran each day.</h2>
+    <p class="lede">Pick a day to see which lifts ran and every 15-minute check behind it.</p>
+    <div class="card">
+      <label class="pick"><span>Day</span><select id="h-day"><option>Loading&hellip;</option></select></label>
+      <div class="day-stats">
+        <div class="day-stat"><span class="day-num" id="h-ran">&nbsp;</span><span class="day-label" id="h-ran-label">lifts ran</span><span class="day-names" id="h-ran-names"></span></div>
+        <div class="day-stat"><span class="day-num" id="h-not">&nbsp;</span><span class="day-label" id="h-not-label">lifts didn't run</span><span class="day-names" id="h-not-names"></span></div>
+        <div class="day-stat"><span class="day-num" id="h-pct">&nbsp;</span><span class="day-label">Lifts ran that day</span><span class="day-names">Share of posted lift time the checks found open.</span></div>
+      </div>
+      <details class="checks">
+        <summary id="h-checks-sum">15-minute checks</summary>
+        <div class="scroll" id="h-checks"></div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -180,12 +219,12 @@ footer b{color:var(--on)}
   <div class="wrap">
     <p class="eyebrow">The data feed</p>
     <h2 id="feed-head">Checking lift status&hellip;</h2>
-    <p class="lede">Every 15 minutes from 9 AM to 3:30 PM Pacific, the site checks Mt. Bachelor's public lift feed automatically.</p>
+    <p class="lede">Every 15 minutes from 9 AM to 3:30 PM Pacific, the site checks Mt. Bachelor's public lift feed automatically. The page updates once a day at 5 PM Pacific.</p>
     <p class="notice" id="feed-notice" hidden></p>
     <div class="card">
       <dl class="feed-meta">
-        <div><dt>Last successful check</dt><dd id="f-last">&nbsp;</dd></div>
-        <div><dt>Next scheduled check</dt><dd id="f-next">&nbsp;</dd></div>
+        <div><dt>Last check shown</dt><dd id="f-last">&nbsp;</dd></div>
+        <div><dt>Next update</dt><dd id="f-next">&nbsp;</dd></div>
         <div><dt>Source</dt><dd><a href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></dd></div>
       </dl>
       <div class="scroll">
@@ -199,7 +238,9 @@ footer b{color:var(--on)}
       <li>Each check's status holds until the next check or the end of posted hours. The first check of the day also covers up to 45 minutes before it. Holds and delays count as closed.</li>
       <li>Every percentage is measured against the hours Mt. Bachelor posts. Posted time that no check covers is not counted as run. It's shown as a stripe.</li>
       <li>Only lifts with more than 300 ft of vertical are scored. Smaller lifts are listed but not scored.</li>
+      <li>A day's percent is the share of that day's posted lift time the checks found open. The season number is the average of the daily percents. Every open day counts the same.</li>
       <li>A day counts as open when at least one lift was observed open. The season numbers cover open days only.</li>
+      <li>The page updates once a day at 5 PM Pacific. A day's checks appear after 5 PM that day.</li>
       <li>Scheduled hours are the operating hours Mt. Bachelor posts for each lift that day. If a lift has no hours posted that day, we use its last posted hours. Red Chair is posted as select days only and is scored on 9 AM to 3:30 PM.</li>
       <li id="provenance">Every observation comes from automatic checks.</li>
     </ul>
