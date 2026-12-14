@@ -8,14 +8,14 @@
 
 // Evergreen lines in Larry's voice. None of them states live lift status.
 const LINES = [
-  "I live here. I have a pencil. We're off to a good start.",
-  'It was supposed to be a small spreadsheet. It has tabs now. The tabs have tabs.',
-  'I was told to get a hobby. I made a column for it.',
-  "Bigfoot got a documentary. I got conditional formatting. I'm at peace with it.",
-  "My favorite number is 100%. My second favorite is the denominator. I don't get invited to many parties.",
-  "I'm not complaining. I'm documenting. There's a difference.",
-  'There are people who ski and never think about the denominator. I envy them. Briefly.',
-  "Coffee, skiing, numbers. On a powder day I've been known to rearrange the list.",
+  'Some people chase powder. I chase timestamps. The powder is faster.',
+  "I'm told yetis are a myth. So is a short lift line on a powder day.",
+  'First chair is a lifestyle. Last chair is a philosophy.',
+  "I don't wait in lift lines. People see me and step aside. Professional courtesy.",
+  "My goggles fog up. My numbers don't.",
+  'I tried blending in on the mountain. Turns out a yeti in a vest gets noticed.',
+  "Bigfoot is the famous one. I'm the one with the clipboard.",
+  'I came for the powder. I stayed for the denominator. The powder was also very good.',
 ];
 const TAPPED = "You've tapped me four times. I've started a column.";
 const SPEED = 95; // px per second at full stride
