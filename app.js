@@ -122,7 +122,7 @@ function score(rawDays, lifts) {
   const eff = mean(history.filter((h) => h.pct != null).map((h) => h.pct));
   const rows = Object.values(per).map((p) => ({ ...p, pct: p.daily.length ? 100 * mean(p.daily) : null,
     ran: mean(p.ranShare) || 0, closed: mean(p.closedShare) || 0, none: mean(p.noneShare) || 0 }))
-    .sort((a, b) => (b.pct != null) - (a.pct != null) || (b.pct || 0) - (a.pct || 0) || b.days - a.days || b.vertical - a.vertical);
+    .sort((a, b) => (b.pct != null) - (a.pct != null) || (b.pct || 0) - (a.pct || 0) || b.vertical - a.vertical);
   return { eff, daysOpen, first, last, rows, latest, big, now, history, label: sz.label };
 }
 
@@ -133,11 +133,13 @@ function drawHero(s) {
   if (s.eff == null) e.textContent = 'No data';
   else e.textContent = pct(s.eff);
   const n = s.history.filter((h) => h.pct != null).length;
-  $('s-eff-note').textContent = s.eff != null ? 'Average of ' + n + (n === 1 ? ' daily percentage, ' : ' daily percentages, ') + range(s.first, s.last) + '.' : 'No lift observations recorded yet.';
+  $('s-eff-note').textContent = s.eff == null ? 'No lift observations recorded yet.'
+    : n === 1 ? 'One open day so far, ' + range(s.first, s.last) + '.'
+      : 'The average of ' + n + ' open days, ' + range(s.first, s.last) + '.';
   $('s-days').textContent = String(s.daysOpen);
   $('season-label').textContent = s.label;
   $('s-days-note').textContent = s.first ? 'Since ' + monthDay(s.first) : '';
-  $('updated').textContent = s.latest ? 'Last check: ' + day(s.latest.date) + ', ' + clock(s.latest.t) : 'No lift observations recorded yet.';
+  $('updated').textContent = s.latest ? 'Last checked ' + day(s.latest.date) + ' at ' + clock(s.latest.t) : 'No lift observations recorded yet.';
 }
 
 /* ---------- the mountain ---------- */
@@ -204,7 +206,7 @@ function drawMap(s) {
       g.append(label);
     }
     const r = byId[id];
-    const text = (names[id] || id) + (D ? (run ? ' ran on ' : " didn't run on ") + monthDay(D.date) + '. ' : ': ') + 'Ran ' + pct(r ? r.pct : null) + ' this season.';
+    const text = (names[id] || id) + (D ? (run ? ' ran on ' : " didn't run on ") + monthDay(D.date) + '. ' : ': ') + pct(r ? r.pct : null) + ' this season.';
     const hit = svg('line', { x1, y1, x2, y2, stroke: 'transparent', 'stroke-width': 18, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'stroke', tabindex: 0 });
     hit.append(svg('title', {})); hit.firstChild.textContent = text;
     hit.addEventListener('pointermove', (ev) => showTip(ev, text));
@@ -218,7 +220,9 @@ function drawMap(s) {
     t.textContent = 'Summit 9,065 ft';
     box.append(t);
   }
-  $('map-note').textContent = D ? 'Lifts that ran on ' + day(D.date) + ': ' + D.ran.length + ' of ' + (D.ran.length + D.notRan.length) + '.' : '';
+  $('map-note').textContent = !D ? ''
+    : D.pct === 100 ? day(D.date) + ': every lift ran open to close. Exactly the kind of boring we like.'
+      : day(D.date) + ': ' + D.ran.length + ' of ' + (D.ran.length + D.notRan.length) + ' lifts ran.';
 }
 
 /* ---------- lift by lift ---------- */
@@ -226,7 +230,7 @@ function drawLifts(s) {
   const rows = s.rows, M = rows.length;
   // Built only from the counts, so it stays true as the data changes.
   $('lift-lede').textContent = s.daysOpen
-    ? M + ' lifts, ranked by the average share of their posted hours that ran across ' + s.daysOpen + (s.daysOpen === 1 ? ' open day.' : ' open days.')
+    ? 'All ' + M + ' lifts, ranked by how much of their posted hours they ran across ' + s.daysOpen + (s.daysOpen === 1 ? ' open day.' : ' open days.') + ' Ties go to the taller lift.'
     : 'No lift observations recorded yet this season.';
   const ol = $('rows');
   ol.replaceChildren();

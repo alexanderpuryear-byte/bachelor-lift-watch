@@ -155,9 +155,9 @@ footer b{color:var(--on)}
     </div>
     <div class="overview">
       <div>
-        <p class="eyebrow">Mt. Bachelor / <span id="season-label">Season</span> overview</p>
+        <p class="eyebrow">Mt. Bachelor / <span id="season-label">Season</span></p>
         <h1 class="display">How much actually ran?</h1>
-        <p class="context">We track the lifts, not the marketing. Closed time counts as closed, whatever the reason.</p>
+        <p class="context">Some people check the snow report. We check the chairs. Closed is closed, whatever the reason.</p>
       </div>
       <div class="stats">
         <div class="stat"><span class="stat-num" id="s-eff">&nbsp;</span><span class="stat-label">Lifts ran this season</span><span class="stat-note" id="s-eff-note">Checking lift status&hellip;</span></div>
@@ -166,7 +166,7 @@ footer b{color:var(--on)}
     </div>
     <div class="status-row"><span id="updated">Checking lift status&hellip;</span><ul class="key"><li><i class="sq s-open"></i>Ran that day</li><li><i class="sq s-closed"></i>Didn't run that day</li></ul></div>
     <div class="day-pick">
-      <label for="m-day">Show the lifts on</label>
+      <label for="m-day">Pick a day</label>
       <select id="m-day"><option>Loading&hellip;</option></select>
       <input type="range" id="m-slide" min="0" max="0" step="1" value="0" aria-label="Slide through the days">
     </div>
@@ -187,24 +187,24 @@ footer b{color:var(--on)}
       <ul class="key" aria-label="Bar key"><li><i class="sq s-ran"></i>Ran</li><li><i class="sq s-closed"></i>Closed</li><li><i class="sq s-none"></i>No check</li></ul>
       <ol class="rows" id="rows"></ol>
     </div>
-    <p class="note">A lift's percent is the average of its daily percents. Each day's percent is the share of its posted hours the checks found it open. 100% means open from open to close on every open day.</p>
+    <p class="note">Each lift's number is its average day. A day's number is the share of its posted hours that ran. 100% means open to close, every open day.</p>
   </div>
 </section>
 
 <section class="days" id="days">
   <div class="wrap">
     <p class="eyebrow">Day by day</p>
-    <h2>What ran each day.</h2>
-    <p class="lede">Pick a day to see which lifts ran.</p>
+    <h2>The day, lift by lift.</h2>
+    <p class="lede">Pick a date to see what ran and what didn't.</p>
     <div class="card">
       <label class="pick"><span>Day</span><select id="h-day"><option>Loading&hellip;</option></select></label>
       <div class="day-stats">
         <div class="day-stat"><span class="day-num" id="h-ran">&nbsp;</span><span class="day-label" id="h-ran-label">lifts ran</span><span class="day-names" id="h-ran-names"></span></div>
         <div class="day-stat"><span class="day-num" id="h-not">&nbsp;</span><span class="day-label" id="h-not-label">lifts didn't run</span><span class="day-names" id="h-not-names"></span></div>
-        <div class="day-stat"><span class="day-num" id="h-pct">&nbsp;</span><span class="day-label">Lifts ran that day</span><span class="day-names">Share of posted lift time the checks found open.</span></div>
+        <div class="day-stat"><span class="day-num" id="h-pct">&nbsp;</span><span class="day-label">Lifts ran that day</span><span class="day-names">Share of the day's posted lift hours that ran.</span></div>
       </div>
     </div>
-    <p class="note">Lift status is checked every 15 minutes from 9 AM to 3:30 PM Pacific. The page updates once a day at 5 PM Pacific. Only lifts with more than 300 ft of vertical are scored, against the hours Mt. Bachelor posts. A day counts as open when any public lift runs. Closed time counts as closed. <a class="src" href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></p>
+    <p class="note">How we count. We check Mt. Bachelor's lift feed every 15 minutes from 9 AM to 3:30 PM Pacific, which is a perfectly normal way to spend a day. The page updates once a day at 5 PM Pacific. Every lift with more than 300 ft of vertical is scored against the hours Mt. Bachelor posts. A day counts once any public lift opens. Holds and delays count as closed. <a class="src" href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></p>
   </div>
 </section>
 
@@ -213,6 +213,7 @@ footer b{color:var(--on)}
 <footer>
   <div class="wrap">
     <p><b>Independent. Not affiliated with Mt. Bachelor.</b></p>
+    <p>Anyway, that's the ledger. We're going skiing.</p>
     <p>Sources: Mt. Bachelor public lift feed. Terrain: USGS 3DEP via AWS Terrain Tiles. Lift lines: &copy; OpenStreetMap contributors.</p>
   </div>
 </footer>
