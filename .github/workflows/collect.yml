@@ -2,12 +2,18 @@ name: Lift check
 
 on:
   schedule:
-    # Every 15 minutes, 9:00 AM to 3:30 PM Pacific. Times are UTC, so this fires at :02, :17, :32
+    # Backup for the outside timer. Every 15 minutes, 9:00 AM to 3:30 PM Pacific. Times are UTC, so this fires at :02, :17, :32
     # and :47 from 16:00 to 23:47 UTC to cover both standard and daylight time. GitHub delays and
     # drops scheduled runs at busy minutes such as the top of the hour, so the runs sit 2 minutes
     # past each quarter hour. The script saves only the runs for 9:00 AM to 3:30 PM Pacific.
     - cron: '2,17,32,47 16-23 * * *'
+  # The outside timer calls this with source=timer every 15 minutes, 9:00 AM to 3:30 PM Pacific.
   workflow_dispatch:
+    inputs:
+      source:
+        description: 'Who started the check: timer, or manual for a run from the Actions tab'
+        required: false
+        default: manual
 
 permissions:
   contents: write
@@ -27,6 +33,8 @@ jobs:
           node-version: 20
       - name: Save one lift status check
         run: node scripts/collect.mjs
+        env:
+          CHECK_SOURCE: ${{ github.event_name == 'schedule' && 'schedule' || inputs.source || 'manual' }}
       - name: Commit the new check
         run: |
           git config user.name "lift-watch-bot"

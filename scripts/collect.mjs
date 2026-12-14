@@ -171,9 +171,22 @@ const FIRST_MIN = 9 * 60, LAST_MIN = 15 * 60 + 45;
 async function main() {
   const { date, key } = pacificNow();
   const nowMin = +key.slice(0, 2) * 60 + +key.slice(2);
-  if (process.env.GITHUB_EVENT_NAME === 'schedule' && (nowMin < FIRST_MIN || nowMin >= LAST_MIN)) {
+  // An outside timer starts most checks on time (CHECK_SOURCE=timer). GitHub's own schedule is the backup.
+  // Both keep to the check window. A manual run from the Actions tab always saves.
+  const source = process.env.CHECK_SOURCE || process.env.GITHUB_EVENT_NAME || 'manual';
+  const timed = source === 'schedule' || source === 'timer';
+  if (timed && (nowMin < FIRST_MIN || nowMin >= LAST_MIN)) {
     console.log(date + ' ' + key + ' is outside 9:00 AM to 3:30 PM. Nothing saved.');
     return;
+  }
+  // The backup schedule skips a slot the timer already covered: a check saved in the last 10 minutes.
+  if (source === 'schedule') {
+    const saved = await readJson('data/days/' + date + '.json', { obs: {} });
+    const recent = Object.keys(saved.obs || {}).map((k) => +k.slice(0, 2) * 60 + +k.slice(2)).filter((m) => m <= nowMin && nowMin - m < 10);
+    if (recent.length) {
+      console.log(date + ' ' + key + ': a check was saved in the last 10 minutes. Nothing saved.');
+      return;
+    }
   }
   const rec = { at: new Date().toISOString() };
   let day = {};

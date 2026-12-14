@@ -4,7 +4,7 @@ How much of Mt. Bachelor's scheduled lift time actually runs. An independent tra
 
 ## How it works
 
-- `.github/workflows/collect.yml` runs every 15 minutes from 9:00 AM to 3:30 PM Pacific.
+- `.github/workflows/collect.yml` runs every 15 minutes from 9:00 AM to 3:30 PM Pacific. An outside timer (cron-job.org) starts each check on time through GitHub's API with `source=timer`. GitHub's own schedule is the backup and skips a slot the timer already covered.
 - `scripts/collect.mjs` reads the lift list behind Mt. Bachelor's lift and trail report, plus summit wind and the snow report. It saves one check to `data/days/<date>.json` and updates each lift's posted hours in `data/lifts.json` when they change.
 - `index.html` and `app.js` load those files and score the season in the browser. GitHub Pages serves the site.
 - The page updates once a day at 5 PM Pacific. Checks keep landing in `data/` every 15 minutes, but the page shows a day's checks only from 5 PM that day.
