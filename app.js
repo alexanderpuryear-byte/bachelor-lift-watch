@@ -375,9 +375,9 @@ function drawQuotes(s) {
   const box = $('quotes');
   box.replaceChildren();
   const H = s.history;
-  if (!H.length) { $('q-date').textContent = 'No open days yet.'; return; }
+  if (!H.length) { $('q-date').textContent = 'No open days yet. '; return; }
   const date = PICK && H.some((h) => h.date === PICK) ? PICK : H[H.length - 1].date;
-  $('q-date').textContent = day(date) + '.';
+  $('q-date').textContent = day(date) + '. ';
   const list = (QUOTES && Array.isArray(QUOTES[date]) ? QUOTES[date] : []).filter((q) => q && q.text);
   if (!list.length) { box.append(el('li', 'quotes-empty', 'Not a word about the lifts in the group that day.')); return; }
   for (const q of list) {

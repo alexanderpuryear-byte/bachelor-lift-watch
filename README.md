@@ -60,3 +60,5 @@ Larry, the Chief Chairlift Correspondent, lives in a strip between the day secti
 ## The group quotes
 
 "What the lift line is saying." shows what people said about the lifts in the Mt. Bachelor conditions group on Facebook, for the day picked on the day chart. A daily email, subject "Facebook group update YYYY-MM-DD 4:00pm PT", lists the posts and comments. At 4:15 PM Pacific the body is saved to a file and run through `python3 scripts/quotes.py YYYY-MM-DD body.txt`, which writes that day into `data/quotes.json` word for word, without names. A day with no quotes gets an empty list and the page says so. Today's quotes show from 5 PM with the rest of the day.
+
+When `app.js` or `larry.js` changes, bump the `?v=` on its script tag in `index.html`. Browsers keep the old file for up to 10 minutes otherwise, and a new page with old code shows empty sections.
