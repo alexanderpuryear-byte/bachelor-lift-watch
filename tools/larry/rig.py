@@ -51,6 +51,10 @@ HEAD = above((-60, 203), (45, 201), (80, 205), (118, 207), (150, 213), (160, 226
 POM = poly((50, 36), (80, 26), (114, 28), (134, 46), (131, 63), (118, 71), (97, 78), (73, 84), (54, 77))
 ARM_L = poly((-60, 228), (20, 214), (45, 206), (70, 204), (92, 211), (116, 204), (124, 192), (140, 182), (153, 185), (151, 205), (148, 225), (149, 262), (141, 292), (116, 306), (80, 316), (40, 320), (-60, 316))
 ARM_R = poly((203, 200), (360, 196), (360, 334), (241, 334), (237, 322), (226, 317), (203, 302), (224, 214))
+# The right arm is only the clipboard, the hand and their outlines, so it can lift for a wave
+# without taking the vest's edge with it.
+ARM_R = unary_union([L['props'].intersection(box(195, 190, 360, 460)),
+                     L['fur'].intersection(box(228, 255, 360, 460))]).buffer(4.5)
 ARMS = ARM_L.union(ARM_R)
 HEM = above((-60, 318), (40, 321), (100, 332), (150, 336), (200, 330), (240, 318), (360, 316))
 LEGS = EVERY.difference(HEM).buffer(.5).difference(ARMS)
@@ -133,7 +137,15 @@ head = grp('lr-head',
 
 inner = sil.buffer(-4.5)
 under_l = fill(ARM_L.intersection(inner).intersection(box(-60, -60, 52, 460)), FUR) + fill(ARM_L.intersection(inner).intersection(box(52, -60, 360, 460)), VIOLET)
-under_r = fill(ARM_R.intersection(inner).intersection(box(-60, -60, 228, 460)), VIOLET) + fill(ARM_R.intersection(inner).intersection(box(228, -60, 360, 460)), FUR)
+# Behind the clipboard, seen only while he waves: the vest's edge carries on, then his furry
+# side, outlined, down to the hem.
+SIDE = Polygon([(195, 190), (236, 196), (248, 222), (253, 262), (252, 300), (247, 334), (195, 334)])
+EDGE = Polygon([(195, 190), (220, 196), (213, 260), (208, 321), (195, 321)])
+LINE = unary_union([LineString([(214, 193), (236, 196), (248, 222), (253, 262), (252, 300), (247, 334)]).buffer(1.8),
+                    LineString([(205, 321), (250, 318)]).buffer(1.6)])
+BEHIND = ARM_R.buffer(.4)
+under_r = (f'<path fill="{FUR}" d="{d_of(BEHIND.intersection(SIDE))}"/>'
+           f'<path fill="{NAVY}" d="{d_of(BEHIND.intersection(unary_union([EDGE.intersection(SIDE), LINE])))}"/>')
 arms = under_l + under_r + grp('lr-armR', paint(ARM_R.buffer(.5))) + grp('lr-armL', paint(ARM_L.buffer(.5)))
 
 defs = (f'<defs><clipPath id="lr-pzL"><path d="{d_of(PUP_L)}"/></clipPath>'

@@ -177,7 +177,11 @@ footer b{color:var(--on)}
 
 /* Larry, the mascot. An editorial aside: never over charts, keys or controls. */
 .larry-band{padding-top:clamp(12px,2vw,20px)}
-.larry-band[hidden]{display:none}
+.larry-band .eyebrow{color:var(--violet)}
+.larry-band h2{margin-top:10px}
+.larry-intro{max-width:38rem;margin-top:12px}
+.larry-intro p{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--ink)}
+.larry-intro .larry-sign{margin:4px 0 0;font:900 12px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
 #lifts{padding-top:clamp(36px,5vw,56px)}
 .larry-stage{position:relative;height:178px;overflow:hidden;border-bottom:2px solid var(--border)}
 .larry-pos{position:absolute;left:0;bottom:-2px;will-change:transform}
@@ -225,6 +229,10 @@ footer b{color:var(--on)}
 .larry.blink .lr-eye{transform:scaleY(.1)}
 .larry.look .lr-pupil{animation:lr-look 1.1s ease-in-out}
 .larry.look .lr-head{animation:lr-peek 1.1s ease-in-out}
+/* Hello: he lifts the clipboard off his hip and waves it, head tilted, brows up. */
+.larry.wave .lr-armR{transform-origin:250px 326px;animation:lr-wave 1.4s ease-in-out}
+.larry.wave .lr-head{transform:rotate(-3deg)}
+.larry.wave .lr-browL,.larry.wave .lr-browR{transform:translateY(-4px)}
 @keyframes lr-leg{0%{transform:translateX(-3px)}20%{transform:translate(1px,-12px) rotate(-5deg)}40%{transform:translate(4px,-3px)}50%{transform:translateX(4px)}100%{transform:translateX(-3px)}}
 @keyframes lr-bob{0%,100%{transform:translateY(2px)}50%{transform:translateY(-4px)}}
 @keyframes lr-sway{0%,50%,100%{transform:none}25%{transform:translateX(3px) rotate(1.5deg)}75%{transform:translateX(-3px) rotate(-1.5deg)}}
@@ -236,6 +244,7 @@ footer b{color:var(--on)}
 @keyframes lr-jig{30%{transform:rotate(-9deg)}60%{transform:rotate(6deg)}85%{transform:rotate(-2deg)}}
 @keyframes lr-look{0%,100%{transform:none}25%,40%{transform:translateX(-8px)}65%,80%{transform:translateX(4px)}}
 @keyframes lr-peek{0%,100%{transform:none}25%,40%{transform:rotate(-4deg)}65%,80%{transform:rotate(4deg)}}
+@keyframes lr-wave{0%,100%{transform:none}14%,42%,70%{transform:rotate(15deg)}28%,56%{transform:rotate(-3deg)}84%{transform:rotate(6deg)}}
 @keyframes lr-on{0%{opacity:1}50%{opacity:0}}
 @keyframes lr-off{0%{opacity:0}50%{opacity:1}}
 .larry-say{position:absolute;bottom:52px;left:0;width:max-content;margin:0;padding:12px 16px;background:var(--white);border:2px solid var(--midnight);border-radius:14px;font:700 15px/1.4 var(--font);color:var(--ink);animation:lr-say .25s ease-out}
@@ -255,7 +264,7 @@ footer b{color:var(--on)}
       <a class="logo" href="#top" aria-label="The Lift Ledger"><img src="assets/logo-reverse.png" width="230" height="70" alt="The Lift Ledger"></a>
       <p class="tagline"><b>All the lifts. <span>None of the spin.</span></b><small>Independent lift performance tracking for Mt. Bachelor.</small></p>
     </div>
-    <nav class="secnav" aria-label="Sections"><a href="#top">Season</a><a href="#days">The day</a><a href="#lifts">Lift by lift</a><a href="#how">How we count</a></nav>
+    <nav class="secnav" aria-label="Sections"><a href="#top">Season</a><a href="#days">The day</a><a href="#larry">Hi, I'm Larry</a><a href="#lifts">Lift by lift</a><a href="#how">How we count</a></nav>
     <div class="overview">
       <div>
         <p class="eyebrow">Mt. Bachelor / <span id="season-label">Season</span></p>
@@ -306,9 +315,18 @@ footer b{color:var(--on)}
   </div>
 </section>
 
-<aside class="larry-band" id="larry" aria-label="Larry, Chief Chairlift Correspondent" hidden>
+<aside class="larry-band" id="larry" aria-labelledby="larry-title">
   <div class="wrap">
-    <div class="larry-stage" id="larry-stage">
+    <p class="eyebrow">Meet Larry</p>
+    <h2 id="larry-title">Hi. I'm Larry.</h2>
+    <div class="larry-intro">
+      <p>I like skiing. I like coffee. And I like beer about as much as I like things that are supposed to move actually moving.</p>
+      <p>I should say up front that I know very little about running a ski area. Lifts stop for an endless number of reasons. Weather. Snow coverage. Maintenance. Staffing. Safety. Other than owning a calculator, I have no real qualifications.</p>
+      <p>What I do have is a weird curiosity about how often the chairs actually spin. So I started checking.</p>
+      <p>Is this useful? I genuinely don't know. But it's another number, and I've never been good at leaving those alone. Anyway, here we are.</p>
+      <p class="larry-sign">Larry, Chief Chairlift Correspondent</p>
+    </div>
+    <div class="larry-stage" id="larry-stage" hidden>
       <div class="larry-pos">
         <button class="larry" type="button" aria-label="Larry, our mascot. Tap for another line.">
           <span class="larry-pop"><span class="larry-flip"></span></span>
@@ -347,6 +365,6 @@ footer b{color:var(--on)}
 </footer>
 
 <script src="app.js?v=2026-12-14-quotes2"></script>
-<script src="larry.js?v=2026-12-14-quotes" defer></script>
+<script src="larry.js?v=2026-12-15-larry" defer></script>
 </body>
 </html>

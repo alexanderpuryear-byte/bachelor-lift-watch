@@ -1,6 +1,6 @@
 /* Larry, Chief Chairlift Correspondent. An editorial aside, never a status indicator.
    When his strip scrolls into view he peeks over the snow line, looks around, climbs out,
-   walks over and says one line, then glances at his clipboard as if he has noted it.
+   walks over, waves and says one line, then glances at his clipboard as if he has noted it.
    Then he stands still: no constant motion beside the charts. Point at him and he looks up.
    Tap him for another line. With reduced motion he simply stands there with his line.
    Art: assets/larry/. */
@@ -9,14 +9,16 @@
 
 // Evergreen lines in Larry's voice. None of them states live lift status.
 const LINES = [
-  'Some people chase powder. I chase timestamps. The powder is faster.',
   "I'm told yetis are a myth. So is a short lift line on a powder day.",
-  'First chair is a lifestyle. Last chair is a philosophy.',
-  "I don't wait in lift lines. People see me and step aside. Professional courtesy.",
-  "My goggles fog up. My numbers don't.",
+  'I have one vest. It has eleven pockets. Ten of them are pencils.',
+  "People ask if I'm the abominable snowman. I'm more of a mildly inconvenient snowman.",
+  "Bigfoot got the documentary. I got a clipboard. We're both happy.",
+  'I tried taking a day off. I spent it wondering what I missed.',
+  'Someone asked if I get paid for this. I laughed. Then I wrote that down too.',
+  'First chair is a lifestyle. Last chair is a philosophy. Counting chairs is apparently a condition.',
   'I tried blending in on the mountain. Turns out a yeti in a vest gets noticed.',
-  "Bigfoot is the famous one. I'm the one with the clipboard.",
-  'I came for the powder. I stayed for the denominator. The powder was also very good.',
+  "My goggles fog up. My numbers don't.",
+  "I don't wait in lift lines. People see me and step aside. Professional courtesy.",
 ];
 const TAPPED = "You've tapped me four times. I've started a column.";
 const SPEED = 95; // px per second at full stride
@@ -116,6 +118,8 @@ async function enter() {
   await settle();
   await wait(250);
   await walk(target);
+  // Hello. A wave with the clipboard before the first line.
+  await act('wave', 1400);
   await speak(LINES[0]);
   busy = false;
 }
@@ -157,7 +161,7 @@ fetch('assets/larry/larry_classic_full_color_v1.svg')
     art.setAttribute('aria-hidden', 'true');
     art.setAttribute('focusable', 'false');
     art.querySelector('title')?.remove();
-    band.hidden = false;
+    stage.hidden = false;
     pop.style.transform = still.matches ? '' : 'translateY(105%)';
     btn.addEventListener('click', next);
     // Hover over him with a mouse and he looks up at you, eyebrow first. Nothing on a loop.
