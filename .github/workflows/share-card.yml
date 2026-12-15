@@ -1,11 +1,12 @@
 name: Share card
 
 # Redraws assets/share.png, the link preview image, after the page's 5 PM Pacific update.
-# Times are UTC: 00:07 covers daylight time and 01:07 covers standard time. A run before
-# 5 PM just redraws the same card, so both are safe all year.
+# Times are UTC, every half hour from 00:07 to 02:37, so a run GitHub drops has a backup in
+# both daylight and standard time. A run before
+# 5 PM just redraws the same card, so every slot is safe all year.
 on:
   schedule:
-    - cron: '7 0,1 * * *'
+    - cron: '7,37 0-2 * * *'
   workflow_dispatch:
 
 permissions:

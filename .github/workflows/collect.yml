@@ -25,7 +25,8 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # Most runs take under a minute. The 2:45 PM run stays on for the 3:00, 3:15 and 3:30 PM checks.
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,3 +45,26 @@ jobs:
           git commit -m "Lift check $(TZ=America/Los_Angeles date '+%a %b %-d %-I:%M %p')"
           git pull --rebase --quiet
           git push
+      - name: Stay on for the 3:00, 3:15 and 3:30 PM checks
+        # The outside timer's 3 PM job has not fired (Dec 14), and GitHub's schedule drops runs.
+        # So the 2:45 PM run waits and saves the last three checks itself. A slot more than
+        # 5 minutes past, such as in a run queued behind this one, is skipped, never doubled.
+        if: github.event_name != 'workflow_dispatch' || inputs.source == 'timer'
+        env:
+          CHECK_SOURCE: timer
+        run: |
+          now=$(TZ=America/Los_Angeles date +%H%M)
+          if [ "$now" -lt 1440 ] || [ "$now" -ge 1500 ]; then echo "Not the 2:45 PM run. Done."; exit 0; fi
+          for t in 15:00 15:15 15:30; do
+            target=$(TZ=America/Los_Angeles date -d "today $t" +%s)
+            wait=$(( target - $(date +%s) ))
+            if [ "$wait" -lt -300 ]; then echo "$t has passed. Skipped."; continue; fi
+            if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+            git pull --rebase --quiet
+            node scripts/collect.mjs
+            git add data
+            if git diff --cached --quiet; then continue; fi
+            git commit -m "Lift check $(TZ=America/Los_Angeles date '+%a %b %-d %-I:%M %p')"
+            git pull --rebase --quiet
+            git push || { sleep 10; git pull --rebase --quiet && git push; }
+          done
