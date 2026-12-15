@@ -51,8 +51,8 @@ Rendered from USGS 3DEP elevation (AWS Terrain Tiles) with lift lines, runs and 
 
 ## Larry
 
-Larry, the Chief Chairlift Correspondent, lives in a strip between the day section and the lift list. He pops up from behind the snow line when the strip scrolls into view, walks over, says one line from the copy bank and stands still. Tap him for another line. He never covers a chart, key or control, and with reduced motion he just stands there with his line.
+Larry, the Chief Chairlift Correspondent, lives in a strip between the day section and the lift list. He pops up from behind the snow line when the strip scrolls into view, walks over, says one line from the copy bank, glances at his clipboard as if he has noted it, and stands still. Point at him and he looks up. Tap him for another line; a startled hop, a new spot, a new line. Tap four times fast and he squints. He never covers a chart, key or control, and with reduced motion he just stands there with his line.
 
-- Art: `assets/larry/larry_classic_full_color_v1.svg`, drawn by `tools/larry/gen.py` (named groups for legs, arms, head, brows, eyes, pom and pencil, so they can move).
+- Art: `assets/larry/larry_classic_full_color_v1.svg`, cut by `tools/larry/rig.py` from the design system's master `tools/larry/larry_classic_master_v1.svg`. Nothing is redrawn: the script slices the master into named groups (legs, torso, head, pom, arms, eyes, pupils, brows, mouth) and fills the gaps a moving part would leave. Rerun it if the master changes.
 - Motion and lines: `larry.js`. His lines are evergreen and never state live lift status.
 - Rules: the Larry mascot guidelines v1.3. The master brand guidelines win where they differ.

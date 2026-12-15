@@ -1,6 +1,7 @@
 /* Larry, Chief Chairlift Correspondent. An editorial aside, never a status indicator.
    When his strip scrolls into view he peeks over the snow line, looks around, climbs out,
-   walks over and says one line. Then he stands still: no constant motion beside the charts.
+   walks over and says one line, then glances at his clipboard as if he has noted it.
+   Then he stands still: no constant motion beside the charts. Point at him and he looks up.
    Tap him for another line. With reduced motion he simply stands there with his line.
    Art: assets/larry/. */
 (() => {
@@ -43,8 +44,9 @@ function place(nx) { x = nx; pos.style.transform = 'translateX(' + Math.round(x)
 function face(dir) { flip.style.transform = dir < 0 ? 'scaleX(-1)' : ''; }
 const blink = () => act('blink', 140);
 // A little squash when he lands or stops, like weight settling into his feet.
-const settle = () => anim(lean, [{ transform: 'scale(1.05, .93)' }, { transform: 'scale(.98, 1.03)' }, { transform: 'none' }],
-  { duration: 320, easing: 'ease-out' });
+// The pom keeps going a beat after the rest of him has stopped.
+const settle = () => { act('jig', 620); return anim(lean, [{ transform: 'scale(1.05, .93)' }, { transform: 'scale(.98, 1.03)' }, { transform: 'none' }],
+  { duration: 320, easing: 'ease-out' }); };
 
 // The speech bubble sits beside Larry, on whichever side has room.
 function bubble(text) {
@@ -75,15 +77,22 @@ async function walk(to) {
   if (dir < 0) { face(1); await wait(200); }
 }
 
-// Look at the reader, raise a brow, say the line, tap the pencil.
-async function speak(text) {
+// Look at the reader, raise a brow, say the line. Then glance down at the clipboard,
+// tap the pencil on his chin and look back up, as if he has just made a note of it.
+// The fourth-tap line gets a squint instead of a raised brow.
+async function speak(text, wary = false) {
   await blink();
-  on('viewer'); on('curious');
+  on('viewer'); on(wary ? 'squint' : 'curious');
   bubble(text);
   on('talk');
   await wait(Math.min(2400, 500 + text.length * 22));
   on('talk', false);
+  await wait(250);
+  on('viewer', false); on('note');
   await act('tap', 720);
+  on('note', false); on('squint', false); on('viewer');
+  await wait(200);
+  await blink();
   // Ease back to his resting face without holding up the next tap.
   clearTimeout(rest);
   rest = setTimeout(() => { on('curious', false); rest = setTimeout(() => on('viewer', false), 1200); }, 500);
@@ -123,7 +132,9 @@ async function next() {
   busy = true;
   clearTimeout(rest); on('curious', false); on('viewer', false);
   say.hidden = true;
-  // A startled little hop, then off to a new spot at least a fifth of the strip away.
+  // A startled little hop with both brows up, then off to a new spot.
+  on('startle');
+  setTimeout(() => on('startle', false), 520);
   await anim(pop, [{ transform: 'translateY(0)' }, { transform: 'translateY(-16%)', offset: 0.45 }, { transform: 'translateY(0)' }],
     { duration: 420, easing: 'ease-out' });
   await settle();
@@ -133,7 +144,7 @@ async function next() {
   let to = x > R / 2 ? Math.random() * lo : hi + Math.random() * (R - hi);
   if (hi > R) to = Math.random() * lo;
   await walk(to);
-  await speak(text);
+  await speak(text, text === TAPPED);
   busy = false;
 }
 
@@ -149,6 +160,15 @@ fetch('assets/larry/larry_classic_full_color_v1.svg')
     band.hidden = false;
     pop.style.transform = still.matches ? '' : 'translateY(105%)';
     btn.addEventListener('click', next);
+    // Hover over him with a mouse and he looks up at you, eyebrow first. Nothing on a loop.
+    btn.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || !started || busy || still.matches) return;
+      clearTimeout(rest); on('viewer'); on('curious');
+    });
+    btn.addEventListener('pointerleave', () => {
+      if (busy) return;
+      clearTimeout(rest); rest = setTimeout(() => { on('curious', false); on('viewer', false); }, 400);
+    });
     new ResizeObserver(() => { if (started && !busy) { place(Math.min(x, room())); if (!say.hidden) bubble(line.textContent); } }).observe(stage);
     // Wait for the data to draw, so the page has its real height before Larry looks for his spot.
     const watch = () => {

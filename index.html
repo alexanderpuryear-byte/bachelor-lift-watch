@@ -173,16 +173,16 @@ footer b{color:var(--on)}
 .larry:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:12px}
 .larry-pop,.larry-flip{display:block;width:100%;height:100%}
 .larry-flip svg{display:block;width:100%;height:100%;overflow:visible}
-.larry .lr-mark{display:none} /* garment lettering is illegible this small */
 .larry svg *{transform-box:view-box}
 .larry-lean{display:block;width:100%;height:100%;transform-origin:50% 100%;transition:transform .25s ease}
 .larry-flip{transition:transform .2s ease}
-.larry .lr-legL{transform-origin:118px 318px} .larry .lr-legR{transform-origin:182px 318px}
+.larry .lr-legL{transform-origin:100px 330px} .larry .lr-legR{transform-origin:195px 330px}
 .larry .lr-upper{transform-origin:150px 340px}
-.larry .lr-head{transform-origin:150px 210px}
-.larry .lr-pom{transform-origin:140px 44px}
-.larry .lr-armL{transform-origin:84px 210px} .larry .lr-armR{transform-origin:222px 206px}
-.larry .lr-eyes{transform-origin:150px 126px;transition:transform .07s ease}
+.larry .lr-head{transform-origin:150px 212px;transition:transform .3s ease}
+.larry .lr-pom{transform-origin:98px 76px}
+.larry .lr-armL{transform-origin:45px 222px} .larry .lr-armR{transform-origin:235px 215px}
+.larry .lr-eye{transition:transform .07s ease} .larry .lr-eyeL{transform-origin:136px 139px} .larry .lr-eyeR{transform-origin:178px 130px}
+.larry .lr-browL{transform-origin:131px 117px} .larry .lr-browR{transform-origin:174px 109px}
 .larry .lr-browR,.larry .lr-browL,.larry .lr-pupil{transition:transform .25s ease}
 /* Walk cycle, .56s for two steps: swing leg lifts and reaches, body dips at each footfall,
    weight shifts over the standing foot, arms swing against the legs, head and pom lag behind. */
@@ -198,11 +198,19 @@ footer b{color:var(--on)}
 .larry.ready .larry-lean{transform:rotate(-3deg) translateY(2px)}
 .larry.lean .larry-lean{transform:rotate(4deg)}
 .larry.viewer .lr-pupil{transform:translateX(-4px)}
-.larry.blink .lr-eyes{transform:scaleY(.1)}
 .larry.curious .lr-browR{transform:translateY(-6px) rotate(-5deg)}
 .larry.talk .lr-talk{animation:lr-on .3s steps(1) infinite}
 .larry.talk .lr-smile{animation:lr-off .3s steps(1) infinite}
 .larry.tap .lr-armL{animation:lr-tap .36s ease-in-out 2}
+/* More of him: a glance at the clipboard after each line, a skeptical squint, raised brows when startled, a pom that keeps moving after he stops. */
+.larry.note .lr-head{transform:rotate(3deg) translateY(1px)}
+.larry.note .lr-pupil{transform:translate(4px,2px)}
+.larry.squint .lr-eye{transform:scaleY(.55)}
+.larry.squint .lr-browL{transform:translateY(2px) rotate(6deg)}
+.larry.squint .lr-browR{transform:translateY(2px) rotate(-6deg)}
+.larry.startle .lr-browL,.larry.startle .lr-browR{transform:translateY(-5px)}
+.larry.jig .lr-pom{animation:lr-jig .6s ease-out}
+.larry.blink .lr-eye{transform:scaleY(.1)}
 .larry.look .lr-pupil{animation:lr-look 1.1s ease-in-out}
 .larry.look .lr-head{animation:lr-peek 1.1s ease-in-out}
 @keyframes lr-leg{0%{transform:translateX(-3px)}20%{transform:translate(1px,-12px) rotate(-5deg)}40%{transform:translate(4px,-3px)}50%{transform:translateX(4px)}100%{transform:translateX(-3px)}}
@@ -212,7 +220,8 @@ footer b{color:var(--on)}
 @keyframes lr-arm2{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-3deg)}}
 @keyframes lr-head{0%,50%,100%{transform:none}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
 @keyframes lr-pom{0%,50%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
-@keyframes lr-tap{50%{transform:rotate(-7deg) translateY(-2px)}}
+@keyframes lr-tap{50%{transform:rotate(-3.5deg) translateY(-1px)}}
+@keyframes lr-jig{30%{transform:rotate(-9deg)}60%{transform:rotate(6deg)}85%{transform:rotate(-2deg)}}
 @keyframes lr-look{0%,100%{transform:none}25%,40%{transform:translateX(-8px)}65%,80%{transform:translateX(4px)}}
 @keyframes lr-peek{0%,100%{transform:none}25%,40%{transform:rotate(-4deg)}65%,80%{transform:rotate(4deg)}}
 @keyframes lr-on{0%{opacity:1}50%{opacity:0}}
