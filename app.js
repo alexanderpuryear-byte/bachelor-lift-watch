@@ -375,11 +375,11 @@ function drawQuotes(s) {
   const box = $('quotes');
   box.replaceChildren();
   const H = s.history;
-  if (!H.length) { $('q-date').textContent = 'No open days yet. '; return; }
+  if (!H.length) { $('q-date').textContent = 'No open days yet. '; $('quotes-more').hidden = true; fitQuotes(); return; }
   const date = PICK && H.some((h) => h.date === PICK) ? PICK : H[H.length - 1].date;
   $('q-date').textContent = day(date) + '. ';
   const list = (QUOTES && Array.isArray(QUOTES[date]) ? QUOTES[date] : []).filter((q) => q && q.text);
-  if (!list.length) { box.append(el('li', 'quotes-empty', 'Not a word about the lifts in the group that day.')); return; }
+  if (!list.length) { box.append(el('li', 'quotes-empty', 'Not a word about the lifts in the group that day.')); $('quotes-more').hidden = true; fitQuotes(); return; }
   for (const q of list) {
     const li = el('li');
     const b = el('blockquote', 'quote');
@@ -388,7 +388,33 @@ function drawQuotes(s) {
     li.append(b);
     box.append(li);
   }
+  const more = $('quotes-more');
+  more.hidden = list.length <= QUOTES_SHOWN;
+  more.textContent = list.length + ' quotes that day. Scroll the box for the rest.';
+  fitQuotes();
 }
+// Busy days scroll inside the box: about two and a half quotes show, so the cut says there's more.
+const QUOTES_SHOWN = 3;
+function fitQuotes() {
+  const box = $('quotes');
+  const items = box.children;
+  box.scrollTop = 0;
+  if (items.length <= QUOTES_SHOWN) {
+    box.classList.remove('scroll-y', 'at-end'); box.style.maxHeight = ''; box.removeAttribute('tabindex'); box.removeAttribute('aria-label');
+    return;
+  }
+  const third = items[QUOTES_SHOWN - 1];
+  box.style.maxHeight = (third.offsetTop - items[0].offsetTop + Math.min(third.offsetHeight / 2, 70)) + 'px';
+  box.classList.add('scroll-y'); box.classList.remove('at-end');
+  box.tabIndex = 0;
+  box.setAttribute('aria-label', items.length + ' quotes. Scroll for more.');
+}
+$('quotes').addEventListener('scroll', (ev) => {
+  const b = ev.currentTarget;
+  b.classList.toggle('at-end', b.scrollTop + b.clientHeight >= b.scrollHeight - 2);
+}, { passive: true });
+let qW = 0;
+window.addEventListener('resize', () => { const w = window.innerWidth; if (Math.abs(w - qW) > 2) { qW = w; fitQuotes(); } });
 
 /* ---------- load ---------- */
 async function load() {

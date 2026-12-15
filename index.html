@@ -164,6 +164,10 @@ td.small{color:var(--muted)}
 .quote p{margin:0;font:400 16px/1.5 var(--font);color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
 .quote cite{display:block;margin-top:8px;font:700 13px var(--font);font-style:normal;color:var(--muted)}
 .quotes-empty{margin:0;font-size:16px;color:var(--muted)}
+.quotes.scroll-y{overflow-y:auto;overscroll-behavior:contain;padding-right:6px;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.quotes.scroll-y.at-end{-webkit-mask-image:none;mask-image:none}
+.quotes.scroll-y:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:10px}
+.quotes-more{margin:12px 0 0;font:700 13px var(--font);color:var(--muted)}
 
 footer{background:var(--midnight);color:var(--on-2);padding-block:32px 44px;font-size:14px}
 footer p{margin:4px 0}
@@ -297,7 +301,7 @@ footer b{color:var(--on)}
     <p class="eyebrow">From the group</p>
     <h2>What the lift line is saying.</h2>
     <p class="lede"><b id="q-date"></b>What people said about the lifts in the Mt. Bachelor conditions group on Facebook, word for word.</p>
-    <div class="card"><ol class="quotes" id="quotes"></ol></div>
+    <div class="card"><ol class="quotes" id="quotes"></ol><p class="quotes-more" id="quotes-more" hidden></p></div>
     <p class="note">Their words, not ours. They don't change the numbers.</p>
   </div>
 </section>
@@ -342,7 +346,7 @@ footer b{color:var(--on)}
   </div>
 </footer>
 
-<script src="app.js?v=2026-12-14-quotes"></script>
+<script src="app.js?v=2026-12-14-quotes2"></script>
 <script src="larry.js?v=2026-12-14-quotes" defer></script>
 </body>
 </html>
