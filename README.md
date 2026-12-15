@@ -56,3 +56,7 @@ Larry, the Chief Chairlift Correspondent, lives in a strip between the day secti
 - Art: `assets/larry/larry_classic_full_color_v1.svg`, cut by `tools/larry/rig.py` from the design system's master `tools/larry/larry_classic_master_v1.svg`. Nothing is redrawn: the script slices the master into named groups (legs, torso, head, pom, arms, eyes, pupils, brows, mouth) and fills the gaps a moving part would leave. Rerun it if the master changes.
 - Motion and lines: `larry.js`. His lines are evergreen and never state live lift status.
 - Rules: the Larry mascot guidelines v1.3. The master brand guidelines win where they differ.
+
+## The group quotes
+
+"What the lift line is saying." shows what people said about the lifts in the Mt. Bachelor conditions group on Facebook, for the day picked on the day chart. A daily email, subject "Facebook group update YYYY-MM-DD 4:00pm PT", lists the posts and comments. At 4:15 PM Pacific the body is saved to a file and run through `python3 scripts/quotes.py YYYY-MM-DD body.txt`, which writes that day into `data/quotes.json` word for word, without names. A day with no quotes gets an empty list and the page says so. Today's quotes show from 5 PM with the rest of the day.
