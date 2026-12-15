@@ -166,7 +166,7 @@ function drawHero(s) {
 }
 
 /* ---------- the mountain ---------- */
-let MTN = null, LIFTS = null, STATE = null;
+let MTN = null, LIFTS = null, STATE = null, QUOTES = {};
 function drawMap(s) {
   const box = $('map');
   if (!MTN) return;
@@ -340,7 +340,7 @@ function drawPicker(s) {
 function pick(date) {
   if (!STATE || !date) return;
   PICK = date;
-  drawPicker(STATE); drawMap(STATE); drawHistory(STATE);
+  drawPicker(STATE); drawMap(STATE); drawHistory(STATE); drawQuotes(STATE);
 }
 
 /* ---------- day by day ---------- */
@@ -368,6 +368,28 @@ function drawHistory(s) {
   $('h-pct').textContent = pct(h.pct);
 }
 
+/* ---------- the group ---------- */
+// data/quotes.json: { "YYYY-MM-DD": [{ "text": "exact words", "time": "optional label" }] }.
+// Quotes are copied word for word. A day with no entry shows the quiet line.
+function drawQuotes(s) {
+  const box = $('quotes');
+  box.replaceChildren();
+  const H = s.history;
+  if (!H.length) { $('q-date').textContent = 'No open days yet.'; return; }
+  const date = PICK && H.some((h) => h.date === PICK) ? PICK : H[H.length - 1].date;
+  $('q-date').textContent = day(date) + '.';
+  const list = (QUOTES && Array.isArray(QUOTES[date]) ? QUOTES[date] : []).filter((q) => q && q.text);
+  if (!list.length) { box.append(el('li', 'quotes-empty', 'Not a word about the lifts in the group that day.')); return; }
+  for (const q of list) {
+    const li = el('li');
+    const b = el('blockquote', 'quote');
+    b.append(el('p', null, '\u201C' + q.text + '\u201D'));
+    if (q.time) b.append(el('cite', null, q.time));
+    li.append(b);
+    box.append(li);
+  }
+}
+
 /* ---------- load ---------- */
 async function load() {
   const bust = '?t=' + Math.floor(Date.now() / 300000);
@@ -375,9 +397,10 @@ async function load() {
   try {
     const [index, lifts, mtn] = await Promise.all([get('data/index.json'), get('data/lifts.json'), MTN ? Promise.resolve(MTN) : get('assets/mountain.json')]);
     const days = (await Promise.all(index.map((d) => get('data/days/' + d + '.json').catch(() => null)))).filter(Boolean);
+    QUOTES = await get('data/quotes.json').catch(() => ({}));
     LIFTS = lifts; MTN = mtn;
     STATE = score(days, lifts);
-    drawHero(STATE); drawKey(); drawPicker(STATE); drawMap(STATE); drawLifts(STATE); drawHistory(STATE);
+    drawHero(STATE); drawKey(); drawPicker(STATE); drawMap(STATE); drawLifts(STATE); drawHistory(STATE); drawQuotes(STATE);
   } catch (e) {
     $('updated').textContent = "The lift data didn't load. Refresh the page to try again.";
     $('s-eff-note').textContent = '';
