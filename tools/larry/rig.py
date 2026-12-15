@@ -138,14 +138,15 @@ head = grp('lr-head',
 inner = sil.buffer(-4.5)
 under_l = fill(ARM_L.intersection(inner).intersection(box(-60, -60, 52, 460)), FUR) + fill(ARM_L.intersection(inner).intersection(box(52, -60, 360, 460)), VIOLET)
 # Behind the clipboard, seen only while he waves: the vest's edge carries on, then his furry
-# side, outlined, down to the hem.
-SIDE = Polygon([(195, 190), (236, 196), (248, 222), (253, 262), (252, 300), (247, 334), (195, 334)])
-EDGE = Polygon([(195, 190), (220, 196), (213, 260), (208, 321), (195, 321)])
-LINE = unary_union([LineString([(214, 193), (236, 196), (248, 222), (253, 262), (252, 300), (247, 334)]).buffer(1.8),
-                    LineString([(205, 321), (250, 318)]).buffer(1.6)])
+# side, outlined like the rest of him, down to the hem.
+SIDE = Polygon([(195, 186), (238, 192), (249, 222), (253, 262), (252, 300), (248, 321), (195, 321)])
+EDGE = Polygon([(204, 186), (218, 186), (206, 321), (194, 321)])
+LINE = LineString([(246, 212), (249, 222), (253, 262), (252, 300), (248, 321)]).buffer(1.9)
+HEM_R = LineString([(194, 320), (250, 318)]).buffer(1.9)
 BEHIND = ARM_R.buffer(.4)
-under_r = (f'<path fill="{FUR}" d="{d_of(BEHIND.intersection(SIDE))}"/>'
-           f'<path fill="{NAVY}" d="{d_of(BEHIND.intersection(unary_union([EDGE.intersection(SIDE), LINE])))}"/>')
+under_r = (f'<path fill="{VIOLET}" d="{d_of(BEHIND.intersection(box(150, 150, 210, 330)).difference(EDGE).intersection(sil))}"/>'
+           f'<path fill="{FUR}" d="{d_of(BEHIND.intersection(SIDE).difference(box(150, 150, 210, 330).difference(EDGE)).union(BEHIND.intersection(sil).difference(SIDE).difference(box(-60, -60, 360, 318))))}"/>'
+           f'<path fill="{NAVY}" d="{d_of(BEHIND.intersection(unary_union([EDGE, LINE, HEM_R])))}"/>')
 arms = under_l + under_r + grp('lr-armR', paint(ARM_R.buffer(.5))) + grp('lr-armL', paint(ARM_L.buffer(.5)))
 
 defs = (f'<defs><clipPath id="lr-pzL"><path d="{d_of(PUP_L)}"/></clipPath>'
