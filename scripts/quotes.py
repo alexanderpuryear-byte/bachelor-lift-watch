@@ -20,7 +20,7 @@ A section that says no posts were found writes nothing new for that day.
 """
 import datetime, json, re, sys
 
-NONE = 'No chairlift-operations posts or comments were found'
+NONE = re.compile(r'^No\b[^\n]*chairlift-operations posts or comments were found', re.M)
 SECTION = re.compile(r'^(Previous|Current) day — (\d{4}-\d{2}-\d{2}) \([^)\n]*\)[ \t]*$', re.M)
 HEAD = re.compile(
     r'^[^\n]+? — (?:(\d{4}-\d{2}-\d{2}) (\d{1,2}):(\d{2})([ap]m) PT'
@@ -44,7 +44,7 @@ def parse(body, date):
         else:
             label = m.group(5)
         out.append({'text': chunk[:-1], 'time': label})
-    if not heads and NONE not in body:
+    if not heads and not NONE.search(body):
         raise SystemExit('No quotes and no "none found" line for ' + date + '. Check the email format.')
     return out
 
