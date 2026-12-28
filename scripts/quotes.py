@@ -1,6 +1,6 @@
 """Reads one "Facebook group update" email body and writes its quotes into data/quotes.json.
 
-Usage: python3 scripts/quotes.py YYYY-MM-DD email-body.txt
+Usage: python3 scripts/quotes.py YYYY-MM-DD email-body.txt [--tag "Full Name" ...]
 
 YYYY-MM-DD is the date in the email's subject. Since Dec 16 the email has two sections:
   Previous day — YYYY-MM-DD (after 4:00pm PT)    comments made after the last email
@@ -14,11 +14,13 @@ Each quote starts with a line like
 or, when Facebook gave only an age,
   Name — Facebook showed "20h" at 6:53am PT on 2026-12-16 — Comment: "text...
 and its text runs, word for word, to the closing quote before the next entry or section.
-Names are not kept. An age-only entry keeps its kind (Post, Comment, Reply) but no clock time,
+Names are not kept. Facebook puts the name of the person being answered at the start of a reply;
+that name is dropped when it belongs to anyone who wrote an entry in the email or is given with
+--tag. A reply that still seems to start with a name is printed as CHECK. An age-only entry keeps its kind (Post, Comment, Reply) but no clock time,
 because the age only places it within the hour.
 A section that says no posts were found writes nothing new for that day.
 """
-import datetime, json, re, sys
+import argparse, datetime, json, re
 
 NONE = re.compile(r'^No [^\n]*chairlift-operations posts or comments were found', re.M)
 SECTION = re.compile(r'^(Previous|Current) day — (\d{4}-\d{2}-\d{2}) \([^)\n]*\)[ \t]*$', re.M)
@@ -28,8 +30,19 @@ HEAD = re.compile(
 # Any entry line, matched loosely, to catch a header wording HEAD does not know yet.
 ANY_HEAD = re.compile(r'^[^\n"]+ — [^\n]+? — (?:Post|Comment|Reply): "', re.M)
 
+# A reply that may still start with a tagged name: two capitalized words, or a handle with digits.
+MAYBE_TAG = re.compile(r"[A-Z][\w'’-]+ (?:[A-Z]\.? )?[A-Z][\w'’-]+ |[A-Za-z_]+\d{2,} ")
 
-def parse(body, date):
+
+def untag(text, names):
+    """Text without the tagged name a reply starts with."""
+    for n in sorted(names, key=len, reverse=True):
+        if text.startswith(n + ' ') and text[len(n) + 1:].strip():
+            return text[len(n) + 1:]
+    return text
+
+
+def parse(body, date, names=()):
     """Quotes in one section's text. date is the section's day."""
     heads = list(HEAD.finditer(body))
     loose = len(ANY_HEAD.findall(body))
@@ -49,17 +62,23 @@ def parse(body, date):
             label = f'{m.group(6)}, {h}:{mm} {ap}'
         else:
             label = m.group(6)
-        out.append({'text': chunk[:-1], 'time': label})
+        text = chunk[:-1]
+        if m.group(6) == 'Reply':
+            text = untag(text, names)
+            if MAYBE_TAG.match(text):
+                print('CHECK, may start with a tagged name:', text[:60])
+        out.append({'text': text, 'time': label})
     if not heads and not NONE.search(body):
         raise SystemExit('No quotes and no "none found" line for ' + date + '. Check the email format.')
     return out
 
 
-def sections(body, date):
+def sections(body, date, tags=()):
     """[(kind, day, quotes)] for the email dated date."""
+    names = {m.group(0).split(' — ')[0].strip() for m in HEAD.finditer(body)} | set(tags)
     marks = list(SECTION.finditer(body))
     if not marks:
-        return [('Current', date, parse(body, date))]
+        return [('Current', date, parse(body, date, names))]
     if body[:marks[0].start()].strip():
         raise SystemExit('Text before the first section line. Check the email format.')
     prev = (datetime.date.fromisoformat(date) - datetime.timedelta(days=1)).isoformat()
@@ -73,18 +92,23 @@ def sections(body, date):
         if day != want[kind]:
             raise SystemExit(kind + ' day section is dated ' + day + ', expected ' + want[kind])
         end = marks[i + 1].start() if i + 1 < len(marks) else len(body)
-        out.append((kind, day, parse(body[m.end():end], day)))
+        out.append((kind, day, parse(body[m.end():end], day, names)))
     if 'Current' not in seen:
         raise SystemExit('No current day section.')
     return out
 
 
 def main():
-    date, path = sys.argv[1], sys.argv[2]
+    ap = argparse.ArgumentParser()
+    ap.add_argument('date')
+    ap.add_argument('path')
+    ap.add_argument('--tag', action='append', default=[], help='a tagged name to drop from the start of replies')
+    args = ap.parse_args()
+    date, path = args.date, args.path
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
         raise SystemExit('Date must be YYYY-MM-DD')
     body = open(path, encoding='utf-8').read().replace('\r\n', '\n')
-    parts = sections(body, date)
+    parts = sections(body, date, args.tag)
     try:
         data = json.load(open('data/quotes.json', encoding='utf-8'))
     except FileNotFoundError:
