@@ -172,7 +172,7 @@ function drawMap(s) {
   if (!MTN) return;
   const W = MTN.w, H = MTN.h;
   const wide = box.clientWidth >= 700;
-  const vb = wide ? [0, 280, W, H - 280] : [300, 360, 1800, 970];
+  const vb = wide ? [0, 280, W, H - 280] : [30, 330, 2200, 1050];
   box.setAttribute('viewBox', vb.join(' '));
   const k = vb[2] / Math.max(box.clientWidth, 1);        // SVG units per screen pixel
   const dpr = window.devicePixelRatio || 1;
@@ -201,6 +201,7 @@ function drawMap(s) {
     tip.style.top = Math.max(8, ev.clientY - r.top - tip.offsetHeight - 12) + 'px';
   };
   const order = Object.keys(MTN.lifts).sort((a, b) => (big.has(a) ? 1 : 0) - (big.has(b) ? 1 : 0));
+  const labels = svg('g', { 'pointer-events': 'none' }); // names go on last, so no lift line covers them
   for (const id of order) {
     const [bx, by, tx, ty] = MTN.lifts[id];
     const x1 = bx * W, y1 = by * H, x2 = tx * W, y2 = ty * H;
@@ -235,7 +236,7 @@ function drawMap(s) {
       const sx = mx + nx * off * (flip ? -1 : 1), sy = my + ny * off * (flip ? -1 : 1);
       const label = svg('text', { x: sx, y: sy, class: 'lbl', 'text-anchor': 'middle', transform: 'rotate(' + a.toFixed(1) + ' ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ')', 'font-size': fs * k, 'stroke-width': 3.4 * k });
       label.textContent = names[id] || id;
-      g.append(label);
+      labels.append(label);
     }
     const r = byId[id];
     const share = {};
@@ -253,6 +254,7 @@ function drawMap(s) {
     g.append(hit);
     box.append(g);
   }
+  box.append(labels);
   if (MTN.places && MTN.places.Summit) {
     const [px, py] = MTN.places.Summit;
     const t = svg('text', { x: px * W + 14 * k, y: py * H - 8 * k, class: 'place', 'font-size': 13 * k, 'stroke-width': 3 * k });
