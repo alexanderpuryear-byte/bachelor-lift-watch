@@ -182,6 +182,9 @@ footer b{color:var(--on)}
 .larry-intro{max-width:38rem;margin-top:12px}
 .larry-intro p{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--ink)}
 .larry-intro .larry-sign{margin:4px 0 0;font:900 12px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+/* Instagram feed (Elfsight). The section takes no visible room of its own, so nothing shows if the widget is blocked. */
+.insta{padding-block:0;min-height:1px}
+.insta [class*="elfsight-app"]:not(:empty){margin-top:clamp(36px,5vw,56px)}
 #lifts{padding-top:clamp(36px,5vw,56px)}
 .larry-stage{position:relative;height:178px;overflow:hidden;border-bottom:2px solid var(--border)}
 .larry-pos{position:absolute;left:0;bottom:-2px;will-change:transform}
@@ -341,6 +344,14 @@ footer b{color:var(--on)}
     </div>
   </div>
 </aside>
+
+<section class="insta" id="instagram" aria-label="The Lift Ledger on Instagram">
+  <div class="wrap">
+    <!-- Elfsight Instagram Feed | Untitled Instagram Feed -->
+    <script src="https://elfsightcdn.com/platform.js" async></script>
+    <div class="elfsight-app-dd76e1a4-dbb7-4511-85f9-ee6575457fc2" data-elfsight-app-lazy></div>
+  </div>
+</section>
 
 <section id="lifts">
   <div class="wrap">
