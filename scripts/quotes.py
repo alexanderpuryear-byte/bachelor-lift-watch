@@ -20,31 +20,37 @@ A section that says no posts were found writes nothing new for that day.
 """
 import datetime, json, re, sys
 
-NONE = 'No chairlift-operations posts or comments were found'
+NONE = re.compile(r'^No [^\n]*chairlift-operations posts or comments were found', re.M)
 SECTION = re.compile(r'^(Previous|Current) day — (\d{4}-\d{2}-\d{2}) \([^)\n]*\)[ \t]*$', re.M)
 HEAD = re.compile(
     r'^[^\n]+? — (?:(\d{4}-\d{2}-\d{2}) (\d{1,2}):(\d{2})([ap]m) PT'
-    r'|Facebook showed "[^"\n]*" at [^\n]*? on \d{4}-\d{2}-\d{2}) — (Post|Comment|Reply): "', re.M)
+    r'|(?:(\d{4}-\d{2}-\d{2}), )?Facebook showed "[^"\n]*" (?:at|during) [^\n"]*?(?: on \d{4}-\d{2}-\d{2})?) — (Post|Comment|Reply): "', re.M)
+# Any entry line, matched loosely, to catch a header wording HEAD does not know yet.
+ANY_HEAD = re.compile(r'^[^\n"]+ — [^\n]+? — (?:Post|Comment|Reply): "', re.M)
 
 
 def parse(body, date):
     """Quotes in one section's text. date is the section's day."""
     heads = list(HEAD.finditer(body))
+    loose = len(ANY_HEAD.findall(body))
+    if loose != len(heads):
+        raise SystemExit(f'{loose} entry lines for {date} but {len(heads)} parsed. Check the email format.')
     out = []
     for i, m in enumerate(heads):
         end = heads[i + 1].start() if i + 1 < len(heads) else len(body)
         chunk = body[m.end():end].rstrip()
         if not chunk.endswith('"'):
             raise SystemExit('No closing quote for the entry at ' + m.group(0))
-        if m.group(1) and m.group(1) != date:
-            raise SystemExit('Entry dated ' + m.group(1) + ' in the section for ' + date)
+        dated = m.group(1) or m.group(5)
+        if dated and dated != date:
+            raise SystemExit('Entry dated ' + dated + ' in the section for ' + date)
         if m.group(1):
             h, mm, ap = int(m.group(2)), m.group(3), m.group(4).upper()
-            label = f'{m.group(5)}, {h}:{mm} {ap}'
+            label = f'{m.group(6)}, {h}:{mm} {ap}'
         else:
-            label = m.group(5)
+            label = m.group(6)
         out.append({'text': chunk[:-1], 'time': label})
-    if not heads and NONE not in body:
+    if not heads and not NONE.search(body):
         raise SystemExit('No quotes and no "none found" line for ' + date + '. Check the email format.')
     return out
 
