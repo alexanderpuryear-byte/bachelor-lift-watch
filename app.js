@@ -299,6 +299,27 @@ function drawLifts(s) {
   });
 }
 
+/* ---------- how we count ---------- */
+// Each scored lift's weight in a day's percent: its vertical over the total vertical of all
+// scored lifts, the same weights score() uses. Built from data/lifts.json.
+function drawWorth(s) {
+  const lifts = s.rows.slice().sort((a, b) => b.vertical - a.vertical);
+  const total = lifts.reduce((a, l) => a + l.vertical, 0);
+  $('worth-card').hidden = $('worth-example').hidden = !total;
+  if (!total) return;
+  const worth = (l) => 100 * l.vertical / total;
+  const row = (name, ft, share) => {
+    const tr = el('tr'), th = el('th', null, name);
+    th.scope = 'row';
+    tr.append(th, el('td', 'num', ft.toLocaleString('en-US') + ' ft'), el('td', 'num', pct(share)));
+    return tr;
+  };
+  $('worth-rows').replaceChildren(...lifts.map((l) => row(l.name, l.vertical, worth(l))));
+  $('worth-total').replaceChildren(row('All scored lifts', total, 100));
+  const ex = lifts.find((l) => l.id === 'outback') || lifts[0];
+  $('worth-example').replaceChildren(el('b', null, 'Example:'), ' ' + ex.name + ' is worth ' + pct(worth(ex)) + ' of the day. If it runs half its posted time, it adds ' + pct(worth(ex) / 2).replace('%', '') + ' points.');
+}
+
 /* ---------- day picker on the mountain ---------- */
 let PICK = null;
 // One key, drawn twice: on the mountain and over the lift bars. The bars add posted time no check covered.
@@ -430,7 +451,7 @@ async function load() {
     QUOTES = await get('data/quotes.json').catch(() => ({}));
     LIFTS = lifts; MTN = mtn;
     STATE = score(days, lifts);
-    drawHero(STATE); drawKey(); drawPicker(STATE); drawMap(STATE); drawLifts(STATE); drawHistory(STATE); drawQuotes(STATE);
+    drawHero(STATE); drawKey(); drawPicker(STATE); drawMap(STATE); drawLifts(STATE); drawWorth(STATE); drawHistory(STATE); drawQuotes(STATE);
   } catch (e) {
     $('updated').textContent = "The lift data didn't load. Refresh the page to try again.";
     $('s-eff-note').textContent = '';

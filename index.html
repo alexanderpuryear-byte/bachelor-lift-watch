@@ -143,9 +143,6 @@ td.num,th.num{text-align:right;padding-right:0}
 td.small{color:var(--muted)}
 .st{display:inline-flex;align-items:center;gap:8px}
 @media (max-width:520px){th,td{padding:10px 6px;font-size:14px}td.hrs{white-space:normal;min-width:6.5rem}.vcol{display:none}}
-.how{margin:clamp(28px,4vw,40px) 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:46rem;font-size:15px;color:var(--ink)}
-.how li{padding-left:18px;position:relative}
-.how li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--violet)}
 .notice{margin:14px 0 0;font-size:14px;color:var(--ink)}
 .note .src{color:var(--violet);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
 
@@ -168,6 +165,27 @@ td.small{color:var(--muted)}
 .quotes.scroll-y.at-end{-webkit-mask-image:none;mask-image:none}
 .quotes.scroll-y:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:10px}
 .quotes-more{margin:12px 0 0;font:700 13px var(--font);color:var(--muted)}
+
+/* ---------- How we count (paper) ---------- */
+#lifts{padding-bottom:0}
+.count-grid{display:grid;gap:clamp(16px,2vw,24px);margin-top:clamp(24px,3vw,36px)}
+.count-grid .card{margin-top:0}
+@media (min-width:900px){.count-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.count h3{margin:0;font:900 19px/1.25 var(--font);color:var(--midnight)}
+.count .card p{margin:8px 0 0}
+.count .card p + h3{margin-top:24px}
+.steps{list-style:none;margin:4px 0 0;padding:0;counter-reset:step}
+.steps li{counter-increment:step;position:relative;padding:12px 0 12px 2.4rem;border-bottom:1px solid var(--border)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:"0" counter(step);position:absolute;left:0;top:14px;font:900 14px/1.55 var(--font);color:var(--muted);font-variant-numeric:tabular-nums}
+.steps b{color:var(--midnight);font-weight:900}
+.count .card .example{padding:14px 18px;background:var(--paper);border-left:4px solid var(--gold);border-radius:0 10px 10px 0}
+.worth{margin-top:8px}
+.worth tbody th{padding-left:0;font:900 16px var(--font);color:var(--midnight)}
+.worth tbody tr:last-child > *{border-bottom:2px solid var(--violet)}
+.worth td.num:last-child{font-weight:900;color:var(--midnight)}
+.worth tfoot > tr > *{border-bottom:0;font:900 15px var(--font);color:var(--midnight)}
+.count .card .note{margin-top:14px}
 
 footer{background:var(--midnight);color:var(--on-2);padding-block:32px 44px;font-size:14px}
 footer p{margin:4px 0}
@@ -365,7 +383,39 @@ footer b{color:var(--on)}
       <ol class="rows" id="rows"></ol>
     </div>
     <p class="note">Each lift's number is its average day. A day's number is all the lifts together, weighted by vertical. 100% means open to close, every open day.</p>
-    <p class="note how" id="how"><b>How we count.</b> We check Mt. Bachelor's lift feed every 15 minutes from 9 AM to 3:30 PM Pacific, which is a perfectly normal way to spend a day. The page updates once a day at 5 PM Pacific. Every lift with more than 300 ft of vertical is scored against the hours Mt. Bachelor posts. Each one counts toward the day by its vertical feet, so a taller lift moves the number more. A day counts once any public lift opens. Holds and delays count as closed. <a class="src" href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></p>
+  </div>
+</section>
+
+<section class="count" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How we count</p>
+    <h2>The math, foot by foot.</h2>
+    <p class="lede">Closed is closed. The rest is multiplication.</p>
+    <div class="count-grid">
+      <div class="card">
+        <h3>The checks</h3>
+        <p>We check Mt. Bachelor's lift feed every 15 minutes from 9 AM to 3:30 PM Pacific, which is a perfectly normal way to spend a day. A lift keeps its last status until the next check, so a missed check never lowers a score. The page updates once a day at 5 PM Pacific.</p>
+        <h3>The score</h3>
+        <ol class="steps">
+          <li><b>Which lifts count.</b> Every lift with more than 300 ft of vertical is scored against the hours Mt. Bachelor posts.</li>
+          <li><b>What each lift is worth.</b> Its vertical, divided by the vertical of all the scored lifts. A taller lift moves the number more.</li>
+          <li><b>How a lift does.</b> The share of its posted time it was open. Holds and delays count as closed.</li>
+          <li><b>The day's percent.</b> Multiply each lift's worth by how it did. Add them up.</li>
+          <li><b>The season's percent.</b> The average of every open day. Each day counts the same. A day counts once any public lift opens.</li>
+        </ol>
+        <p class="example" id="worth-example" hidden></p>
+      </div>
+      <div class="card" id="worth-card" hidden>
+        <h3 id="worth-title">What each lift is worth</h3>
+        <table class="worth" aria-labelledby="worth-title">
+          <thead><tr><th scope="col">Lift</th><th scope="col" class="num">Vertical</th><th scope="col" class="num">Share of the day</th></tr></thead>
+          <tbody id="worth-rows"></tbody>
+          <tfoot id="worth-total"></tfoot>
+        </table>
+        <p class="note">Shares are rounded, so they may not add to exactly 100%.</p>
+      </div>
+    </div>
+    <p class="note"><a class="src" href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></p>
   </div>
 </section>
 
@@ -382,7 +432,7 @@ footer b{color:var(--on)}
   </div>
 </footer>
 
-<script src="app.js?v=2026-12-29-vertical"></script>
+<script src="app.js?v=2026-12-29-count"></script>
 <script src="larry.js?v=2026-12-15-larry2" defer></script>
 </body>
 </html>
