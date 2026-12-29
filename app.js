@@ -316,6 +316,9 @@ function drawWorth(s) {
   };
   $('worth-rows').replaceChildren(...lifts.map((l) => row(l.name, l.vertical, worth(l))));
   $('worth-total').replaceChildren(row('All scored lifts', total, 100));
+  // Summed in tenths, the way the table shows them.
+  const shown = lifts.reduce((a, l) => a + Math.round(worth(l) * 10), 0);
+  $('worth-note').textContent = 'Shares are rounded to the tenth' + (shown === 1000 ? '.' : ', so they add up to ' + pct(shown / 10) + '.');
   const ex = lifts.find((l) => l.id === 'outback') || lifts[0];
   $('worth-example').replaceChildren(el('b', null, 'Example:'), ' ' + ex.name + ' is worth ' + pct(worth(ex)) + ' of the day. If it runs half its posted time, it adds ' + pct(worth(ex) / 2).replace('%', '') + ' points.');
 }
