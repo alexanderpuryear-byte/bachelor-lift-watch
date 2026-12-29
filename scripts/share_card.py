@@ -67,7 +67,7 @@ def main():
         n = s["openDays"]
         big = pct(s["eff"])
         days = "One open day" if n == 1 else f"{n} open days"
-        line = f"{days}, {date_range(s['first'], s['last'])}."
+        line = f"{days}, {date_range(s['first'], s['last'])}. Weighted by vertical."
     f_big = font("Black", 170)
     d.text((PAD - 6, 240), big, font=f_big, fill=WHITE)
     bw = d.textlength(big, font=f_big)

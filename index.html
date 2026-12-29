@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://www.theliftledger.com/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Lift Ledger: the season average of Mt. Bachelor's posted lift time that ran.">
+<meta property="og:image:alt" content="The Lift Ledger: the season average of Mt. Bachelor's posted lift time that ran, weighted by vertical.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.theliftledger.com/assets/share.png">
 <meta name="theme-color" content="#16115E">
@@ -307,7 +307,7 @@ footer b{color:var(--on)}
       <div class="day-stats">
         <div class="day-stat"><span class="day-num" id="h-ran">&nbsp;</span><span class="day-label" id="h-ran-label">lifts ran</span><span class="day-names" id="h-ran-names"></span></div>
         <div class="day-stat"><span class="day-num" id="h-not">&nbsp;</span><span class="day-label" id="h-not-label">lifts didn't run</span><span class="day-names" id="h-not-names"></span></div>
-        <div class="day-stat"><span class="day-num" id="h-pct">&nbsp;</span><span class="day-label">Lifts ran that day</span><span class="day-names">Share of the day's posted lift hours that ran.</span></div>
+        <div class="day-stat"><span class="day-num" id="h-pct">&nbsp;</span><span class="day-label">Lifts ran that day</span><span class="day-names">Share of posted lift time that ran, weighted by vertical.</span></div>
       </div>
     </div>
 
@@ -364,8 +364,8 @@ footer b{color:var(--on)}
       <ul class="key" id="bar-key" aria-label="Bar key"></ul>
       <ol class="rows" id="rows"></ol>
     </div>
-    <p class="note">Each lift's number is its average day. A day's number is the share of its posted hours that ran. 100% means open to close, every open day.</p>
-    <p class="note how" id="how"><b>How we count.</b> We check Mt. Bachelor's lift feed every 15 minutes from 9 AM to 3:30 PM Pacific, which is a perfectly normal way to spend a day. The page updates once a day at 5 PM Pacific. Every lift with more than 300 ft of vertical is scored against the hours Mt. Bachelor posts. A day counts once any public lift opens. Holds and delays count as closed. <a class="src" href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></p>
+    <p class="note">Each lift's number is its average day. A day's number is all the lifts together, weighted by vertical. 100% means open to close, every open day.</p>
+    <p class="note how" id="how"><b>How we count.</b> We check Mt. Bachelor's lift feed every 15 minutes from 9 AM to 3:30 PM Pacific, which is a perfectly normal way to spend a day. The page updates once a day at 5 PM Pacific. Every lift with more than 300 ft of vertical is scored against the hours Mt. Bachelor posts. Each one counts toward the day by its vertical feet, so a taller lift moves the number more. A day counts once any public lift opens. Holds and delays count as closed. <a class="src" href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" target="_blank" rel="noopener">View Mt. Bachelor's lift report</a></p>
   </div>
 </section>
 
@@ -382,7 +382,7 @@ footer b{color:var(--on)}
   </div>
 </footer>
 
-<script src="app.js?v=2026-12-27-map"></script>
+<script src="app.js?v=2026-12-29-vertical"></script>
 <script src="larry.js?v=2026-12-15-larry2" defer></script>
 </body>
 </html>

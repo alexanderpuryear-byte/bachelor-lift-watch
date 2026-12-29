@@ -1,4 +1,5 @@
-/* The Lift Ledger: how much of Mt. Bachelor's posted lift time was observed open.
+/* The Lift Ledger: how much of Mt. Bachelor's posted lift time was observed open,
+   each lift weighted by its vertical feet.
    Data lives in data/, written every 15 minutes by scripts/collect.mjs. The page shows a
    day's checks from 5 PM Pacific that day. */
 (() => {
@@ -98,7 +99,7 @@ function score(rawDays, lifts) {
     if (!good.some((c) => publicOpen(c.lifts))) continue; // a day is open when any public lift ran
     daysOpen++; first = first || d.date; last = d.date;
     const cap = d.date === now.date ? now.min : 24 * 60; // a day still in progress counts only up to now
-    let dayOpen = 0, daySched = 0;
+    let ranFt = 0, allFt = 0; // vertical feet, each lift's scaled by its share of posted time open
     const segs = {}; // each lift's day in order: [[status, minutes], ...]
     const ran = [], notRan = [];
     for (const l of big) {
@@ -132,10 +133,11 @@ function score(rawDays, lifts) {
       for (const [k2, m2] of seg) sh[k2] = (sh[k2] || 0) + m2 / sched;
       p.shares.push(sh);
       if (o > 0) { p.days++; ran.push(l.id); } else notRan.push(l.id);
-      dayOpen += o; daySched += sched;
+      ranFt += p.vertical * o / sched; allFt += p.vertical;
     }
-    // A day's percent: the share of that day's posted lift time that the checks found open.
-    history.push({ date: d.date, pct: daySched ? 100 * dayOpen / daySched : null, ran, notRan, checks, segs });
+    // A day's percent: each lift's share of its posted time open, weighted by its vertical feet
+    // over the total vertical of all scored lifts.
+    history.push({ date: d.date, pct: allFt ? 100 * ranFt / allFt : null, ran, notRan, checks, segs });
   }
   // The season number is the average of the daily percents. Every open day counts the same.
   const eff = mean(history.filter((h) => h.pct != null).map((h) => h.pct));
@@ -322,7 +324,7 @@ function drawPicker(s) {
     b.type = 'button';
     b.dataset.date = h.date;
     b.setAttribute('aria-pressed', String(h.date === PICK));
-    b.setAttribute('aria-label', day(h.date) + ': ' + pct(h.pct) + ' of posted lift time ran');
+    b.setAttribute('aria-label', day(h.date) + ': ' + pct(h.pct) + ' of posted lift time ran, weighted by vertical');
     b.title = day(h.date) + ': ' + pct(h.pct);
     const col = el('span', 'dcol'); const fill = el('i'); fill.style.height = Math.max(2, h.pct || 0) + '%'; col.append(fill);
     const m = h.date.slice(0, 7);
