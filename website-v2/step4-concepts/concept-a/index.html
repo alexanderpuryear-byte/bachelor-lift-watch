@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Lift Ledger. Concept A, the ruled mountain</title><meta name="robots" content="noindex"><link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><a href="#" data-go="" data-top aria-label="The Lift Ledger, home"><img src="../shared/img/logo-reverse.webp" alt="The Lift Ledger" class="logo"></a><nav aria-label="Main"><a href="#lifts" class="jump">The lifts</a><a href="#season" class="jump">The season</a><button data-go="math">The math</button></nav></header>
+<main id="home">
+<section class="sheet" aria-label="Mt. Bachelor and the season">
+ <canvas id="terrain" aria-hidden="true"></canvas><svg id="lines" aria-hidden="true"></svg><div id="labels"></div>
+ <div class="big season"><h1>Season Lift Score</h1><p class="n" id="sn"></p><p class="sub" id="ss"></p></div>
+ <div class="big lift" aria-live="polite"><p class="lbl" id="ll"></p><p class="n" id="ln"></p><p class="sub" id="lsb"></p><button class="txt" data-go="">Back to all nine</button></div>
+ <div class="day" aria-live="polite"><p class="date" id="dd"></p><button id="score" data-go="score"><span class="lbl">Daily Lift Score</span><span class="n"><span id="dn"></span><svg id="glyph" aria-hidden="true"></svg></span><span class="cta">Stand the lifts up</span></button><p class="ran" id="dr"></p></div>
+ <div class="adds" aria-live="polite"><p class="lbl" id="al"></p><p class="n" id="an"></p><p class="how">Height is vertical. Lit is time open.</p><button class="txt" data-go="">Lay them back down</button></div>
+ <aside class="margin" id="note"></aside>
+ <div class="time"><div class="ctl"><button data-step="-1" aria-label="Previous open day">‹</button><button data-step="1" aria-label="Next open day">›</button><button data-latest class="latest">Latest</button></div><div id="chart"><svg></svg></div><p class="pub" id="pub"></p></div>
+</section>
+<section class="page" id="lifts"><h2>Nine lifts, line by line</h2><div id="rows"></div><p class="legend"><i class="a"></i>Open<i class="b"></i>Did not run<i class="c"></i>Not opened yet</p></section>
+<section class="page" id="pair"><h2>Two days. Six lifts each.</h2><div class="two" id="two"></div><p class="say">Same count, different shares of the day. Taller lifts count for more.</p></section>
+<section class="page" id="season"><h2>The season is the average</h2><div id="avg"></div><p class="sum" id="sum"></p></section>
+</main>
+<main id="math" hidden><section class="page"><h2>The math</h2><ol id="steps"></ol><h3>What each lift is worth</h3><div id="worth"></div><h3>What we can’t see</h3><ul id="limits"></ul><h3>Sources</h3><p id="src"></p><button class="txt" data-go="">Back to the mountain</button></section></main>
+<footer><img src="../shared/img/larry-apres-keyline.webp" alt="Larry the yeti in a deck chair with a mug" width="260"><div><p class="bye">Anyway, that’s the ledger. I’m going skiing.</p><p>All the lifts. None of the spin.</p><p class="fine">Independent. Not affiliated with Mt. Bachelor. A record, not live status. New day at 5 PM Pacific. For right now, see <a href="https://www.mtbachelor.com" rel="noopener">Mt. Bachelor’s lift report</a>. Map data © OpenStreetMap contributors.</p></div></footer>
+<script src="../shared/data.js"></script><script src="../shared/simulated.js"></script><script src="a-desktop.js"></script><script src="a-mobile.js"></script><script src="../shared/core.js"></script><script src="app.js"></script></body></html>

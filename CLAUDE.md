@@ -11,6 +11,7 @@ Read these first:
 3. [CURRENT_PRODUCT_LOGIC.md](CURRENT_PRODUCT_LOGIC.md). How scoring, publishing and the data connect. [README.md](README.md) has the rest.
 4. [WEBSITE_REDESIGN_AUDIT.md](WEBSITE_REDESIGN_AUDIT.md). What is wrong with the current site and what V2 should do about it.
 5. [CREATIVE_DIRECTION.md](CREATIVE_DIRECTION.md). Research and the recommended creative direction. Recommendations, not rules, until Alex approves them.
+6. [website-v2/step4-concepts/CONCEPT_REVIEW.md](website-v2/step4-concepts/CONCEPT_REVIEW.md). Three visual concepts and a review gallery. Disposable work until Alex picks a direction.
 
 ## Who decides what
 
