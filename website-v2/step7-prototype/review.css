@@ -1,0 +1,7 @@
+/* Review mode only. Never part of the public page. */
+#rv{position:sticky;top:0;z-index:15;background:#FFC85C;color:#16115E;padding:6px 14px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;font-size:15px}#rv label{font-weight:900;display:flex;align-items:center;gap:8px}#rv select{font:inherit;font-weight:700;min-height:44px;background:#fff;color:inherit;border:2px solid #16115E;border-radius:5px;padding:0 8px}#rv p{flex:1 1 200px}#rv .sim{font-weight:900}#rv input{width:20px;height:20px}
+.rv .scene{height:calc(100svh - var(--rv,58px))!important}@media(max-width:899px){#rv{flex-wrap:nowrap;gap:2px 10px;padding:4px 10px;font-size:14px}#rv p{flex:0 0 100%;display:none}}
+.top{position:absolute!important;top:var(--rv,58px)!important}#home{position:relative}
+body.simd::after{content:"Simulated";position:fixed;right:0;bottom:0;z-index:14;background:#FFC85C;color:#16115E;font-weight:900;font-size:14px;padding:3px 9px;pointer-events:none}
+@media(max-width:599px){.rv .season .n{font-size:66px!important;margin:5px 0 6px -4px!important}}
+@media(max-width:599px){body.simd::after{display:none}}

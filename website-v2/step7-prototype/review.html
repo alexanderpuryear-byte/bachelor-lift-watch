@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Step 7 review mode</title><meta name="robots" content="noindex"></head><body><script>
+/* Review mode is the same page with a switch bar added. Built from index.html so the two can never drift apart. */
+fetch('index.html').then(r=>r.text()).then(h=>{h=h.replace('</head>','<link rel="stylesheet" href="review.css"></head>').replace('<script src="ledger.js" defer>','<script src="fixtures.js" defer><\/script><script src="review.js" defer><\/script><script src="ledger.js" defer>');document.open();document.write(h);document.close()});
+</script></body></html>

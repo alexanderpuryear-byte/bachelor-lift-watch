@@ -1,0 +1,8 @@
+/* Review mode only. Swaps the whole published record under the page, exactly as a new night would. */
+(()=>{const real={d:window.LL_DATA,r:window.LL_REPLAY},F=window.LL_FIXTURES||{},P=new URLSearchParams(location.search);let key=P.get('set')||'real';
+const b=document.createElement('div');b.id='rv';b.setAttribute('role','region');b.setAttribute('aria-label','Review mode');
+b.innerHTML=`<label>Review <select id="rvs"><option value="real">Real, 18 days</option>${Object.entries(F).map(([k,f])=>`<option value="${k}">${f.title}${f.simulated?', simulated':''}</option>`).join('')}</select></label><label><input type="checkbox" id="rvm">Reduce motion</label><p id="rvn"></p>`;document.body.prepend(b);const fit=()=>document.documentElement.style.setProperty('--rv',b.offsetHeight+'px');fit();addEventListener('resize',fit);document.documentElement.classList.add('rv');
+const use=k=>{key=k;const f=F[k];window.LL_DATA=f||real.d;window.LL_REPLAY=f?f.replay:real.r;LL.simulated=!!f?.simulated;LL.today=f?.today||null;document.getElementById('rvs').value=k;document.getElementById('rvn').innerHTML=f?f.note.replace(/^(Simulated)/,'<span class="sim">$1</span>'):'Real. The published record through December 29.'};
+use(F[key]?key:'real');document.getElementById('rvs').onchange=e=>{const s=LL.s;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}Object.assign(s,{day:null,lift:null,view:'mountain',vs:null});document.getElementById('rp').hidden=true;use(e.target.value);LL.boot();document.body.classList.toggle('simd',!!LL.simulated)};
+document.getElementById('rvm').onchange=e=>{LL.forceStill=e.target.checked;LL.s.reduced=e.target.checked;LL.emit({reduced:1})};
+})();
