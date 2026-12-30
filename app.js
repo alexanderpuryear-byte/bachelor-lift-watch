@@ -20,20 +20,20 @@ const clock = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStar
 const hour = (m) => { const h = Math.floor(m / 60), mm = m % 60; return ((h + 11) % 12 + 1) + (mm ? ':' + String(mm).padStart(2, '0') : '') + (h < 12 ? ' AM' : ' PM'); };
 const day = (iso, opts) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }, opts));
 const monthDay = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
-const range = (a, b) => {
-  if (!a) return '';
-  if (a === b) return monthDay(a);
-  return a.slice(0, 7) === b.slice(0, 7) ? monthDay(a) + ' to ' + Number(b.slice(8)) : monthDay(a) + ' to ' + monthDay(b);
-};
 const pacific = () => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
     .formatToParts(new Date()).map((x) => [x.type, x.value]));
   return { date: p.year + '-' + p.month + '-' + p.day, min: +p.hour * 60 + +p.minute };
 };
+const longDay = (iso, opts) => day(iso, Object.assign({ weekday: 'long', month: 'long' }, opts));
+const longMonthDay = (iso) => longDay(iso, { weekday: undefined });
+const tenths = (v) => Math.round(v * 10); // the way pct() shows a number, so differences match what's on screen
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const word = (n) => WORDS[n] || String(n);
 const pct = (v) => (v == null ? 'No data' : (Math.round(v * 10) / 10).toFixed(Math.abs(v - Math.round(v)) < 0.05 ? 0 : 1) + '%');
 const short = (name) => String(name).replace(/ Express$/, '').replace(/ Carpet$/, '');
 // Mt. Bachelor's four lift statuses, in brand colors. 'none' is posted time no check covered.
-const STATUS = { open: ['Open', 's-open'], closed: ['Closed', 's-closed'], hold: ['On hold', 's-hold'], expected: ['Expected', 's-expected'] };
+const STATUS = { open: ['Open', 's-open'], closed: ['Closed', 's-closed'], hold: ['On Hold', 's-hold'], expected: ['Expected', 's-expected'] };
 const SCOLOR = { open: '#36B77E', closed: '#FF653F', hold: '#FFC85C', expected: '#8E8CB0', none: '#C9C6DC' };
 const GLYPH = { open: 'M5 10.5l3.2 3.2L15 7', closed: 'M6.5 6.5l7 7M13.5 6.5l-7 7', hold: 'M5.5 10h9', expected: 'M10 5.5v9M5.5 10h9' };
 const icon = (st) => {
@@ -155,16 +155,14 @@ function drawHero(s) {
   e.replaceChildren();
   if (s.eff == null) e.textContent = 'No data';
   else e.textContent = pct(s.eff);
-  const n = s.history.filter((h) => h.pct != null).length;
-  $('s-eff-note').textContent = s.eff == null ? 'No lift observations recorded yet.'
-    : n === 1 ? 'One open day so far, ' + range(s.first, s.last) + '.'
-      : 'The average of ' + n + ' open days, ' + range(s.first, s.last) + '.';
+  if (s.eff == null) $('s-eff-note').textContent = 'No open days recorded yet.';
   $('s-days').textContent = String(s.daysOpen);
   $('season-label').textContent = s.label;
-  $('s-days-note').textContent = s.first ? 'Since ' + monthDay(s.first) : '';
-  const last = s.latest ? 'Last checked ' + day(s.latest.date) + ' at ' + clock(s.latest.t) + '. Updates daily at 5 PM Pacific.' : 'No lift observations recorded yet. Updates daily at 5 PM Pacific.';
-  $('updated').textContent = last;
-  $('foot-updated').textContent = last;
+  $('s-days-note').textContent = s.first ? 'Since ' + longMonthDay(s.first) : '';
+  $('updated').textContent = s.latest ? 'Last checked ' + longDay(s.latest.date) + ' at ' + clock(s.latest.t) + '.' : 'No checks recorded yet.';
+  // The chart shows open days only. Once the mountain has closed for a day, the headline says so.
+  const span = s.first ? Math.round((Date.parse(s.last) - Date.parse(s.first)) / 864e5) + 1 : 0;
+  $('chart-title').textContent = span > s.daysOpen ? 'Every open day since opening day.' : 'Every day since opening day.';
 }
 
 /* ---------- the mountain ---------- */
@@ -179,7 +177,7 @@ function drawMap(s) {
   const k = vb[2] / Math.max(box.clientWidth, 1);        // SVG units per screen pixel
   const dpr = window.devicePixelRatio || 1;
   box.replaceChildren(svg('title', { id: 'map-title' }));
-  box.firstChild.textContent = "Mt. Bachelor's lifts on the chosen day";
+  box.firstChild.textContent = "Mt. Bachelor's lifts on the selected day";
   box.append(svg('image', { href: box.clientWidth * dpr > 1300 ? 'assets/mountain-2400.webp' : 'assets/mountain-1200.webp', x: 0, y: 0, width: W, height: H }));
   const defs = svg('defs', {});
   const grad = svg('linearGradient', { id: 'fade-top', x1: 0, y1: 0, x2: 0, y2: 1 });
@@ -244,8 +242,8 @@ function drawMap(s) {
     const share = {};
     for (const [st, m] of seg) share[st] = (share[st] || 0) + m;
     const parts = ['open', 'hold', 'expected', 'closed', 'none'].filter((st) => share[st])
-      .map((st) => (st === 'none' ? 'no check' : STATUS[st][0].toLowerCase()) + ' ' + pct(100 * share[st] / total));
-    const text = (names[id] || id) + (D ? ', ' + monthDay(D.date) + ': ' + parts.join(', ') + '. ' : '. ') + pct(r ? r.pct : null) + ' this season.';
+      .map((st) => (st === 'none' ? 'no data' : STATUS[st][0].toLowerCase()) + ' ' + pct(100 * share[st] / total));
+    const text = (names[id] || id) + (D ? ', ' + longMonthDay(D.date) + ': ' + parts.join(', ') + '. ' : '. ') + (r && r.pct != null ? 'Open ' + pct(r.pct) + ' of scheduled time this season.' : 'No scheduled hours this season.');
     const hit = svg('line', { x1, y1, x2, y2, stroke: 'transparent', 'stroke-width': 18, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'stroke', tabindex: 0 });
     hit.append(svg('title', {})); hit.firstChild.textContent = text;
     hit.addEventListener('pointermove', (ev) => showTip(ev, text));
@@ -263,18 +261,14 @@ function drawMap(s) {
     t.textContent = 'Summit 9,065 ft';
     box.append(t);
   }
-  $('map-note').textContent = !D ? ''
-    : D.pct === 100 ? day(D.date) + ': every lift ran open to close. Exactly the kind of boring we like.'
-      : day(D.date) + ': ' + D.ran.length + ' of ' + (D.ran.length + D.notRan.length) + ' lifts ran. Each line reads bottom to top, opening to close.';
+  $('map-date').textContent = D ? longDay(D.date) : '';
+  $('map-ran').textContent = D ? D.ran.length + ' of ' + (D.ran.length + D.notRan.length) + ' lifts ran.' : '';
 }
 
 /* ---------- lift by lift ---------- */
 function drawLifts(s) {
-  const rows = s.rows, M = rows.length;
-  // Built only from the counts, so it stays true as the data changes.
-  $('lift-lede').textContent = s.daysOpen
-    ? 'All ' + M + ' lifts, ranked by how much of their posted hours they ran across ' + s.daysOpen + (s.daysOpen === 1 ? ' open day.' : ' open days.') + ' Ties go to the lift with more vertical.'
-    : 'No lift observations recorded yet this season.';
+  const rows = s.rows;
+  if (!s.daysOpen) $('lift-lede').textContent = 'No open days recorded yet this season.';
   const ol = $('rows');
   ol.replaceChildren();
   rows.forEach((r, i) => {
@@ -282,16 +276,19 @@ function drawLifts(s) {
     li.append(el('span', 'rank', String(i + 1).padStart(2, '0')));
     const who = el('div', 'who');
     const n = el('span', 'name', r.name);
-    who.append(n, el('span', 'vert', r.vertical.toLocaleString('en-US') + ' ft vertical'));
+    who.append(n, el('span', 'vert', r.vertical.toLocaleString('en-US') + ' ft of vertical'));
     const bar = el('span', 'bar');
     // Same order and colors as the key at the top of the page.
-    const order = [['open', 'b-open', 'open'], ['closed', 'b-closed', 'closed'], ['hold', 'b-hold', 'on hold'], ['expected', 'b-expected', 'expected'], ['none', 'b-none', 'no check']];
+    const order = [['open', 'b-open', 'open'], ['closed', 'b-closed', 'closed'], ['hold', 'b-hold', 'on hold'], ['expected', 'b-expected', 'expected'], ['none', 'b-none', 'no data']];
     const fills = order.map(([k2, cls]) => { const seg = el('i', cls); bar.append(seg); return [seg, r.share[k2]]; });
     bar.setAttribute('role', 'img');
     bar.setAttribute('aria-label', r.name + ': ' + order.filter(([k2]) => r.share[k2] > 0).map(([k2, , word]) => word + ' ' + pct(100 * r.share[k2])).join(', '));
     const meta = el('span', 'meta');
-    meta.append(el('b', null, String(r.days)), (r.days === 1 ? ' day ran' : ' days ran') + ' of ' + s.daysOpen + (s.daysOpen === 1 ? ' day open' : ' days open'));
-    li.append(who, r.pct != null ? el('span', 'pct', pct(r.pct)) : el('span', 'pct pct-none', 'No posted hours'), bar, meta);
+    if (r.days) meta.append('Ran ', el('b', null, String(r.days)), ' of ' + s.daysOpen + (s.daysOpen === 1 ? ' day' : ' days'));
+    else if (s.daysOpen) meta.append("Hasn't opened yet this season");
+    const share = el('span', 'pct' + (r.pct == null ? ' pct-none' : ''), r.pct == null ? 'No scheduled hours' : pct(r.pct));
+    if (r.pct != null) share.append(el('small', null, 'of scheduled time open'));
+    li.append(who, share, bar, meta);
     ol.append(li);
     requestAnimationFrame(() => requestAnimationFrame(() => {
       for (const [seg, v] of fills) seg.style.width = Math.max(0, 100 * v) + '%';
@@ -305,7 +302,7 @@ function drawLifts(s) {
 function drawWorth(s) {
   const lifts = s.rows.slice().sort((a, b) => b.vertical - a.vertical);
   const total = lifts.reduce((a, l) => a + l.vertical, 0);
-  $('worth-card').hidden = $('worth-example').hidden = !total;
+  $('worth-card').hidden = !total;
   if (!total) return;
   const worth = (l) => 100 * l.vertical / total;
   const row = (name, ft, share) => {
@@ -315,12 +312,26 @@ function drawWorth(s) {
     return tr;
   };
   $('worth-rows').replaceChildren(...lifts.map((l) => row(l.name, l.vertical, worth(l))));
-  $('worth-total').replaceChildren(row('All scored lifts', total, 100));
+  $('worth-total').replaceChildren(row('Total', total, 100));
   // Summed in tenths, the way the table shows them.
   const shown = lifts.reduce((a, l) => a + Math.round(worth(l) * 10), 0);
-  $('worth-note').textContent = 'Shares are rounded to the tenth' + (shown === 1000 ? '.' : ', so they add up to ' + pct(shown / 10) + '.');
-  const ex = lifts.find((l) => l.id === 'outback') || lifts[0];
-  $('worth-example').replaceChildren(el('b', null, 'Example:'), ' ' + ex.name + ' is worth ' + pct(worth(ex)) + ' of the day. If it runs half its posted time, it adds ' + pct(worth(ex) / 2).replace('%', '') + ' points.');
+  $('worth-note').hidden = shown === 1000;
+  $('worth-note').textContent = shown === 1000 ? '' : 'Yes, those percentages add up to ' + pct(shown / 10) + ". That's rounding. I've checked several times.";
+  // The same numbers inside the sentences. The HTML holds the last known values as a fallback.
+  const by = Object.fromEntries(lifts.map((l) => [l.id, l]));
+  const fill = {
+    lifts: () => word(lifts.length),
+    total: () => total.toLocaleString('en-US'),
+    ft: (l) => l.vertical.toLocaleString('en-US'),
+    share: (l) => pct(worth(l)),
+    half: (l) => pct(worth(l) / 2).replace('%', ''),
+    ratio: () => by.northwest && by.rainbow && word(Math.round(by.northwest.vertical / by.rainbow.vertical)),
+  };
+  for (const e of document.querySelectorAll('[data-fill]')) {
+    const [what, id] = e.dataset.fill.split(':');
+    const text = id && !by[id] ? null : fill[what](by[id]);
+    if (text) e.textContent = text;
+  }
 }
 
 /* ---------- day picker on the mountain ---------- */
@@ -329,7 +340,7 @@ let PICK = null;
 function drawKey() {
   const fill = (ul, sts) => {
     if (!ul || ul.childElementCount) return;
-    for (const st of sts) { const li = el('li'); li.append(icon(st), st === 'none' ? 'No check' : STATUS[st][0]); ul.append(li); }
+    for (const st of sts) { const li = el('li'); li.append(icon(st), st === 'none' ? 'No Data' : STATUS[st][0]); ul.append(li); }
   };
   fill($('map-key'), ['open', 'closed', 'hold', 'expected']);
   fill($('bar-key'), ['open', 'closed', 'hold', 'expected', 'none']);
@@ -348,8 +359,8 @@ function drawPicker(s) {
     b.type = 'button';
     b.dataset.date = h.date;
     b.setAttribute('aria-pressed', String(h.date === PICK));
-    b.setAttribute('aria-label', day(h.date) + ': ' + pct(h.pct) + ' of posted lift time ran, weighted by vertical');
-    b.title = day(h.date) + ': ' + pct(h.pct);
+    b.setAttribute('aria-label', longDay(h.date) + '. Daily Lift Score: ' + pct(h.pct));
+    b.title = longDay(h.date) + '\nDaily Lift Score: ' + pct(h.pct);
     const col = el('span', 'dcol'); const fill = el('i'); fill.style.height = Math.max(2, h.pct || 0) + '%'; col.append(fill);
     const m = h.date.slice(0, 7);
     const lab = el('span', 'dlab', m !== month ? monthDay(h.date) : String(Number(h.date.slice(8))));
@@ -379,6 +390,7 @@ function drawHistory(s) {
     $('h-ran').textContent = $('h-not').textContent = '0';
     $('h-pct').textContent = 'No data';
     $('h-ran-names').textContent = $('h-not-names').textContent = '';
+    $('h-vs').hidden = true;
     return;
   }
   if (!PICK || !H.some((h) => h.date === PICK)) PICK = H[H.length - 1].date;
@@ -386,28 +398,42 @@ function drawHistory(s) {
   const names = Object.fromEntries(s.rows.map((r) => [r.id, r.name]));
   const list = (ids) => ids.map((id) => names[id] || id).join(', ');
   const total = h.ran.length + h.notRan.length;
-  $('h-date').textContent = day(h.date);
-  $('h-ran').textContent = String(h.ran.length);
-  $('h-ran-label').textContent = 'of ' + total + (h.ran.length === 1 ? ' lift ran' : ' lifts ran');
+  $('h-date').textContent = longDay(h.date, { year: 'numeric' });
+  $('h-ran').textContent = h.ran.length + ' of ' + total;
   $('h-ran-names').textContent = h.ran.length ? list(h.ran) + '.' : 'None.';
-  $('h-not').textContent = String(h.notRan.length);
-  $('h-not-label').textContent = 'of ' + total + (h.notRan.length === 1 ? " lift didn't run" : " lifts didn't run");
+  $('h-not').textContent = h.notRan.length + ' of ' + total;
   $('h-not-names').textContent = h.notRan.length ? list(h.notRan) + '.' : 'None.';
   $('h-pct').textContent = pct(h.pct);
+  // Against the season average, in percentage points. One day has nothing to compare with.
+  const enough = h.pct != null && s.eff != null && H.filter((x) => x.pct != null).length > 1;
+  const gap = enough ? tenths(h.pct) - tenths(s.eff) : 0;
+  $('h-vs').hidden = !enough;
+  $('h-vs').textContent = gap === 0 ? 'Right at the season average.'
+    : pct(Math.abs(gap) / 10).replace('%', '') + ' percentage point' + (Math.abs(gap) === 10 ? '' : 's') + (gap > 0 ? ' above' : ' below') + ' the season average.';
 }
 
 /* ---------- the group ---------- */
 // data/quotes.json: { "YYYY-MM-DD": [{ "text": "exact words", "time": "optional label" }] }.
-// Quotes are copied word for word. A day with no entry shows the quiet line.
+// Quotes are copied word for word. A day with no entry says no comments were
+// collected. An empty list means the group was read and nothing was about the lifts.
 function drawQuotes(s) {
   const box = $('quotes');
   box.replaceChildren();
   const H = s.history;
-  if (!H.length) { $('q-date').textContent = 'No open days yet. '; $('quotes-more').hidden = true; fitQuotes(); return; }
+  if (!H.length) { $('q-date').textContent = 'No open days yet.'; $('q-lede').textContent = ''; $('q-note').hidden = true; $('quotes-more').hidden = true; fitQuotes(); return; }
   const date = PICK && H.some((h) => h.date === PICK) ? PICK : H[H.length - 1].date;
-  $('q-date').textContent = day(date) + '. ';
+  $('q-date').textContent = longDay(date);
   const list = (QUOTES && Array.isArray(QUOTES[date]) ? QUOTES[date] : []).filter((q) => q && q.text);
-  if (!list.length) { box.append(el('li', 'quotes-empty', 'Not a word about the lifts in the group that day.')); $('quotes-more').hidden = true; fitQuotes(); return; }
+  $('q-note').hidden = !list.length;
+  $('q-lede').textContent = !list.length ? ''
+    : (list.length === 1 ? 'An observation' : 'A few observations') + ' from the Mt. Bachelor Conditions Facebook group that day, shared exactly as written, minus the names.';
+  if (!list.length) {
+    // Days before the first collected comment, and days with no entry, were never read.
+    const firstRead = Object.keys(QUOTES || {}).filter((d) => QUOTES[d] && QUOTES[d].length).sort()[0];
+    const read = firstRead && date > firstRead && Array.isArray(QUOTES[date]);
+    box.append(el('li', 'quotes-empty', read ? 'No lift chatter to report that day.' : "I don't have the group's comments for that day."));
+    $('quotes-more').hidden = true; fitQuotes(); return;
+  }
   for (const q of list) {
     const li = el('li');
     const b = el('blockquote', 'quote');
@@ -457,7 +483,6 @@ async function load() {
     drawHero(STATE); drawKey(); drawPicker(STATE); drawMap(STATE); drawLifts(STATE); drawWorth(STATE); drawHistory(STATE); drawQuotes(STATE);
   } catch (e) {
     $('updated').textContent = "The lift data didn't load. Refresh the page to try again.";
-    $('s-eff-note').textContent = '';
   }
   // The page has its full height now. Larry waits for this before he looks for his spot.
   if (!load.done) { load.done = true; document.dispatchEvent(new Event('ledger:drawn')); }
