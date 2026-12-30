@@ -13,7 +13,7 @@ Read these first:
 5. [CREATIVE_DIRECTION.md](CREATIVE_DIRECTION.md). Research and the recommended creative direction. Recommendations, not rules, until Alex approves them.
 6. [website-v2/step4-concepts/CONCEPT_REVIEW.md](website-v2/step4-concepts/CONCEPT_REVIEW.md). Three visual concepts. Alex picked Concept C, the living mountain, on December 30, 2026.
 7. [website-v2/step5-refinement/REFINEMENT_REVIEW.md](website-v2/step5-refinement/REFINEMENT_REVIEW.md) and [FINAL_ART_DIRECTION_AND_ASSET_BRIEF.md](website-v2/step5-refinement/FINAL_ART_DIRECTION_AND_ASSET_BRIEF.md). Two refinements of Concept C and the art brief. Alex approved C1, the immersive mountain, on December 30, 2026.
-8. [website-v2/step6-assets/STEP6_ARTWORK_REVIEW.md](website-v2/step6-assets/STEP6_ARTWORK_REVIEW.md) and [STEP6_ASSET_MANIFEST.md](website-v2/step6-assets/STEP6_ASSET_MANIFEST.md). The artwork for C1, awaiting Alex's review.
+8. [website-v2/step6-assets/STEP6_ARTWORK_REVIEW.md](website-v2/step6-assets/STEP6_ARTWORK_REVIEW.md) and [STEP6_ASSET_MANIFEST.md](website-v2/step6-assets/STEP6_ASSET_MANIFEST.md). The artwork for C1. Alex approved both Larry drawings and the side view chair on December 30, 2026.
 
 ## Who decides what
 

@@ -1,6 +1,6 @@
 # Step 6 asset manifest
 
-December 30, 2026. Direction: C1, The Immersive Mountain. Nothing here is on the live site.
+December 30, 2026. Direction: C1, The Immersive Mountain. Alex approved both Larry drawings and chair B on December 30. Nothing here is on the live site.
 
 **Status words.** *Complete* means finished and ready for Step 7. *For approval* means finished, and it needs Alex's eye first. *Provisional* means it holds the place of better art. *External* means someone must draw it outside this project.
 
@@ -24,8 +24,8 @@ Every picture has an AVIF file and a WebP fallback. No lift line, label, number 
 
 | Asset | Status | Notes |
 |---|---|---|
-| Desktop, `larry-desktop-v1` | Candidate, for approval. In the demo | Alex's new drawing, with vest lettering and a pencil. He looks up at the mountain. Shown 210 px tall. |
-| Phone, `larry-phone-v1` | Candidate, for approval. In the demo | Alex's new drawing. He looks up at the mountain. Shown 105 px tall, 90 px on short phones. |
+| Desktop, `larry-desktop-v1` | Approved. In the demo | Alex's new drawing, with vest lettering and a pencil. He looks up at the mountain. Shown 210 px tall. |
+| Phone, `larry-phone-v1` | Approved. In the demo | Alex's new drawing. He looks up at the mountain. Shown 105 px tall, 90 px on short phones. |
 | Phone, `larry-small.svg` | Superseded | My earlier tracing of the approved master. Kept in `art/larry/` for comparison. |
 | Contact shadow, `larry-shadow.svg` | Complete | Separate file. Violet, on a soft patch of lit snow. Shared by both drawings. |
 | Snow over the feet, `larry-snow-front.svg` | Complete | Separate file, with a matching mask in `style.css`. Shared by both drawings. |
@@ -38,8 +38,8 @@ Every picture has an AVIF file and a WebP fallback. No lift line, label, number 
 
 | Asset | Status | Where |
 |---|---|---|
-| Chair B, side view, six states | For approval. In the demo | `art/chair/b-side-*.svg` |
-| Chair A and chair C, six states each | Alternatives | `art/chair/` |
+| Chair B, side view, six states | Approved. In the demo | `art/chair/b-side-*.svg` |
+| Chair A and chair C, six states each | Not chosen. Kept for reference | `art/chair/` |
 | Month tower | Complete | `art/chair/tower.svg` |
 | Eight firs | Complete | `art/firs/` |
 

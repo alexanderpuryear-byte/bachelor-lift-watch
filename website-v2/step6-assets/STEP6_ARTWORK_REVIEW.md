@@ -2,6 +2,14 @@
 
 December 30, 2026. C1, The Immersive Mountain. Open `index.html` in a browser to see everything here as pictures.
 
+## Approved by Alex, December 30, 2026
+
+- Desktop Larry at 210 px, with his vest lettering.
+- Phone Larry at 105 px, and 90 px on the smallest phone. He has no pencil, and that is accepted.
+- Chair B, the side view, for the season timeline.
+
+Step 7 starts with Alex's brief.
+
 ## What changed
 
 - **Mountain.** Same elevation, camera, summit and lifts. New snow with wind shapes, shade in the hollows, trees that thin out with height and softer run edges.
@@ -9,7 +17,7 @@ December 30, 2026. C1, The Immersive Mountain. Open `index.html` in a browser to
 - **Foreground.** The flat blue bank is now drifted snow in perspective. The crest did not move. It fades into the midnight page below.
 - **Firs.** Eight different drawings. No tree repeats side by side.
 - **Larry.** He stands in the snow on both screens. His shadow and the snow over his feet are separate files. The round phone picture is gone.
-- **Chair.** Three drawings, six states each. I recommend B, the side view. It is the only one that cannot be read as a gondola.
+- **Chair.** Three drawings, six states each. Alex approved B, the side view. It is the only one that cannot be read as a gondola.
 - **Labels.** On phones, Summit moved to the left of its own top station. It used to sit on Cloudchaser's. Red Chair and Pine Marten sit apart. No label overlaps another.
 
 ## Two rounds of critique
@@ -52,7 +60,7 @@ Tested at all six sizes against the picture behind each word. The test uses a lo
 
 **Exceptions.** Outside the dark edge, green can sit close to bright snow in brightness. The edge does the separating. The Larry artwork has no cream keyline here, though the mascot guide asks for one on dark grounds. His navy outline reads on the snow and the keyline made him look like a sticker.
 
-## Alex's phone Larry, a candidate
+## Alex's phone Larry, approved
 
 The file is 1127 x 1396 with real transparency. The only changes made to it: trimmed empty space, made the almost-solid inside fully solid, cleaned the edge pixels, and saved small copies. Nothing was redrawn, flipped or stretched.
 
@@ -82,7 +90,7 @@ The file is 1127 x 1396 with real transparency. The only changes made to it: tri
 
 No difference blocks him from use at this size. Fix the pencil and the brow if he is redrawn.
 
-## Alex's desktop Larry, a candidate
+## Alex's desktop Larry, approved
 
 Same file size and the same light cleanup. Nothing was redrawn, flipped or stretched. He stands at the right and looks up at the mountain. 200, 210 and 220 px are all clear of text and controls at 1440 x 900 and 1920 x 1080. I recommend 210 px. Tablets show him at about 180 px.
 
