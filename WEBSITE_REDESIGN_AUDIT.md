@@ -141,7 +141,7 @@ At 1440x900 the 5.5% is empty sky. No part of the peak is visible.
 - **Horizontal overflow:** none at any size.
 - **Touch targets:** at 390 px, 30 of 38 are under 44 px in one direction. Section links are 31 px high. Day bars are 34 px wide and 94 px high. Text links are 17 to 21 px high.
 - **Daily chart on a phone:** 680 px of bars in a 350 px window. Half the season is hidden with no sign of it.
-- **Lift crowding on a phone:** the middles of Pine Marten and Red Chair are 10 px apart. So are Sunrise and Rainbow. A fingertip covers both.
+- **Lift crowding on a phone:** the lines of Pine Marten and Red Chair run about 10 px apart. So do Sunrise and Rainbow. A fingertip covers both.
 - **Type on a phone:** about a third of the words are 14 px or smaller. The smallest are 10.5 px.
 
 ### Scorecard

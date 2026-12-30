@@ -6,7 +6,7 @@ The Lift Ledger website. Set by Alex on December 30, 2026.
 
 Status: direction, rules and audit. Alex approved the direction and the freedoms in section 4 on December 30, 2026. No design work has started. The live site is unchanged. Work happens on the `redesign-v2` branch. Nothing deploys without Alex's go-ahead.
 
-Known conflicts between the documents and the code are in [WEBSITE_V2_DISCREPANCIES.md](WEBSITE_V2_DISCREPANCIES.md). The audit of the current site is in [WEBSITE_REDESIGN_AUDIT.md](WEBSITE_REDESIGN_AUDIT.md). How the current site works is in [CURRENT_PRODUCT_LOGIC.md](CURRENT_PRODUCT_LOGIC.md).
+Known conflicts between the documents and the code are in [WEBSITE_V2_DISCREPANCIES.md](WEBSITE_V2_DISCREPANCIES.md). The audit of the current site is in [WEBSITE_REDESIGN_AUDIT.md](WEBSITE_REDESIGN_AUDIT.md). How the current site works is in [CURRENT_PRODUCT_LOGIC.md](CURRENT_PRODUCT_LOGIC.md). Creative research and the recommended direction, awaiting Alex's review, are in [CREATIVE_DIRECTION.md](CREATIVE_DIRECTION.md).
 
 ## 1. Who decides what
 
