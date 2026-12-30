@@ -2,12 +2,13 @@ name: Lift check
 
 on:
   schedule:
-    # Backup for the outside timer. Every 15 minutes, 9:00 AM to 3:30 PM Pacific. Times are UTC, so this fires at :02, :17, :32
-    # and :47 from 16:00 to 23:47 UTC to cover both standard and daylight time. GitHub delays and
+    # Backup for the outside timer. Every 15 minutes, 9:00 AM to 4:00 PM Pacific. Times are UTC, so this fires at :02, :17, :32
+    # and :47 from 16:00 to 23:47 UTC, plus 00:02 UTC for the 4:00 PM check in winter, to cover both standard and daylight time. GitHub delays and
     # drops scheduled runs at busy minutes such as the top of the hour, so the runs sit 2 minutes
-    # past each quarter hour. The script saves only the runs for 9:00 AM to 3:30 PM Pacific.
+    # past each quarter hour. The script saves only the runs for 9:00 AM to 4:00 PM Pacific.
     - cron: '2,17,32,47 16-23 * * *'
-  # The outside timer calls this with source=timer every 15 minutes, 9:00 AM to 3:30 PM Pacific.
+    - cron: '2 0 * * *'
+  # The outside timer calls this with source=timer every 15 minutes, 9:00 AM to 4:00 PM Pacific.
   workflow_dispatch:
     inputs:
       source:
@@ -25,8 +26,8 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    # Most runs take under a minute. The 2:45 PM run stays on for the 3:00, 3:15 and 3:30 PM checks.
-    timeout-minutes: 55
+    # Most runs take under a minute. The 2:45 PM run stays on for the 3:00 to 4:00 PM checks.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,9 +61,9 @@ jobs:
           git commit -m "Lift check $(TZ=America/Los_Angeles date '+%a %b %-d %-I:%M %p')"
           git pull --rebase --quiet
           git push
-      - name: Stay on for the 3:00, 3:15 and 3:30 PM checks
+      - name: Stay on for the 3:00 to 4:00 PM checks
         # The outside timer's 3 PM job has not fired (Dec 14), and GitHub's schedule drops runs.
-        # So the 2:45 PM run waits and saves the last three checks itself. A slot more than
+        # So the 2:45 PM run waits and saves the last five checks itself. A slot more than
         # 5 minutes past, such as in a run queued behind this one, is skipped, never doubled.
         if: github.event_name != 'workflow_dispatch' || inputs.source == 'timer'
         env:
@@ -70,7 +71,7 @@ jobs:
         run: |
           now=$(TZ=America/Los_Angeles date +%H%M)
           if [ "$now" -lt 1440 ] || [ "$now" -ge 1500 ]; then echo "Not the 2:45 PM run. Done."; exit 0; fi
-          for t in 15:00 15:15 15:30; do
+          for t in 15:00 15:15 15:30 15:45 16:00; do
             target=$(TZ=America/Los_Angeles date -d "today $t" +%s)
             wait=$(( target - $(date +%s) ))
             if [ "$wait" -lt -300 ]; then echo "$t has passed. Skipped."; continue; fi

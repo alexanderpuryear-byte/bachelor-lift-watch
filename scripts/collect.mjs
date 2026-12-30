@@ -163,10 +163,10 @@ function pacificNow() {
 
 const readJson = async (path, fallback) => { try { return JSON.parse(await readFile(path, 'utf8')); } catch { return fallback; } };
 
-// Scheduled runs fire at :02, :17, :32 and :47 from 16:00 to 23:59 UTC, which covers both standard and daylight time.
-// Checks run every 15 minutes from 9:00 AM to 3:30 PM Pacific. GitHub often starts scheduled
-// runs a few minutes late, so a run that lands before 3:45 PM is still the 3:30 PM check.
-const FIRST_MIN = 9 * 60, LAST_MIN = 15 * 60 + 45;
+// Scheduled runs fire at :02, :17, :32 and :47 from 16:00 to 23:59 UTC, and at 00:02 UTC, which covers both standard and daylight time.
+// Checks run every 15 minutes from 9:00 AM to 4:00 PM Pacific. GitHub often starts scheduled
+// runs a few minutes late, so a run that lands before 4:15 PM is still the 4:00 PM check.
+const FIRST_MIN = 9 * 60, LAST_MIN = 16 * 60 + 15;
 
 async function main() {
   const { date, key } = pacificNow();
@@ -176,7 +176,7 @@ async function main() {
   const source = process.env.CHECK_SOURCE || process.env.GITHUB_EVENT_NAME || 'manual';
   const timed = source === 'schedule' || source === 'timer';
   if (timed && (nowMin < FIRST_MIN || nowMin >= LAST_MIN)) {
-    console.log(date + ' ' + key + ' is outside 9:00 AM to 3:30 PM. Nothing saved.');
+    console.log(date + ' ' + key + ' is outside 9:00 AM to 4:00 PM. Nothing saved.');
     return;
   }
   // The backup schedule skips a slot the timer already covered: a check saved in the last 10 minutes.
