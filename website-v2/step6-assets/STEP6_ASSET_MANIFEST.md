@@ -25,10 +25,11 @@ Every picture has an AVIF file and a WebP fallback. No lift line, label, number 
 | Asset | Status | Notes |
 |---|---|---|
 | Desktop, standing in snow, `larry-snow` | Provisional | The approved drawing, unchanged. A snow line hides his feet. He faces us, not the mountain. |
-| Phone, `larry-small.svg` | For approval | A small-size drawing traced from the approved master. Fewer fur marks, a heavier outline, and a plain vest because the lettering cannot be read at this size. |
-| Alex's two new drawings | Waiting for the files | They will be tested as candidates. See STEP6_EXTERNAL_ARTWORK_REQUIREMENTS.md. |
-| Contact shadow, `larry-shadow.svg` | Complete | Separate file. Soft violet. Works under any drawing. |
-| Snow over the feet, `larry-snow-mask.svg` and `larry-snow-front.svg` | Complete | Separate files. Work with any drawing. |
+| Phone, `larry-phone-v1` | Candidate, for approval. In the demo | Alex's new drawing. He looks up at the mountain. Shown 105 px tall, 90 px on short phones. |
+| Phone, `larry-small.svg` | Superseded | My earlier tracing of the approved master. Kept in `art/larry/` for comparison. |
+| Alex's desktop drawing, with vest lettering | Waiting for the file | It will be tested as a candidate. |
+| Contact shadow, `larry-shadow.svg` and `larry-shadow-phone.svg` | Complete | Separate files. Soft violet. Works under any drawing. |
+| Snow over the feet, `larry-snow-mask.svg`, `larry-snow-front.svg` and `larry-snow-front-phone.svg` | Complete | Separate files. Work with any drawing. |
 | Deck chair, `larry-apres` | Complete | Approved drawing, unchanged. |
 | Turned toward the mountain, with separate parts | External | |
 | Writing on the clipboard | External | |

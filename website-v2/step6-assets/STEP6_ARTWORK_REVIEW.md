@@ -52,15 +52,37 @@ Tested at all six sizes against the picture behind each word. The test uses a lo
 
 **Exceptions.** Outside the dark edge, green can sit close to bright snow in brightness. The edge does the separating. The Larry artwork has no cream keyline here, though the mascot guide asks for one on dark grounds. His navy outline reads on the snow and the keyline made him look like a sticker.
 
-## Larry sizes
+## Alex's phone Larry, a candidate
 
-`tests/larry-candidates.js` puts any drawing into the page at 90, 105 and 120 px on phones, and 200, 210 and 220 px on desktop. I ran it with the current drawings to check the space.
+The file is 1127 x 1396 with real transparency. The only changes made to it: trimmed empty space, made the almost-solid inside fully solid, cleaned the edge pixels, and saved small copies. Nothing was redrawn, flipped or stretched.
 
-- Desktop: all three sizes are clear of text and controls.
-- 390 and 430 px phones: all three sizes are clear.
-- 375 x 667: he covers the end of "Five of nine lifts ran" at 105 px and above. Keep him near 90 px there.
+**In the page.** He looks up and left, at the mountain. The snow hides the bottom of his feet. The shadow is a separate violet file on a soft patch of lit snow.
 
-Alex's two new drawings had not reached the project when this was written. They are not judged here.
+| Size | 390 and 430 px phones | 375 x 667 |
+|---|---|---|
+| 90 px | Clear, a little small | Clear. Best here |
+| 105 px | Clear. Best here | Clear but tight |
+| 120 px | Clear, crowds the text | Covers the end of "Five of nine lifts ran" |
+
+**Against mascot guidelines v1.3**
+
+| Point | Finding |
+|---|---|
+| Body, hat, glasses, vest, bare feet | Match. Same character. |
+| Colors | Match. Each is within a few steps of the brand value, too close to see. |
+| Hat mark | Match. |
+| Line weight and flat style | Match. Fewer fur marks, as the guide asks for small sizes. |
+| Pencil | Missing. The guide lists pencil and clipboard as his everyday props. |
+| Expression | Softer. The approved Larry has half-closed eyes and one cocked brow. Here both brows arch evenly and the eyes are wide. He looks pleased more than skeptical. |
+| Vest lettering | Left off, as Alex intended for phones. It departs from the two-mark rule. |
+| Clipboard hand | The other hand. It follows from the new pose and is not a problem. |
+| Below 160 px | Approved by Alex for a drawing made for small sizes. |
+| Cream keyline on dark | Left off. His navy outline and the lit snow keep him clear. |
+| File type | PNG only. The guide asks for an SVG master. |
+
+No difference blocks him from use at this size. Fix the pencil and the brow if he is redrawn.
+
+**Desktop.** The lettered drawing has not arrived. Desktop still shows the approved drawing as a stand-in. `tests/larry-candidates.js` will test it at 200, 210 and 220 px.
 
 ## Weak points that remain
 

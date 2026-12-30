@@ -8,8 +8,8 @@ The sources, colors and prompts are in the handoff package: `05_LARRY` and `ARTW
 
 | Order | Drawing | Needed for | Status |
 |---|---|---|---|
-| 1 | Larry standing in snow, turned toward the mountain, detailed | Desktop | Alex says it exists. The file has not arrived. |
-| 2 | Larry standing in snow, simplified, no vest lettering | Phones | Alex says it exists. The file has not arrived. |
+| 1 | Larry standing in snow, turned toward the mountain, detailed | Desktop | Alex has made it. The file has not arrived. |
+| 2 | Larry standing in snow, simplified, no vest lettering | Phones | Received. In the page as a candidate. Worth adding if redrawn: a pencil, a drier brow, an SVG copy. |
 | 3 | Larry writing on his clipboard | Step 7 or later | Not started |
 | 4 | Larry looking at the mountain | Step 7 or later | Not started |
 
