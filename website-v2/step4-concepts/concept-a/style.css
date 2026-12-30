@@ -44,3 +44,4 @@ footer{flex-direction:column;align-items:flex-start;padding:48px 20px 48px 30px;
 @media(max-width:699px) and (max-height:700px){.big .n{font-size:84px}.day{bottom:176px}.big,.adds{top:72px}}
 @media(max-width:699px){.big.lift .det{display:none}}
 .big.lift .n{font-size:clamp(108px,9.6vw,170px)}@media(max-width:699px){.big.lift .n{font-size:84px}}
+#glyph{margin-left:10px}
