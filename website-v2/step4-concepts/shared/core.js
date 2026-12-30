@@ -29,6 +29,18 @@ LL.larry=d=>{const n=d.i+1;if([50,100,150].includes(n))return{kind:'mile',t:`${n
   if(d.first.length)return{kind:'first',t:`${LL.names(d.first)}, first day open this season. ${d.first.length>1?'I sharpened the pencil.':'I turned to a new line.'}`};
   if(d.high&&n>4)return{kind:'high',t:d.ran===7&&LL.lifts.filter(l=>d.st[l.id]==='full').length===7?'The highest score so far. Seven lifts, all day. I had very little to write down.':'The highest score so far. I checked it twice.'};return null};
 LL.row=id=>{const D=LL.days(),v=D.map(d=>d.frac[id]);return{pct:v.reduce((a,c)=>a+c,0)/D.length*100,ran:v.filter(f=>f>0).length,of:D.length,v}};
+/* one status language everywhere: color, symbol, word */
+LL.ST=[['open','Open','M5 10.5l3.2 3.2L15 7'],['closed','Closed','M6.5 6.5l7 7M13.5 6.5l-7 7'],['hold','On hold','M5.5 10h9'],['expected','Expected','M10 5.5v9M5.5 10h9'],['none','No data','']];
+LL.col={open:'#36B77E',closed:'#FF653F',hold:'#FFC85C',expected:'#8E8CB0',none:'#C9C6DC'};
+LL.icon=s=>`<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="${LL.col[s]}"/><path d="${LL.ST.find(x=>x[0]===s)[2]}" fill="none" stroke="#16115E" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+LL.keyHTML=n=>LL.ST.slice(0,n).map(([k,t])=>`<li>${LL.icon(k)}${t}</li>`).join('');
+/* a lift's day sorted by status, open first. Same order as the season bars */
+LL.sorted=(d,id)=>LL.ST.map(([k])=>[k,d.segs[id].reduce((a,s)=>a+(s[0]===k?s[1]:0),0)]).filter(s=>s[1]>0);
+/* season share of each status: the average over open days, equal weight. Open equals the ranking percent */
+LL.share=id=>{const D=LL.days();return LL.ST.map(([k])=>[k,D.reduce((a,d)=>a+d.segs[id].reduce((b,s)=>b+(s[0]===k?s[1]:0),0),0)/D.length])};
+LL.bar=id=>{const S=LL.share(id).filter(s=>s[1]>1e-6);return `<span class="sb">${S.map(([k,v])=>`<i class="${k}" style="flex-grow:${v.toFixed(5)}"></i>`).join('')}</span>`};
+LL.rowLabel=r=>`${r.name}. ${LL.p(r.pct)}% of scheduled time open. ${LL.share(r.id).filter(s=>s[1]>1e-6).map(([k,v])=>`${LL.ST.find(x=>x[0]===k)[1]} ${LL.p(v*100)}%`).join(', ')}. ${r.ran?`Ran ${r.ran} of ${r.of} days`:'Hasn’t opened yet this season'}`;
+LL.ranText=r=>r.ran?`Ran <b>${r.ran}</b> of ${r.of} days`:'Hasn’t opened yet this season';
 LL.rank=()=>LL.lifts.map(l=>({...LL.L[l.id],...LL.row(l.id)})).sort((a,b)=>b.pct-a.pct||b.vertical-a.vertical);
 /* state */
 const subs=[];LL.on=f=>subs.push(f);LL.emit=k=>subs.forEach(f=>f(k));
@@ -45,13 +57,14 @@ const D=P=>'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
 LL.path=D;
 /* the travelling lift lines. o: {svg,map:{id:pts},stand:{id:{x,y,h}},order:[ids]} */
 const NS='http://www.w3.org/2000/svg';LL.el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
-LL.Lines=function(svg,onpick){const g={};for(const l of LL.lifts){const e=g[l.id]={g:LL.el('g',{'data-lift':l.id,class:'lift'},svg)};for(const c of['hit','halo','casing','base','glow','lit','gap','pyl'])e[c]=LL.el('path',{class:c},e.g);e.b=LL.el('circle',{class:'term b'},e.g);e.t=LL.el('circle',{class:'term t'},e.g);e.g.addEventListener('click',()=>onpick&&onpick(l.id))}
+LL.Lines=function(svg,onpick){const g={};for(const l of LL.lifts){const e=g[l.id]={g:LL.el('g',{'data-lift':l.id,class:'lift'},svg)};for(const c of['hit','halo','casing','base','glow'])e[c]=LL.el('path',{class:c},e.g);e.seg={};for(const[k]of LL.ST)e.seg[k]=LL.el('path',{class:'seg '+k},e.g);e.b=LL.el('circle',{class:'term b'},e.g);e.t=LL.el('circle',{class:'term t'},e.g);e.bd={};for(const[k,,p]of LL.ST.slice(0,4)){const b=e.bd[k]=LL.el('g',{class:'bdg'},e.g);LL.el('circle',{r:10,fill:LL.col[k]},b);LL.el('path',{d:p,transform:'translate(-10 -10)'},b)}e.g.addEventListener('click',()=>onpick&&onpick(l.id))}
  return{g,draw(o){const n=LL.lifts.length,d=o.day,out={};LL.lifts.forEach((l,i)=>{const oi=o.order?o.order.indexOf(l.id):i,m=LL.ease(Math.max(0,Math.min(1,o.m*1.5-.5*oi/(n-1)))),S=o.stand[l.id],A=o.map[l.id],P=A.map((p,k)=>{const t=k/(A.length-1);return[lerp(p[0],S.x,m),lerp(p[1],S.y-S.h*t,m)]});
-  const e=g[l.id];let a=0,lo=0,lit='',gap='';const segs=d.segs[l.id],f=d.frac[l.id];const flip=o.fill||(m>0);
-  for(const[s,w]of segs){if(s==='open'){const A0=lerp(a,lo,m),B0=lerp(a+w,lo+w,m);lit+=D(sub(P,A0,Math.min(1,B0)));lo+=w}else if(s==='none'&&w>0){gap+=D(sub(P,lerp(a,Math.max(a,f),m),Math.min(1,a+w)))}a+=w}
-  const full=D(P);for(const c of['hit','halo','casing','base'])e[c].setAttribute('d',full);e.lit.setAttribute('d',lit);e.glow.setAttribute('d',lit);e.gap.setAttribute('d',gap);
-  if(o.pyl){let p='';const S0=cum(P),k=Math.max(3,Math.round(S0.at(-1)/o.pyl));for(let j=1;j<k;j++){const[x,y]=LL.at(P,j/k,S0);p+=`M${x.toFixed(1)} ${(y-o.ph*.35).toFixed(1)}v${(o.ph*(1-m)).toFixed(1)}`}e.pyl.setAttribute('d',p)}
-  for(const[c,p]of[['b',P[0]],['t',P.at(-1)]]){e[c].setAttribute('cx',p[0]);e[c].setAttribute('cy',p[1])}
+  const e=g[l.id];const segs=d.segs[l.id],to={},ds={},big={};let a=0;for(const[k,w]of LL.sorted(d,l.id)){to[k]=a;a+=w}a=0;
+  /* on the mountain: opening at the bottom, closing at the top. Standing: sorted, open first */
+  for(const[s,w]of segs){if(w<=0)continue;const A0=lerp(a,to[s],m),B0=Math.min(1,A0+w);ds[s]=(ds[s]||'')+D(sub(P,A0,B0));if(!big[s]||w>big[s][1])big[s]=[(A0+B0)/2,w];to[s]+=w;a+=w}
+  const full=D(P);for(const c of['hit','halo','casing','base'])e[c].setAttribute('d',full);e.glow.setAttribute('d',ds.open||'');for(const[k]of LL.ST)e.seg[k].setAttribute('d',ds[k]||'');
+  const S0=cum(P),len=S0.at(-1),still=o.m<.02||o.m>.98,so=o.m>.5&&LL.sorted(d,l.id);for(const k in e.bd){let b=big[k];if(b&&so){const i=so.findIndex(s=>s[0]===k);b=[so.slice(0,i).reduce((t,s)=>t+s[1],0)+so[i][1]/2,so[i][1]]}const on=still&&b&&b[1]*len>(o.bmin||30);e.bd[k].style.display=on?'':'none';if(on){const[x,y]=LL.at(P,b[0],S0);e.bd[k].setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${o.bs||.7})`)}}
+  for(const[c,p]of[['b',P[0]],['t',P.at(-1)]]){e[c].setAttribute('cx',p[0]);e[c].setAttribute('cy',p[1]);e[c].style.setProperty('--t',LL.col[segs[c==='b'?0:segs.length-1][0]])}
   e.g.setAttribute('class','lift s-'+d.st[l.id]+(LL.s.lift===l.id?' on':LL.s.lift?' off':''));out[l.id]=P});return out}}};
 /* generic 0..1 tween, cancelable */
 LL.tween=(from,to,ms,f,done)=>{if(LL.reduced()||ms<=0||document.hidden){f(to);done&&done();return()=>{}}let r,t0;const go=t=>{t0??=t;const u=Math.min(1,(t-t0)/ms);f(lerp(from,to,u));u<1?r=requestAnimationFrame(go):done&&done()};r=requestAnimationFrame(go);return()=>cancelAnimationFrame(r)};
@@ -62,8 +75,8 @@ LL.scrub=(el,pick)=>{el.tabIndex=0;el.setAttribute('role','slider');el.setAttrib
  const a=()=>{const d=LL.day(),n=LL.days().length;el.setAttribute('aria-valuemin',1);el.setAttribute('aria-valuemax',n);el.setAttribute('aria-valuenow',d.i+1);el.setAttribute('aria-valuetext',`${LL.fmt(d.date)}. Daily Lift Score ${LL.p(d.pct)}%. ${d.ran} of 9 lifts ran.`)};LL.on(a);a()};
 /* status strip for one lift day, full detail: open, closed, hold, expected, none */
 LL.strip=(d,id)=>`<span class="strip" role="img" aria-label="${LL.word(d,id)}">${d.segs[id].map(([s,w])=>`<i class="${s}" style="flex:${w}"></i>`).join('')}</span>`;
-LL.detail=(d,id)=>{const N={open:'Open',closed:'Closed',hold:'On hold',expected:'Expected',none:'No data'},u=[...new Set(d.segs[id].map(s=>s[0]))];return `<span class="det">${LL.strip(d,id)}<span class="ends"><span>Opening</span><span>Closing</span></span><span class="key">${u.map(c=>`<span><i class="${c}"></i>${N[c]}</span>`).join('')}</span></span>`};
-LL.key=`<p class="key">${[['open','Open'],['closed','Closed'],['hold','On hold'],['expected','Expected'],['none','No data']].map(([c,t])=>`<span><i class="${c}"></i>${t}</span>`).join('')}</p>`;
+LL.detail=(d,id)=>`<span class="det">${LL.strip(d,id)}<span class="ends"><span>Opening</span><span>Closing</span></span></span>`;
+for(const u of LL.$$('[data-key]'))u.innerHTML=LL.keyHTML(+u.dataset.key);
 /* wiring shared by every concept: data-go="view", data-step, data-month, data-latest, data-lift, data-day */
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-step],[data-month],[data-latest],[data-pick],[data-day]');if(!t)return;const x=t.dataset;if(x.go!=null){e.preventDefault();LL.set({view:x.go||null,morph:null,...(x.lift?{lift:x.lift}:x.go!=='lift'?{lift:null}:{})});if(x.go==='math'||x.top!=null)scrollTo(0,0)}else if(x.step)LL.step(+x.step);else if(x.month)LL.month(+x.month);else if(x.latest!=null)LL.set({day:null});else if(x.pick){LL.set({lift:LL.s.lift===x.pick?null:x.pick,view:LL.s.lift===x.pick?'mountain':'lift'})}else if(x.day)LL.set({day:x.day})});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&LL.s.view!=='mountain')LL.set({view:null,lift:null,morph:null})});

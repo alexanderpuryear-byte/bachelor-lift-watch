@@ -4,8 +4,15 @@
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}a{color:inherit}img{display:block}ul,ol{list-style:none;padding:0}
 [hidden]{display:none!important}:focus-visible{outline:3px solid var(--alpine-gold);outline-offset:3px}
 .strip{display:flex;height:10px;gap:0;overflow:hidden}.strip i,.key i{background:var(--c)}i.open{--c:var(--pine-green)}i.closed{--c:var(--signal-coral)}i.hold{--c:var(--alpine-gold)}i.expected{--c:var(--expected)}i.none{background:repeating-linear-gradient(135deg,var(--none) 0 2px,transparent 2px 5px)!important}
-.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:16px;height:8px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}.key span{display:inline-flex;align-items:center;gap:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 svg .hit{fill:none;stroke:transparent;stroke-width:26;pointer-events:stroke;cursor:pointer}svg .lift path:not(.hit){pointer-events:none;fill:none}
 .det{display:block;margin-top:10px;font-size:14px;max-width:260px}.det .ends{display:flex;justify-content:space-between;margin:3px 0 6px}.det .strip{height:12px}
+.ic{width:20px;height:20px;flex:none;display:block}.skey{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:16px;font-weight:700}.skey li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.sb{display:flex;overflow:hidden}.sb i{flex:0 1 0;background:var(--c);min-width:0}
+.seg{stroke-linecap:butt!important}.seg.open{stroke:var(--pine-green)}.seg.closed{stroke:var(--signal-coral)}.seg.hold{stroke:var(--alpine-gold)}.seg.expected{stroke:var(--expected)}.seg.none{stroke:var(--midnight);stroke-dasharray:1.5 5}.s-notyet .seg.closed,.s-notyet .base{stroke-dasharray:10 6!important;stroke-linecap:butt!important}
+.v-score .s-notyet .seg.closed,.v-score .s-notyet .base{stroke-dasharray:24 5!important}
+.bdg{pointer-events:none}.bdg circle{stroke:var(--midnight);stroke-width:2.4}.bdg path{fill:none;stroke:var(--midnight);stroke-width:2.6;stroke-linecap:round}
 @media(max-width:899px){.tag::after{content:"";position:absolute;inset:-10px -4px}}
+
+@media(max-width:350px){body .sheet>.skey,body .print>.skey,body .scene>.skey{gap:4px 6px;letter-spacing:-.03em}body .sheet>.skey,body .print>.skey{left:18px;right:4px}body .print>.skey{left:10px;right:10px;padding-left:8px;padding-right:6px}.skey li{gap:3px!important}.skey .ic{width:15px!important;height:15px!important}}

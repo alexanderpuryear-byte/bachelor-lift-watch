@@ -6,11 +6,12 @@
  <div class="big season"><h1>Season Lift Score</h1><p class="n" id="sn"></p><p class="sub" id="ss"></p></div>
  <div class="big lift" aria-live="polite"><p class="lbl" id="ll"></p><p class="n" id="ln"></p><p class="sub" id="lsb"></p><button class="txt" data-go="">Back to all nine</button></div>
  <div class="day" aria-live="polite"><p class="date" id="dd"></p><button id="score" data-go="score"><span class="lbl">Daily Lift Score</span><span class="n"><span id="dn"></span><svg id="glyph" aria-hidden="true"></svg></span><span class="cta">Stand the lifts up</span></button><p class="ran" id="dr"></p></div>
- <div class="adds" aria-live="polite"><p class="lbl" id="al"></p><p class="n" id="an"></p><p class="how">Height is vertical. Lit is time open.</p><button class="txt" data-go="">Lay them back down</button></div>
+ <div class="adds" aria-live="polite"><p class="lbl" id="al"></p><p class="n" id="an"></p><p class="how">Height is vertical. Green is time open.</p><button class="txt" data-go="">Lay them back down</button></div>
+ <ul class="skey" data-key="4" aria-label="Lift line colors"></ul>
  <aside class="margin" id="note"></aside>
  <div class="time"><div class="ctl"><button data-step="-1" aria-label="Previous open day">‹</button><button data-step="1" aria-label="Next open day">›</button><button data-latest class="latest">Latest</button></div><div id="chart"><svg></svg></div><p class="pub" id="pub"></p></div>
 </section>
-<section class="page" id="lifts"><h2>Nine lifts, line by line</h2><div id="rows"></div><p class="legend"><i class="a"></i>Open<i class="b"></i>Did not run<i class="c"></i>Not opened yet</p></section>
+<section class="page" id="lifts"><h2>The lifts, ranked</h2><ul class="skey" data-key="5"></ul><div id="rows"></div></section>
 <section class="page" id="pair"><h2>Two days. Six lifts each.</h2><div class="two" id="two"></div><p class="say">Same count, different shares of the day. Taller lifts count for more.</p></section>
 <section class="page" id="season"><h2>The season is the average</h2><div id="avg"></div><p class="sum" id="sum"></p></section>
 </main>
