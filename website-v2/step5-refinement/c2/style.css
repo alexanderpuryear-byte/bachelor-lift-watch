@@ -1,0 +1,21 @@
+/* C2, the editorial mountain. The snow becomes the page. */
+.season .n,.res .n,.when h1,h2,.add,.r .p,.cn,.big,#two p span,#math h1,#math h3,.st .nm,.r .nm b,#steps b{font-style:italic}
+.season{position:absolute;left:var(--px);top:106px}.season .k{font-size:22px;font-style:italic;font-weight:900}.season .n{font-size:158px;margin:12px 0 16px -11px}.season .c{font-size:19px;line-height:1.35}
+.key{right:var(--px);top:122px}
+.day,#tl,#ov,.pub,#larry figcaption{color:var(--midnight)}#tl text,#ov text{fill:var(--midnight)}
+.scene>.day{left:var(--px);bottom:26px;width:340px}.when h1{font-size:25px;min-width:262px;text-align:center}.res{gap:0;flex-direction:column;align-items:flex-start}.res .n{font-size:104px;margin:4px 0 8px -5px}.res .w{font-size:18px;line-height:1.3}.add{font-size:18px;margin-top:4px}
+#tl{left:462px;right:290px;bottom:26px;height:228px}
+#larry{right:70px;bottom:24px;--lh:214px}#larry figcaption{position:absolute;right:-14px;bottom:calc(100% + 6px);width:250px;font-style:italic;font-size:18px;line-height:1.3;text-align:center}
+@media(min-width:900px){.latest{left:406px;bottom:calc(100% - 20px)}}
+.pub{right:var(--px);top:78px;font-size:16px;font-style:italic;color:#fff!important;text-shadow:0 0 8px #0D0A42}
+.tr-ledger .s-day .wrap,.tr-ledger .s-lifts .wrap,.tr-ledger .s-sum .wrap,#math .wrap{position:relative}
+.st,.r,#steps li,.wo{box-shadow:0 1px #C9C8E6}.over{fill:#1E9C66}.under{fill:none;stroke:var(--midnight);stroke-width:1.5;stroke-dasharray:3 4;opacity:.7}
+.tr-ledger #home section:not(.scene){background:linear-gradient(90deg,transparent calc(max(0px,(100vw - 1328px)/2) + 30px),#FF653F 0,#FF653F calc(max(0px,(100vw - 1328px)/2) + 32px),transparent 0),var(--paper)}
+footer{background:var(--night-deep)}#math{background:var(--paper);color:var(--midnight)}#math .wrap{padding-top:56px}
+.ax,.st{grid-template-columns:200px 1fr 130px 70px}.pt{text-align:right;font-weight:900;font-style:italic;font-size:24px;letter-spacing:-.02em}.ax .pt{font-size:15px;letter-spacing:0;font-weight:400}
+.tot{display:flex;justify-content:flex-end;align-items:baseline;gap:22px;border-top:2px solid var(--midnight);margin-top:-1px;padding-top:12px;font-weight:700}.tot b{font-size:64px;font-weight:900;font-style:italic;letter-spacing:-.045em;line-height:1;border-bottom:5px double var(--midnight);padding-bottom:8px}.tot i{font-size:.5em;vertical-align:.62em;line-height:0}
+@media(max-width:899px){.season{top:64px}.season .k{font-size:17px}.season .n{font-size:92px;margin:6px 0 9px -6px}.season .c{font-size:15px;line-height:1.3}.key{right:14px;top:70px}
+.scene>.day{left:var(--px);right:var(--px);width:auto;bottom:176px}.when h1{font-size:20px;min-width:132px}.res .n{font-size:60px;margin:2px 0 7px -3px}.res .w{font-size:15px;line-height:1.25}.res .w span{display:block}.add{font-size:16px;gap:9px;margin:0}.day .ar{display:none}.add.bk .ar{display:block}
+#tl{left:0;right:0;bottom:12px;height:152px}#tl.win{bottom:58px}#ov{bottom:6px}.gn{font-size:22px}#larry{right:8px;bottom:170px;--lh:160px}#larry figcaption{display:none}.ax,.st{grid-template-columns:104px 1fr 48px}.pt{font-size:19px;grid-column:3;grid-row:1}.tot b{font-size:48px}
+.tr-ledger #home section:not(.scene){background:linear-gradient(90deg,transparent 7px,#FF653F 0,#FF653F 8.5px,transparent 0),var(--paper)}}
+@media(max-width:599px) and (max-height:719px){.scene>.day{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px}.when,.day .add{grid-column:1/3}.res{flex-direction:row;align-items:center;gap:12px}.res .n{font-size:52px}#larry{right:14px;bottom:146px}}
