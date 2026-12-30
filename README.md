@@ -2,6 +2,8 @@
 
 How much of Mt. Bachelor's scheduled lift time actually runs. An independent tracker. Not affiliated with Mt. Bachelor.
 
+A website redesign is in progress on the `redesign-v2` branch. [DIGITAL_EXPERIENCE_GUIDELINES_V2.md](DIGITAL_EXPERIENCE_GUIDELINES_V2.md) governs it. This README describes the current site.
+
 ## How it works
 
 - `.github/workflows/collect.yml` runs every 15 minutes from 9:00 AM to 4:00 PM Pacific. An outside timer (cron-job.org) starts each check on time through GitHub's API with `source=timer`. GitHub's own schedule is the backup and skips a slot the timer already covered.
