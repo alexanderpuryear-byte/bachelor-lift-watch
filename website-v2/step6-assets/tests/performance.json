@@ -1,0 +1,829 @@
+{
+ "conditions": "phone: 1.6 Mbps, 150 ms, 4x CPU slowdown. desktop: 10 Mbps, 40 ms. median of 3 cold loads, headless Chromium, gzip level 6, local server",
+ "runs": [
+  {
+   "page": "step 5 C1",
+   "view": "phone 390x844 @3",
+   "firstLoadKB": 2180,
+   "afterScrollKB": 2180,
+   "fontsKB": 1096,
+   "requests": 21,
+   "lcpMs": 1384,
+   "lcpRuns": [
+    1360,
+    1384,
+    1396
+   ],
+   "lcpElement": "fg-dusk-phone.webp",
+   "cls": 0.002,
+   "mountainLoadedMs": 11536,
+   "files": [
+    [
+     "index.html",
+     0.5
+    ],
+    [
+     "style.css",
+     1.3
+    ],
+    [
+     "data.js",
+     1.3
+    ],
+    [
+     "simulated.js",
+     5.5
+    ],
+    [
+     "art.js",
+     5.9
+    ],
+    [
+     "site.css",
+     6.1
+    ],
+    [
+     "quotes.js",
+     11.4
+    ],
+    [
+     "core.js",
+     6.4
+    ],
+    [
+     "site.js",
+     12.1
+    ],
+    [
+     "fg-dusk-phone.webp",
+     13.6
+    ],
+    [
+     "logo-reverse.webp",
+     44.9
+    ],
+    [
+     "larry-apres-keyline.webp",
+     105.1
+    ],
+    [
+     "desktop-flat.webp",
+     142.3
+    ],
+    [
+     "phone-back.webp",
+     189.8
+    ],
+    [
+     "Lato-BlackItalic.woff2",
+     228.6
+    ],
+    [
+     "Lato-Regular.woff2",
+     211.8
+    ],
+    [
+     "larry-avatar.webp",
+     20.2
+    ],
+    [
+     "Lato-Black.woff2",
+     212.7
+    ],
+    [
+     "Lato-Bold.woff2",
+     211.4
+    ],
+    [
+     "Lato-Italic.woff2",
+     231.9
+    ],
+    [
+     "phone-mid.webp",
+     517
+    ]
+   ]
+  },
+  {
+   "page": "step 5 C1",
+   "view": "phone 390x844 @2",
+   "firstLoadKB": 2180,
+   "afterScrollKB": 2180,
+   "fontsKB": 1096,
+   "requests": 21,
+   "lcpMs": 1384,
+   "lcpRuns": [
+    1368,
+    1384,
+    1412
+   ],
+   "lcpElement": "fg-dusk-phone.webp",
+   "cls": 0.002,
+   "mountainLoadedMs": 11520,
+   "files": [
+    [
+     "index.html",
+     0.5
+    ],
+    [
+     "style.css",
+     1.3
+    ],
+    [
+     "data.js",
+     1.3
+    ],
+    [
+     "simulated.js",
+     5.5
+    ],
+    [
+     "art.js",
+     5.9
+    ],
+    [
+     "site.css",
+     6.1
+    ],
+    [
+     "quotes.js",
+     11.4
+    ],
+    [
+     "core.js",
+     6.4
+    ],
+    [
+     "site.js",
+     12.1
+    ],
+    [
+     "fg-dusk-phone.webp",
+     13.6
+    ],
+    [
+     "logo-reverse.webp",
+     44.9
+    ],
+    [
+     "larry-apres-keyline.webp",
+     105.1
+    ],
+    [
+     "desktop-flat.webp",
+     142.3
+    ],
+    [
+     "phone-back.webp",
+     189.8
+    ],
+    [
+     "Lato-BlackItalic.woff2",
+     228.6
+    ],
+    [
+     "Lato-Regular.woff2",
+     211.8
+    ],
+    [
+     "larry-avatar.webp",
+     20.2
+    ],
+    [
+     "Lato-Black.woff2",
+     212.7
+    ],
+    [
+     "Lato-Bold.woff2",
+     211.4
+    ],
+    [
+     "Lato-Italic.woff2",
+     231.9
+    ],
+    [
+     "phone-mid.webp",
+     517
+    ]
+   ]
+  },
+  {
+   "page": "step 5 C1",
+   "view": "desktop 1440x900 @1",
+   "firstLoadKB": 2333,
+   "afterScrollKB": 2333,
+   "fontsKB": 1096,
+   "requests": 21,
+   "lcpMs": 496,
+   "lcpRuns": [
+    496,
+    496,
+    508
+   ],
+   "lcpElement": "fg-dusk-desktop.webp",
+   "cls": 0.001,
+   "mountainLoadedMs": 1974,
+   "files": [
+    [
+     "index.html",
+     0.5
+    ],
+    [
+     "style.css",
+     1.3
+    ],
+    [
+     "data.js",
+     1.3
+    ],
+    [
+     "simulated.js",
+     5.5
+    ],
+    [
+     "site.css",
+     6.1
+    ],
+    [
+     "quotes.js",
+     11.4
+    ],
+    [
+     "art.js",
+     5.9
+    ],
+    [
+     "core.js",
+     6.4
+    ],
+    [
+     "site.js",
+     12.1
+    ],
+    [
+     "desktop-back.webp",
+     152.4
+    ],
+    [
+     "fg-dusk-desktop.webp",
+     36.2
+    ],
+    [
+     "logo-reverse.webp",
+     44.9
+    ],
+    [
+     "desktop-flat.webp",
+     142.3
+    ],
+    [
+     "larry-apres-keyline.webp",
+     105.1
+    ],
+    [
+     "Lato-BlackItalic.woff2",
+     228.6
+    ],
+    [
+     "Lato-Regular.woff2",
+     211.8
+    ],
+    [
+     "Lato-Black.woff2",
+     212.7
+    ],
+    [
+     "Lato-Bold.woff2",
+     211.4
+    ],
+    [
+     "larry-classic-keyline.webp",
+     88.4
+    ],
+    [
+     "Lato-Italic.woff2",
+     231.9
+    ],
+    [
+     "desktop-mid.webp",
+     616.2
+    ]
+   ]
+  },
+  {
+   "page": "step 5 C1",
+   "view": "desktop 1440x900 @2",
+   "firstLoadKB": 2333,
+   "afterScrollKB": 2333,
+   "fontsKB": 1096,
+   "requests": 21,
+   "lcpMs": 504,
+   "lcpRuns": [
+    500,
+    504,
+    504
+   ],
+   "lcpElement": "fg-dusk-desktop.webp",
+   "cls": 0.001,
+   "mountainLoadedMs": 1974,
+   "files": [
+    [
+     "index.html",
+     0.5
+    ],
+    [
+     "style.css",
+     1.3
+    ],
+    [
+     "data.js",
+     1.3
+    ],
+    [
+     "simulated.js",
+     5.5
+    ],
+    [
+     "site.css",
+     6.1
+    ],
+    [
+     "quotes.js",
+     11.4
+    ],
+    [
+     "art.js",
+     5.9
+    ],
+    [
+     "core.js",
+     6.4
+    ],
+    [
+     "site.js",
+     12.1
+    ],
+    [
+     "desktop-back.webp",
+     152.4
+    ],
+    [
+     "fg-dusk-desktop.webp",
+     36.2
+    ],
+    [
+     "logo-reverse.webp",
+     44.9
+    ],
+    [
+     "larry-apres-keyline.webp",
+     105.1
+    ],
+    [
+     "desktop-flat.webp",
+     142.3
+    ],
+    [
+     "Lato-BlackItalic.woff2",
+     228.6
+    ],
+    [
+     "Lato-Regular.woff2",
+     211.8
+    ],
+    [
+     "Lato-Black.woff2",
+     212.7
+    ],
+    [
+     "Lato-Bold.woff2",
+     211.4
+    ],
+    [
+     "larry-classic-keyline.webp",
+     88.4
+    ],
+    [
+     "Lato-Italic.woff2",
+     231.9
+    ],
+    [
+     "desktop-mid.webp",
+     616.2
+    ]
+   ]
+  },
+  {
+   "page": "step 6",
+   "view": "phone 390x844 @3",
+   "firstLoadKB": 401,
+   "afterScrollKB": 480,
+   "fontsKB": 60,
+   "requests": 22,
+   "lcpMs": 1844,
+   "lcpRuns": [
+    1772,
+    1844,
+    1884
+   ],
+   "lcpElement": "snow-phone-1320.avif",
+   "cls": 0,
+   "mountainLoadedMs": 2402,
+   "files": [
+    [
+     "index.html",
+     2.6
+    ],
+    [
+     "style.css",
+     7.3
+    ],
+    [
+     "lato-900.woff2",
+     11.6
+    ],
+    [
+     "lato-700.woff2",
+     11.6
+    ],
+    [
+     "larry-shadow.svg",
+     0.5
+    ],
+    [
+     "sky-phone-1320.avif",
+     27.8
+    ],
+    [
+     "larry-small.svg",
+     11.6
+    ],
+    [
+     "snow-phone-1320.avif",
+     34
+    ],
+    [
+     "lato-400.woff2",
+     11.6
+    ],
+    [
+     "logo.svg",
+     13.6
+    ],
+    [
+     "larry-snow-front.svg",
+     0.6
+    ],
+    [
+     "lato-900i.woff2",
+     12.5
+    ],
+    [
+     "larry-snow-mask.svg",
+     0.4
+    ],
+    [
+     "data.js",
+     1.3
+    ],
+    [
+     "art.js",
+     3.2
+    ],
+    [
+     "core.js",
+     6.4
+    ],
+    [
+     "site.js",
+     10.9
+    ],
+    [
+     "lato-400i.woff2",
+     12.4
+    ],
+    [
+     "quotes.js",
+     11.4
+    ],
+    [
+     "mountain-phone-1320.avif",
+     209.9
+    ],
+    [
+     "larry-apres.avif",
+     31.6
+    ],
+    [
+     "flat-desktop-1440.avif",
+     47.5
+    ]
+   ]
+  },
+  {
+   "page": "step 6",
+   "view": "phone 390x844 @2",
+   "firstLoadKB": 302,
+   "afterScrollKB": 381,
+   "fontsKB": 60,
+   "requests": 20,
+   "lcpMs": 1684,
+   "lcpRuns": [
+    1660,
+    1684,
+    1728
+   ],
+   "lcpElement": "snow-phone-880.avif",
+   "cls": 0,
+   "mountainLoadedMs": 1787,
+   "files": [
+    [
+     "index.html",
+     2.6
+    ],
+    [
+     "style.css",
+     7.3
+    ],
+    [
+     "lato-900.woff2",
+     11.6
+    ],
+    [
+     "lato-700.woff2",
+     11.6
+    ],
+    [
+     "larry-shadow.svg",
+     0.5
+    ],
+    [
+     "sky-phone-880.avif",
+     16
+    ],
+    [
+     "snow-phone-880.avif",
+     17.2
+    ],
+    [
+     "larry-snow-front.svg",
+     0.6
+    ],
+    [
+     "larry-small.svg",
+     11.6
+    ],
+    [
+     "logo.svg",
+     13.6
+    ],
+    [
+     "lato-400.woff2",
+     11.6
+    ],
+    [
+     "larry-snow-mask.svg",
+     0.4
+    ],
+    [
+     "lato-900i.woff2",
+     12.5
+    ],
+    [
+     "data.js",
+     1.3
+    ],
+    [
+     "art.js",
+     3.2
+    ],
+    [
+     "core.js",
+     6.4
+    ],
+    [
+     "site.js",
+     10.9
+    ],
+    [
+     "mountain-phone-880.avif",
+     139.4
+    ],
+    [
+     "lato-400i.woff2",
+     12.4
+    ],
+    [
+     "quotes.js",
+     11.4
+    ]
+   ]
+  },
+  {
+   "page": "step 6",
+   "view": "desktop 1440x900 @1",
+   "firstLoadKB": 369,
+   "afterScrollKB": 448,
+   "fontsKB": 60,
+   "requests": 20,
+   "lcpMs": 448,
+   "lcpRuns": [
+    444,
+    448,
+    448
+   ],
+   "lcpElement": "snow-desktop-1920.avif",
+   "cls": 0,
+   "mountainLoadedMs": 377,
+   "files": [
+    [
+     "index.html",
+     2.6
+    ],
+    [
+     "lato-900.woff2",
+     11.6
+    ],
+    [
+     "style.css",
+     7.3
+    ],
+    [
+     "lato-700.woff2",
+     11.6
+    ],
+    [
+     "sky-desktop-1600.avif",
+     14.9
+    ],
+    [
+     "larry-shadow.svg",
+     0.5
+    ],
+    [
+     "larry-snow-front.svg",
+     0.6
+    ],
+    [
+     "snow-desktop-1920.avif",
+     35.1
+    ],
+    [
+     "logo.svg",
+     13.6
+    ],
+    [
+     "lato-400.woff2",
+     11.6
+    ],
+    [
+     "larry-snow-mask.svg",
+     0.4
+    ],
+    [
+     "lato-900i.woff2",
+     12.5
+    ],
+    [
+     "data.js",
+     1.3
+    ],
+    [
+     "art.js",
+     3.2
+    ],
+    [
+     "larry-snow.avif",
+     49.7
+    ],
+    [
+     "core.js",
+     6.4
+    ],
+    [
+     "site.js",
+     10.9
+    ],
+    [
+     "mountain-desktop-1920.avif",
+     151.3
+    ],
+    [
+     "lato-400i.woff2",
+     12.4
+    ],
+    [
+     "quotes.js",
+     11.4
+    ]
+   ]
+  },
+  {
+   "page": "step 6",
+   "view": "desktop 1440x900 @2",
+   "firstLoadKB": 484,
+   "afterScrollKB": 563,
+   "fontsKB": 60,
+   "requests": 22,
+   "lcpMs": 484,
+   "lcpRuns": [
+    476,
+    484,
+    492
+   ],
+   "lcpElement": "snow-desktop-2880.avif",
+   "cls": 0,
+   "mountainLoadedMs": 497,
+   "files": [
+    [
+     "index.html",
+     2.6
+    ],
+    [
+     "lato-900.woff2",
+     11.6
+    ],
+    [
+     "style.css",
+     7.3
+    ],
+    [
+     "lato-700.woff2",
+     11.6
+    ],
+    [
+     "larry-shadow.svg",
+     0.5
+    ],
+    [
+     "sky-desktop-2400.avif",
+     26.5
+    ],
+    [
+     "larry-snow-mask.svg",
+     0.4
+    ],
+    [
+     "logo.svg",
+     13.6
+    ],
+    [
+     "lato-400.woff2",
+     11.6
+    ],
+    [
+     "larry-snow-front.svg",
+     0.6
+    ],
+    [
+     "lato-900i.woff2",
+     12.5
+    ],
+    [
+     "snow-desktop-2880.avif",
+     61.5
+    ],
+    [
+     "data.js",
+     1.3
+    ],
+    [
+     "larry-snow.avif",
+     49.7
+    ],
+    [
+     "art.js",
+     3.2
+    ],
+    [
+     "core.js",
+     6.4
+    ],
+    [
+     "site.js",
+     10.9
+    ],
+    [
+     "lato-400i.woff2",
+     12.4
+    ],
+    [
+     "quotes.js",
+     11.4
+    ],
+    [
+     "mountain-desktop-2880.avif",
+     228.7
+    ],
+    [
+     "larry-apres.avif",
+     31.6
+    ],
+    [
+     "flat-desktop-1440.avif",
+     47.5
+    ]
+   ]
+  }
+ ]
+}

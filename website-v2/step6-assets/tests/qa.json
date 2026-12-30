@@ -1,0 +1,950 @@
+{
+ "375x667": {
+  "image": "mountain-phone-880.avif",
+  "frame": [
+   0,
+   -40.3,
+   375,
+   767.03
+  ],
+  "maxEndpointError": 0.003,
+  "endpoints": [
+   [
+    "northwest",
+    "base",
+    0
+   ],
+   [
+    "northwest",
+    "top",
+    0
+   ],
+   [
+    "outback",
+    "base",
+    0
+   ],
+   [
+    "outback",
+    "top",
+    0
+   ],
+   [
+    "summit",
+    "base",
+    0
+   ],
+   [
+    "summit",
+    "top",
+    0
+   ],
+   [
+    "cloudchaser",
+    "base",
+    0
+   ],
+   [
+    "cloudchaser",
+    "top",
+    0
+   ],
+   [
+    "pine-marten",
+    "base",
+    0
+   ],
+   [
+    "pine-marten",
+    "top",
+    0
+   ],
+   [
+    "skyliner",
+    "base",
+    0
+   ],
+   [
+    "skyliner",
+    "top",
+    0
+   ],
+   [
+    "red-chair",
+    "base",
+    0
+   ],
+   [
+    "red-chair",
+    "top",
+    0
+   ],
+   [
+    "sunrise",
+    "base",
+    0
+   ],
+   [
+    "sunrise",
+    "top",
+    0
+   ],
+   [
+    "rainbow",
+    "base",
+    0
+   ],
+   [
+    "rainbow",
+    "top",
+    0
+   ]
+  ],
+  "labelOverlaps": [],
+  "overflow": 0,
+  "smallTargets": [],
+  "errors": [],
+  "worst": [
+   {
+    "t": "Daily Lift Score",
+    "p10": 5.66,
+    "mean": 9.37,
+    "need": 4.5,
+    "fs": 15,
+    "dis": false
+   },
+   {
+    "t": "Tue, Dec 29",
+    "p10": 3.79,
+    "mean": 8.35,
+    "need": 3,
+    "fs": 19,
+    "dis": false
+   },
+   {
+    "t": "32.9",
+    "p10": 5.8,
+    "mean": 9.94,
+    "need": 3,
+    "fs": 54,
+    "dis": false
+   },
+   {
+    "t": "Five of nine lifts ran",
+    "p10": 8.86,
+    "mean": 11.4,
+    "need": 4.5,
+    "fs": 15,
+    "dis": false
+   },
+   {
+    "t": "Mt. Bachelor Season Lift Score",
+    "p10": 8.93,
+    "mean": 12.41,
+    "need": 4.5,
+    "fs": 16,
+    "dis": false
+   },
+   {
+    "t": "Open",
+    "p10": 8.99,
+    "mean": 10.76,
+    "need": 4.5,
+    "fs": 14,
+    "dis": false
+   }
+  ],
+  "fails": [],
+  "texts": 27
+ },
+ "390x844": {
+  "image": "mountain-phone-880.avif",
+  "frame": [
+   -25.34,
+   -31.67,
+   440.69,
+   901.42
+  ],
+  "maxEndpointError": 0.013,
+  "endpoints": [
+   [
+    "northwest",
+    "base",
+    0.01
+   ],
+   [
+    "northwest",
+    "top",
+    0.01
+   ],
+   [
+    "outback",
+    "base",
+    0.01
+   ],
+   [
+    "outback",
+    "top",
+    0.01
+   ],
+   [
+    "summit",
+    "base",
+    0.01
+   ],
+   [
+    "summit",
+    "top",
+    0.01
+   ],
+   [
+    "cloudchaser",
+    "base",
+    0.01
+   ],
+   [
+    "cloudchaser",
+    "top",
+    0.01
+   ],
+   [
+    "pine-marten",
+    "base",
+    0.01
+   ],
+   [
+    "pine-marten",
+    "top",
+    0.01
+   ],
+   [
+    "skyliner",
+    "base",
+    0.01
+   ],
+   [
+    "skyliner",
+    "top",
+    0.01
+   ],
+   [
+    "red-chair",
+    "base",
+    0.01
+   ],
+   [
+    "red-chair",
+    "top",
+    0.01
+   ],
+   [
+    "sunrise",
+    "base",
+    0.01
+   ],
+   [
+    "sunrise",
+    "top",
+    0.01
+   ],
+   [
+    "rainbow",
+    "base",
+    0.01
+   ],
+   [
+    "rainbow",
+    "top",
+    0.01
+   ]
+  ],
+  "labelOverlaps": [],
+  "overflow": 0,
+  "smallTargets": [],
+  "errors": [],
+  "worst": [
+   {
+    "t": "On hold",
+    "p10": 8.32,
+    "mean": 9.92,
+    "need": 4.5,
+    "fs": 14,
+    "dis": false
+   },
+   {
+    "t": "Tue, Dec 29",
+    "p10": 6.11,
+    "mean": 9.68,
+    "need": 3,
+    "fs": 19,
+    "dis": false
+   },
+   {
+    "t": "Skyliner",
+    "p10": 9.68,
+    "mean": 12.09,
+    "need": 4.5,
+    "fs": 14,
+    "dis": false
+   },
+   {
+    "t": "Pine Marten",
+    "p10": 9.73,
+    "mean": 14.55,
+    "need": 4.5,
+    "fs": 14,
+    "dis": false
+   },
+   {
+    "t": "Outback",
+    "p10": 9.85,
+    "mean": 14.84,
+    "need": 4.5,
+    "fs": 14,
+    "dis": false
+   },
+   {
+    "t": "Sunrise",
+    "p10": 10.12,
+    "mean": 14.54,
+    "need": 4.5,
+    "fs": 14,
+    "dis": false
+   }
+  ],
+  "fails": [],
+  "texts": 28
+ },
+ "430x932": {
+  "image": "mountain-phone-880.avif",
+  "frame": [
+   -27.94,
+   -50.05,
+   485.89,
+   993.88
+  ],
+  "maxEndpointError": 0.01,
+  "endpoints": [
+   [
+    "northwest",
+    "base",
+    0
+   ],
+   [
+    "northwest",
+    "top",
+    0.01
+   ],
+   [
+    "outback",
+    "base",
+    0
+   ],
+   [
+    "outback",
+    "top",
+    0.01
+   ],
+   [
+    "summit",
+    "base",
+    0.01
+   ],
+   [
+    "summit",
+    "top",
+    0.01
+   ],
+   [
+    "cloudchaser",
+    "base",
+    0.01
+   ],
+   [
+    "cloudchaser",
+    "top",
+    0.01
+   ],
+   [
+    "pine-marten",
+    "base",
+    0.01
+   ],
+   [
+    "pine-marten",
+    "top",
+    0.01
+   ],
+   [
+    "skyliner",
+    "base",
+    0.01
+   ],
+   [
+    "skyliner",
+    "top",
+    0.01
+   ],
+   [
+    "red-chair",
+    "base",
+    0.01
+   ],
+   [
+    "red-chair",
+    "top",
+    0.01
+   ],
+   [
+    "sunrise",
+    "base",
+    0.01
+   ],
+   [
+    "sunrise",
+    "top",
+    0.01
+   ],
+   [
+    "rainbow",
+    "base",
+    0.01
+   ],
+   [
+    "rainbow",
+    "top",
+    0.01
+   ]
+  ],
+  "labelOverlaps": [],
+  "overflow": 0,
+  "smallTargets": [],
+  "errors": [],
+  "worst": [
+   {
+    "t": "Tue, Dec 29",
+    "p10": 5.75,
+    "mean": 9.13,
+    "need": 3,
+    "fs": 19,
+    "dis": false
+   },
+   {
+    "t": "On hold",
+    "p10": 9.07,
+    "mean": 11.01,
+    "need": 4.5,
+    "fs": 14,
+    "dis": false
+   },
+   {
+    "t": "Pine Marten",
+    "p10": 9.55,
+    "mean": 13.69,
+    "need": 4.5,
+    "fs": 14,
+    "dis": false
+   },
+   {
+    "t": "Skyliner",
+    "p10": 9.55,
+    "mean": 11.17,
+    "need": 4.5,
+    "fs": 14,
+    "dis": false
+   },
+   {
+    "t": "Outback",
+    "p10": 9.76,
+    "mean": 14.83,
+    "need": 4.5,
+    "fs": 14,
+    "dis": false
+   },
+   {
+    "t": "Sunrise",
+    "p10": 10.12,
+    "mean": 14.53,
+    "need": 4.5,
+    "fs": 14,
+    "dis": false
+   }
+  ],
+  "fails": [],
+  "texts": 28
+ },
+ "768x1024": {
+  "image": "mountain-phone-880.avif",
+  "frame": [
+   0,
+   -185.27,
+   768,
+   1570.91
+  ],
+  "maxEndpointError": 0.011,
+  "endpoints": [
+   [
+    "northwest",
+    "base",
+    0.01
+   ],
+   [
+    "northwest",
+    "top",
+    0.01
+   ],
+   [
+    "outback",
+    "base",
+    0.01
+   ],
+   [
+    "outback",
+    "top",
+    0.01
+   ],
+   [
+    "summit",
+    "base",
+    0.01
+   ],
+   [
+    "summit",
+    "top",
+    0.01
+   ],
+   [
+    "cloudchaser",
+    "base",
+    0.01
+   ],
+   [
+    "cloudchaser",
+    "top",
+    0.01
+   ],
+   [
+    "pine-marten",
+    "base",
+    0.01
+   ],
+   [
+    "pine-marten",
+    "top",
+    0.01
+   ],
+   [
+    "skyliner",
+    "base",
+    0.01
+   ],
+   [
+    "skyliner",
+    "top",
+    0.01
+   ],
+   [
+    "red-chair",
+    "base",
+    0.01
+   ],
+   [
+    "red-chair",
+    "top",
+    0.01
+   ],
+   [
+    "sunrise",
+    "base",
+    0.01
+   ],
+   [
+    "sunrise",
+    "top",
+    0.01
+   ],
+   [
+    "rainbow",
+    "base",
+    0.01
+   ],
+   [
+    "rainbow",
+    "top",
+    0.01
+   ]
+  ],
+  "labelOverlaps": [],
+  "overflow": 0,
+  "smallTargets": [],
+  "errors": [],
+  "worst": [
+   {
+    "t": "Season Lift Score",
+    "p10": 5.42,
+    "mean": 6.93,
+    "need": 4.5,
+    "fs": 16,
+    "dis": false
+   },
+   {
+    "t": "Daily Lift Score",
+    "p10": 5.48,
+    "mean": 8.88,
+    "need": 4.5,
+    "fs": 15,
+    "dis": false
+   },
+   {
+    "t": "Tuesday, December 29",
+    "p10": 3.92,
+    "mean": 7.84,
+    "need": 3,
+    "fs": 19,
+    "dis": false
+   },
+   {
+    "t": "Open",
+    "p10": 5.95,
+    "mean": 6.89,
+    "need": 4.5,
+    "fs": 14,
+    "dis": false
+   },
+   {
+    "t": "Five of nine lifts ran",
+    "p10": 7.34,
+    "mean": 11.27,
+    "need": 4.5,
+    "fs": 15,
+    "dis": false
+   },
+   {
+    "t": "How 32.9% adds up",
+    "p10": 8.13,
+    "mean": 10.15,
+    "need": 4.5,
+    "fs": 15,
+    "dis": false
+   }
+  ],
+  "fails": [],
+  "texts": 28
+ },
+ "1440x900": {
+  "image": "mountain-desktop-1920.avif",
+  "frame": [
+   0,
+   -42.33,
+   1440,
+   960
+  ],
+  "maxEndpointError": 0.004,
+  "endpoints": [
+   [
+    "northwest",
+    "base",
+    0
+   ],
+   [
+    "northwest",
+    "top",
+    0
+   ],
+   [
+    "outback",
+    "base",
+    0
+   ],
+   [
+    "outback",
+    "top",
+    0
+   ],
+   [
+    "summit",
+    "base",
+    0
+   ],
+   [
+    "summit",
+    "top",
+    0
+   ],
+   [
+    "cloudchaser",
+    "base",
+    0
+   ],
+   [
+    "cloudchaser",
+    "top",
+    0
+   ],
+   [
+    "pine-marten",
+    "base",
+    0
+   ],
+   [
+    "pine-marten",
+    "top",
+    0
+   ],
+   [
+    "skyliner",
+    "base",
+    0
+   ],
+   [
+    "skyliner",
+    "top",
+    0
+   ],
+   [
+    "red-chair",
+    "base",
+    0
+   ],
+   [
+    "red-chair",
+    "top",
+    0
+   ],
+   [
+    "sunrise",
+    "base",
+    0
+   ],
+   [
+    "sunrise",
+    "top",
+    0
+   ],
+   [
+    "rainbow",
+    "base",
+    0
+   ],
+   [
+    "rainbow",
+    "top",
+    0
+   ]
+  ],
+  "labelOverlaps": [],
+  "overflow": 0,
+  "smallTargets": [],
+  "errors": [],
+  "worst": [
+   {
+    "t": "How 32.9% adds up",
+    "p10": 5.35,
+    "mean": 8.57,
+    "need": 4.5,
+    "fs": 18,
+    "dis": false
+   },
+   {
+    "t": "Five of nine lifts ran",
+    "p10": 5.55,
+    "mean": 8.6,
+    "need": 4.5,
+    "fs": 17,
+    "dis": false
+   },
+   {
+    "t": "Daily Lift Score",
+    "p10": 5.59,
+    "mean": 8.2,
+    "need": 4.5,
+    "fs": 17,
+    "dis": false
+   },
+   {
+    "t": "32.9",
+    "p10": 4.89,
+    "mean": 8.21,
+    "need": 3,
+    "fs": 66,
+    "dis": false
+   },
+   {
+    "t": "Tuesday, December 29",
+    "p10": 5.34,
+    "mean": 8.26,
+    "need": 3,
+    "fs": 26,
+    "dis": false
+   },
+   {
+    "t": "%",
+    "p10": 5.49,
+    "mean": 8.68,
+    "need": 3,
+    "fs": 33,
+    "dis": false
+   }
+  ],
+  "fails": [],
+  "texts": 39
+ },
+ "1920x1080": {
+  "image": "mountain-desktop-1920.avif",
+  "frame": [
+   0,
+   -82.23,
+   1920,
+   1280
+  ],
+  "maxEndpointError": 0.015,
+  "endpoints": [
+   [
+    "northwest",
+    "base",
+    0.01
+   ],
+   [
+    "northwest",
+    "top",
+    0.01
+   ],
+   [
+    "outback",
+    "base",
+    0.01
+   ],
+   [
+    "outback",
+    "top",
+    0.01
+   ],
+   [
+    "summit",
+    "base",
+    0.01
+   ],
+   [
+    "summit",
+    "top",
+    0.01
+   ],
+   [
+    "cloudchaser",
+    "base",
+    0.01
+   ],
+   [
+    "cloudchaser",
+    "top",
+    0.01
+   ],
+   [
+    "pine-marten",
+    "base",
+    0.01
+   ],
+   [
+    "pine-marten",
+    "top",
+    0.01
+   ],
+   [
+    "skyliner",
+    "base",
+    0.01
+   ],
+   [
+    "skyliner",
+    "top",
+    0.01
+   ],
+   [
+    "red-chair",
+    "base",
+    0.01
+   ],
+   [
+    "red-chair",
+    "top",
+    0.01
+   ],
+   [
+    "sunrise",
+    "base",
+    0.01
+   ],
+   [
+    "sunrise",
+    "top",
+    0.01
+   ],
+   [
+    "rainbow",
+    "base",
+    0.01
+   ],
+   [
+    "rainbow",
+    "top",
+    0.01
+   ]
+  ],
+  "labelOverlaps": [],
+  "overflow": 0,
+  "smallTargets": [],
+  "errors": [],
+  "worst": [
+   {
+    "t": "Sunrise",
+    "p10": 4.55,
+    "mean": 15.55,
+    "need": 4.5,
+    "fs": 15,
+    "dis": false
+   },
+   {
+    "t": "Pine Marten",
+    "p10": 5.36,
+    "mean": 16.39,
+    "need": 4.5,
+    "fs": 15,
+    "dis": false
+   },
+   {
+    "t": "Five of nine lifts ran",
+    "p10": 6.7,
+    "mean": 10.24,
+    "need": 4.5,
+    "fs": 17,
+    "dis": false
+   },
+   {
+    "t": "Daily Lift Score",
+    "p10": 7.03,
+    "mean": 10.07,
+    "need": 4.5,
+    "fs": 17,
+    "dis": false
+   },
+   {
+    "t": "How 32.9% adds up",
+    "p10": 7.11,
+    "mean": 9.98,
+    "need": 4.5,
+    "fs": 18,
+    "dis": false
+   },
+   {
+    "t": "Tuesday, December 29",
+    "p10": 6.42,
+    "mean": 9,
+    "need": 3,
+    "fs": 26,
+    "dis": false
+   }
+  ],
+  "fails": [],
+  "texts": 39
+ }
+}
