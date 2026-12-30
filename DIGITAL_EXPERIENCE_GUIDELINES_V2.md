@@ -4,9 +4,9 @@ The Lift Ledger website. Set by Alex on December 30, 2026.
 
 **The mountain is the website.** This replaces "The dashboard is the brand" for the website.
 
-Status: direction and rules only. No redesign work has started. The live site is unchanged. Work happens on the `redesign-v2` branch. Nothing deploys without Alex's go-ahead.
+Status: direction, rules and audit. Alex approved the direction and the freedoms in section 4 on December 30, 2026. No design work has started. The live site is unchanged. Work happens on the `redesign-v2` branch. Nothing deploys without Alex's go-ahead.
 
-Known conflicts between the documents and the code are in [WEBSITE_V2_DISCREPANCIES.md](WEBSITE_V2_DISCREPANCIES.md).
+Known conflicts between the documents and the code are in [WEBSITE_V2_DISCREPANCIES.md](WEBSITE_V2_DISCREPANCIES.md). The audit of the current site is in [WEBSITE_REDESIGN_AUDIT.md](WEBSITE_REDESIGN_AUDIT.md). How the current site works is in [CURRENT_PRODUCT_LOGIC.md](CURRENT_PRODUCT_LOGIC.md).
 
 ## 1. Who decides what
 
@@ -38,6 +38,10 @@ An immersive, interactive, beautifully crafted digital record of an entire ski s
 - The brand stays recognizable. The website experience is completely reimagined.
 - Quality bar: able to compete for Awwwards Site of the Day, Developer Award and, in the end, Site of the Year.
 - Mobile gets its own design. It is not the desktop page stacked in a column.
+- Interaction, design, type and visualization speak before paragraphs do.
+- Every interaction improves comprehension, usefulness, enjoyment or brand recognition. If it does none of these, leave it out.
+- Do not add complexity because it is possible.
+- It stays useful to an ordinary skier checking a phone.
 - Avoid generic decorative effects. Depth, light and movement belong to the mountain, the season or legibility.
 
 ## 3. What stays
@@ -54,8 +58,10 @@ An immersive, interactive, beautifully crafted digital record of an entire ski s
 | `alpine-gold` | #FFC85C | | `muted` | #666580 |
 | `pine-green` | #36B77E | | `border` | #E3E1EF |
 
-- New website-only semantic tokens are allowed for environmental depth, terrain, snow, interaction states, accessibility and motion. Add them beside the core tokens. Never redefine a core token.
-- Lato is the primary typeface for the first design exploration. Lato Black Italic stays. The outlined wordmark stays.
+- New website-only semantic tokens are allowed for environmental depth, terrain, snow, interaction states, accessibility and motion. Expected (#8E8CB0) and No Data (#C9C6DC) get named website tokens. Add them beside the core tokens. Never redefine a core token.
+- Green means open, for past days too. Violet stays a core brand color.
+- Lato is the primary typeface for the first design exploration. Investigate hosting the approved files ourselves, Black Italic included. Lato Black Italic stays. The outlined wordmark stays.
+- V2 uses the current approved master logos. Legacy files the share card needs stay where they are.
 - Logo artwork stays as drawn. The logo rules still apply: no stretching, recoloring, shadows, rotation or busy photos behind it. On an immersive page the logo needs a calm ground.
 - Approved Larry assets stay as drawn. Page scenery may use gradients and shadows. Larry stays flat.
 - The tagline: All the lifts. None of the spin.
@@ -69,7 +75,7 @@ An immersive, interactive, beautifully crafted digital record of an entire ski s
 - No joke in or on missing data, safety, errors or corrections.
 - Every line comes from the data or stays true as the data changes.
 - Copy already on the site is reference material. Rewrite, shorten, merge or remove it.
-- Metric names stay literal and match the calculation: Season Lift Score, Daily Lift Score, Days Open. A daily score of 37.4% never means "37.4% of lifts ran".
+- Metric names stay literal, match the calculation and keep their capitals: Season Lift Score, Daily Lift Score, Days Open. A daily score of 37.4% never means "37.4% of lifts ran".
 
 ### Accessibility and motion
 
@@ -102,15 +108,27 @@ These older presentation rules are not mandatory:
 
 Gradients and shadows are for environmental depth, atmospheric perspective, terrain rendering and legibility.
 
-### Older project rules that fall under this document's subjects
+### Approved freedoms
 
-Alex did not name these one by one. They are layout and interaction rules, so V2 may explore alternatives. The live site keeps them until Alex approves a new design. A V2 concept that drops one says so.
+Alex approved these on December 30, 2026. No further permission is needed to depart from the old layout in a design concept. The old layout is a historical reference.
 
-- One page
+V2 may completely rethink:
+
+- The one-page requirement
 - Exactly two numbers in the header
-- The bar chart as the only day picker
-- Group quotes between Day by day and Larry
-- The mountain as a still picture. The mountain itself stays, and becomes central
+- The bar chart as the only way to pick a day
+- The placement of Facebook group observations
+- The mountain as a still image
+- The navigation, information architecture and section order
+- The placement of individual statistics
+- The mobile layout
+- The component structure
+- The length and placement of copy
+- Whether Larry and Instagram get sections at all
+
+V2 may add pages, contextual panels, interactive maps, new date selectors and other visualizations where they improve the site.
+
+The live site keeps its layout until Alex approves a new design.
 
 ## 5. Scoring and data protection
 
@@ -163,37 +181,39 @@ Verified in the code on December 30, 2026, commit `c29d3e0`. This describes the 
 - A status holds until the next check or the scheduled close. The first check inside scheduled hours also covers up to 45 minutes before it. Time no check covers does not count as open and shows as No Data.
 - Four statuses: open, closed, on hold, expected. Only open counts as run.
 - Lifts rank by the average of their daily percents. The taller lift wins a tie.
+- A missed check can change a score, up or down. The recorded time can differ from what happened. [The details](CURRENT_PRODUCT_LOGIC.md#checks-gaps-and-what-a-score-can-miss).
 - Checks run every 15 minutes, 9 AM to 4 PM Pacific. The page shows a day from 5 PM Pacific.
 - Wind, temperature and snow are collected and saved. They are not shown and do not affect any score.
 
+### Being honest about the checks
+
+- Never say a missed check cannot affect a score.
+- The site says, briefly and in plain words, that it samples every 15 minutes, that the last status carries forward, that time with no data does not count as open, and that the record can differ from what happened.
+- Any view that shows a day moving through time must separate what was observed from what was carried forward.
+- Never imply live tracking.
+
 ### Publishing rules that stay
 
-- No hour figures for scheduled or open time on the page. Hours stay in the calculation.
+- No scheduled or open-hour totals on the page. Hours stay in the calculation.
 - No raw 15-minute check table. Link to Mt. Bachelor's official lift report.
-- No weather or snow category. Closed is closed.
-- Group quotes are exact, follow the selected day and carry no names. They never affect a score.
+- No weather categories, classifications or adjustments. Closed is closed. Weather is collected, and kept apart from lift performance.
+- If group quotes stay, they are exact, follow the selected day and carry no names. They never affect a score.
 - A lift line or timeline keeps the order and proportion of the day's statuses, whatever form it takes.
 
 ## 6. Proving the results did not change
 
-Run both before every review and before any merge.
-
-1. This must print nothing:
+Run this before every review and before any merge. It covers the fingerprint, the protected files, every historical result and the 5 PM gate.
 
 ```sh
 git fetch origin main
-git diff --stat origin/main...HEAD -- data scripts .github CNAME .nojekyll
+node tests/regression/check.mjs
 ```
 
-2. The scoring block fingerprint must match:
+What it does is in [CURRENT_PRODUCT_LOGIC.md](CURRENT_PRODUCT_LOGIC.md#regression-check).
 
-```sh
-node -e "const s=require('fs').readFileSync('app.js','utf8');console.log(require('crypto').createHash('sha256').update(s.slice(s.indexOf('const MIN_VERTICAL_FT'),s.indexOf('/* ---------- masthead numbers'))).digest('hex'))"
-```
+The scoring block fingerprint: `7f7abc4a060d341bcc03441861f14e4c4044436b5b60c89b7703dd4eee5f62d2`
 
-`7f7abc4a060d341bcc03441861f14e4c4044436b5b60c89b7703dd4eee5f62d2`
-
-If Alex approves a scoring change on `main`, merge it and update this fingerprint and the baseline.
+If Alex approves a scoring change on `main`, merge it, then update the fingerprint, the snapshot and the baseline together.
 
 Baseline through December 29, 2026: Season Lift Score 37.4%, 18 days open.
 

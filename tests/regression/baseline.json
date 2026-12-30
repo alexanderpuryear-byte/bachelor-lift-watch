@@ -1,0 +1,454 @@
+{
+ "snapshot": "c29d3e0e555cb063d2a1cb4715a350eb87474299",
+ "evaluatedAt": "2026-12-30T01:00:00Z",
+ "season": 37.428146926,
+ "daysOpen": 18,
+ "first": "2026-12-12",
+ "last": "2026-12-29",
+ "label": "2026-27 season",
+ "daily": [
+  {
+   "date": "2026-12-12",
+   "score": 21.166427318,
+   "ran": [
+    "pine-marten",
+    "skyliner"
+   ],
+   "notRan": [
+    "cloudchaser",
+    "northwest",
+    "outback",
+    "rainbow",
+    "red-chair",
+    "summit",
+    "sunrise"
+   ],
+   "sequences": "9332e766f362ba3f"
+  },
+  {
+   "date": "2026-12-13",
+   "score": 21.166427318,
+   "ran": [
+    "pine-marten",
+    "skyliner"
+   ],
+   "notRan": [
+    "cloudchaser",
+    "northwest",
+    "outback",
+    "rainbow",
+    "red-chair",
+    "summit",
+    "sunrise"
+   ],
+   "sequences": "9332e766f362ba3f"
+  },
+  {
+   "date": "2026-12-14",
+   "score": 14.731359274,
+   "ran": [
+    "pine-marten",
+    "skyliner"
+   ],
+   "notRan": [
+    "cloudchaser",
+    "northwest",
+    "outback",
+    "rainbow",
+    "red-chair",
+    "summit",
+    "sunrise"
+   ],
+   "sequences": "f140b01436724bfe"
+  },
+  {
+   "date": "2026-12-15",
+   "score": 18.859313656,
+   "ran": [
+    "pine-marten",
+    "red-chair",
+    "skyliner"
+   ],
+   "notRan": [
+    "cloudchaser",
+    "northwest",
+    "outback",
+    "rainbow",
+    "summit",
+    "sunrise"
+   ],
+   "sequences": "38a4e8b92f952db1"
+  },
+  {
+   "date": "2026-12-16",
+   "score": 20.662464763,
+   "ran": [
+    "pine-marten",
+    "skyliner"
+   ],
+   "notRan": [
+    "cloudchaser",
+    "northwest",
+    "outback",
+    "rainbow",
+    "red-chair",
+    "summit",
+    "sunrise"
+   ],
+   "sequences": "fcc9b41d5826a1dc"
+  },
+  {
+   "date": "2026-12-17",
+   "score": 26.889698116,
+   "ran": [
+    "pine-marten",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "cloudchaser",
+    "northwest",
+    "outback",
+    "rainbow",
+    "red-chair",
+    "summit"
+   ],
+   "sequences": "08ac7f52380ec0c0"
+  },
+  {
+   "date": "2026-12-18",
+   "score": 26.310961657,
+   "ran": [
+    "pine-marten",
+    "red-chair",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "cloudchaser",
+    "northwest",
+    "outback",
+    "rainbow",
+    "summit"
+   ],
+   "sequences": "ff9b02eec2a46a32"
+  },
+  {
+   "date": "2026-12-19",
+   "score": 34.63949486,
+   "ran": [
+    "pine-marten",
+    "rainbow",
+    "red-chair",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "cloudchaser",
+    "northwest",
+    "outback",
+    "summit"
+   ],
+   "sequences": "ad0b338ce25484f9"
+  },
+  {
+   "date": "2026-12-20",
+   "score": 38.514668673,
+   "ran": [
+    "pine-marten",
+    "rainbow",
+    "red-chair",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "cloudchaser",
+    "northwest",
+    "outback",
+    "summit"
+   ],
+   "sequences": "a3d6910f6b8e5dd9"
+  },
+  {
+   "date": "2026-12-21",
+   "score": 47.817014643,
+   "ran": [
+    "cloudchaser",
+    "outback",
+    "pine-marten",
+    "rainbow",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "northwest",
+    "red-chair",
+    "summit"
+   ],
+   "sequences": "7dd619a18dc55fe6"
+  },
+  {
+   "date": "2026-12-22",
+   "score": 55.969981431,
+   "ran": [
+    "cloudchaser",
+    "outback",
+    "pine-marten",
+    "rainbow",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "northwest",
+    "red-chair",
+    "summit"
+   ],
+   "sequences": "823ce0bb139d89e5"
+  },
+  {
+   "date": "2026-12-23",
+   "score": 55.969981431,
+   "ran": [
+    "cloudchaser",
+    "outback",
+    "pine-marten",
+    "rainbow",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "northwest",
+    "red-chair",
+    "summit"
+   ],
+   "sequences": "823ce0bb139d89e5"
+  },
+  {
+   "date": "2026-12-24",
+   "score": 21.570843788,
+   "ran": [
+    "cloudchaser",
+    "outback",
+    "rainbow",
+    "red-chair",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "northwest",
+    "pine-marten",
+    "summit"
+   ],
+   "sequences": "874e617679f4214a"
+  },
+  {
+   "date": "2026-12-25",
+   "score": 58.129886708,
+   "ran": [
+    "cloudchaser",
+    "outback",
+    "pine-marten",
+    "rainbow",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "northwest",
+    "red-chair",
+    "summit"
+   ],
+   "sequences": "cf9329a0e5fcc4a3"
+  },
+  {
+   "date": "2026-12-26",
+   "score": 48.899016653,
+   "ran": [
+    "cloudchaser",
+    "outback",
+    "pine-marten",
+    "rainbow",
+    "red-chair",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "northwest",
+    "summit"
+   ],
+   "sequences": "08c9c2a7918ef381"
+  },
+  {
+   "date": "2026-12-27",
+   "score": 67.368756981,
+   "ran": [
+    "cloudchaser",
+    "outback",
+    "pine-marten",
+    "rainbow",
+    "red-chair",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "northwest",
+    "summit"
+   ],
+   "sequences": "1903533e61168906"
+  },
+  {
+   "date": "2026-12-28",
+   "score": 62.122477411,
+   "ran": [
+    "cloudchaser",
+    "outback",
+    "pine-marten",
+    "rainbow",
+    "red-chair",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "northwest",
+    "summit"
+   ],
+   "sequences": "422d25baec5fc46e"
+  },
+  {
+   "date": "2026-12-29",
+   "score": 32.917869987,
+   "ran": [
+    "cloudchaser",
+    "rainbow",
+    "red-chair",
+    "skyliner",
+    "sunrise"
+   ],
+   "notRan": [
+    "northwest",
+    "outback",
+    "pine-marten",
+    "summit"
+   ],
+   "sequences": "954baef59d736a08"
+  }
+ ],
+ "lifts": [
+  {
+   "id": "skyliner",
+   "percent": 93.994708995,
+   "daysRan": 18,
+   "weight": 10.315940641,
+   "shares": {
+    "open": 0.93994709,
+    "hold": 0.043386243,
+    "expected": 0.016666667,
+    "closed": 0,
+    "none": 0
+   }
+  },
+  {
+   "id": "pine-marten",
+   "percent": 74.563492063,
+   "daysRan": 16,
+   "weight": 10.850486676,
+   "shares": {
+    "open": 0.745634921,
+    "hold": 0.237698413,
+    "expected": 0.008730159,
+    "closed": 0.007936508,
+    "none": 0
+   }
+  },
+  {
+   "id": "sunrise",
+   "percent": 69.100529101,
+   "daysRan": 13,
+   "weight": 6.446465614,
+   "shares": {
+    "open": 0.691005291,
+    "hold": 0.009920635,
+    "expected": 0.021296296,
+    "closed": 0.277777778,
+    "none": 0
+   }
+  },
+  {
+   "id": "rainbow",
+   "percent": 55.982905983,
+   "daysRan": 11,
+   "weight": 4.763044519,
+   "shares": {
+    "open": 0.55982906,
+    "hold": 0.038461538,
+    "expected": 0.012820513,
+    "closed": 0.388888889,
+    "none": 0
+   }
+  },
+  {
+   "id": "cloudchaser",
+   "percent": 43.162393162,
+   "daysRan": 9,
+   "weight": 11.552576991,
+   "shares": {
+    "open": 0.431623932,
+    "hold": 0.044871795,
+    "expected": 0.010683761,
+    "closed": 0.512820513,
+    "none": 0
+   }
+  },
+  {
+   "id": "red-chair",
+   "percent": 32.934472934,
+   "daysRan": 9,
+   "weight": 9.238870273,
+   "shares": {
+    "open": 0.329344729,
+    "hold": 0.08974359,
+    "expected": 0.008262108,
+    "closed": 0.572649573,
+    "none": 0
+   }
+  },
+  {
+   "id": "outback",
+   "percent": 31.623931624,
+   "daysRan": 8,
+   "weight": 14.201372267,
+   "shares": {
+    "open": 0.316239316,
+    "hold": 0.096153846,
+    "expected": 0.006410256,
+    "closed": 0.581196581,
+    "none": 0
+   }
+  },
+  {
+   "id": "northwest",
+   "percent": 0,
+   "daysRan": 0,
+   "weight": 18.868677198,
+   "shares": {
+    "open": 0,
+    "hold": 0,
+    "expected": 0,
+    "closed": 1,
+    "none": 0
+   }
+  },
+  {
+   "id": "summit",
+   "percent": 0,
+   "daysRan": 0,
+   "weight": 13.762565821,
+   "shares": {
+    "open": 0,
+    "hold": 0,
+    "expected": 0,
+    "closed": 1,
+    "none": 0
+   }
+  }
+ ]
+}

@@ -8,7 +8,8 @@ Read these first:
 
 1. [DIGITAL_EXPERIENCE_GUIDELINES_V2.md](DIGITAL_EXPERIENCE_GUIDELINES_V2.md). It governs the website and overrides the website rules in the Claude design system.
 2. [WEBSITE_V2_DISCREPANCIES.md](WEBSITE_V2_DISCREPANCIES.md). Older documents disagree with the code in known places.
-3. [README.md](README.md). How the current site works.
+3. [CURRENT_PRODUCT_LOGIC.md](CURRENT_PRODUCT_LOGIC.md). How scoring, publishing and the data connect. [README.md](README.md) has the rest.
+4. [WEBSITE_REDESIGN_AUDIT.md](WEBSITE_REDESIGN_AUDIT.md). What is wrong with the current site and what V2 should do about it.
 
 ## Who decides what
 
@@ -28,7 +29,8 @@ Read these first:
 - Found a scoring or data problem? Write it in the discrepancies file and tell Alex. Do not fix it.
 - Weather categories, wind thresholds, weather-adjusted efficiency and "other downtime" in older documents are not requirements.
 - Redesign work stays on `redesign-v2`. Do not merge to `main` or deploy without Alex's go-ahead.
-- Run the two checks in section 6 of the V2 guidelines before any review.
+- Run `node tests/regression/check.mjs` before any review. It must pass.
+- Never say a missed check cannot affect a score. It can.
 - The repository is public. Keep private details out of it.
 
 ## Writing
