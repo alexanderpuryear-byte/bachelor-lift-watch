@@ -6,13 +6,13 @@ Measured December 30, 2026. Every number below was measured on the demo page. No
 
 | Target | Phone | Desktop | Met |
 |---|---|---|---|
-| First load: phone 750 KB, desktop 1.1 MB | 412 KB | 484 KB | Yes |
+| First load: phone 750 KB, desktop 1.1 MB | 412 KB | 474 KB | Yes |
 | Fonts: 120 KB | 60 KB | 60 KB | Yes |
-| Largest Contentful Paint: 2.5 s | 1.84 s | 0.46 s | Yes |
+| Largest Contentful Paint: 2.5 s | 1.82 s | 0.46 s | Yes |
 
 These are the sharpest screens tested, 3x on the phone and 2x on the desktop.
 
-**The phone's largest paint is slower than before.** It went from 1.34 s to 1.84 s. The old number timed the snow strip, a small file, while the mountain was still missing. The mountain itself now arrives at 2.4 s. Before, it took 11.5 s.
+**The phone's largest paint is slower than before.** It went from 1.35 s to 1.82 s. The old number timed the snow strip, a small file, while the mountain was still missing. The mountain itself now arrives at 2.4 s. Before, it took 11.5 s.
 
 ## Test conditions
 
@@ -26,14 +26,14 @@ These are the sharpest screens tested, 3x on the phone and 2x on the desktop.
 
 | Page | Screen | First load | After scrolling | Fonts | Requests | Largest paint | Mountain loaded | Layout shift |
 |---|---|---|---|---|---|---|---|---|
-| Original C1 | phone 390x844 @3 | 2,180 KB | 2,180 KB | 1,096 KB | 21 | 1.34 s | 11.52 s | 0.002 |
-| Original C1 | phone 390x844 @2 | 2,180 KB | 2,180 KB | 1,096 KB | 21 | 1.37 s | 11.53 s | 0.002 |
-| Original C1 | desktop 1440x900 @1 | 2,333 KB | 2,333 KB | 1,096 KB | 21 | 0.49 s | 1.97 s | 0.001 |
-| Original C1 | desktop 1440x900 @2 | 2,333 KB | 2,333 KB | 1,096 KB | 21 | 0.48 s | 1.98 s | 0.001 |
-| Refined C1 | phone 390x844 @3 | 412 KB | 491 KB | 60 KB | 22 | 1.84 s | 2.45 s | 0 |
-| Refined C1 | phone 390x844 @2 | 313 KB | 392 KB | 60 KB | 20 | 1.70 s | 1.85 s | 0 |
-| Refined C1 | desktop 1440x900 @1 | 369 KB | 448 KB | 60 KB | 20 | 0.42 s | 0.38 s | 0 |
-| Refined C1 | desktop 1440x900 @2 | 484 KB | 563 KB | 60 KB | 22 | 0.46 s | 0.50 s | 0 |
+| Original C1 | phone 390x844 @3 | 2,180 KB | 2,180 KB | 1,096 KB | 21 | 1.35 s | 11.52 s | 0.002 |
+| Original C1 | phone 390x844 @2 | 2,180 KB | 2,180 KB | 1,096 KB | 21 | 1.34 s | 11.52 s | 0.002 |
+| Original C1 | desktop 1440x900 @1 | 2,333 KB | 2,333 KB | 1,096 KB | 21 | 0.49 s | 1.98 s | 0.001 |
+| Original C1 | desktop 1440x900 @2 | 2,333 KB | 2,333 KB | 1,096 KB | 21 | 0.49 s | 1.97 s | 0.001 |
+| Refined C1 | phone 390x844 @3 | 412 KB | 491 KB | 60 KB | 22 | 1.82 s | 2.44 s | 0 |
+| Refined C1 | phone 390x844 @2 | 313 KB | 392 KB | 60 KB | 20 | 1.68 s | 1.91 s | 0 |
+| Refined C1 | desktop 1440x900 @1 | 358 KB | 438 KB | 60 KB | 20 | 0.41 s | 0.37 s | 0 |
+| Refined C1 | desktop 1440x900 @2 | 474 KB | 553 KB | 60 KB | 22 | 0.46 s | 0.49 s | 0 |
 
 The original page also downloaded invented test data, about 6 KB. The demo does not. No file downloads twice.
 
@@ -59,13 +59,13 @@ The original page also downloaded invented test data, about 6 KB. The demo does 
 | Mountain | 616.2 KB | 228.7 KB |
 | Sky and ranges | 152.4 KB | 26.5 KB |
 | Snow foreground | 36.2 KB | 61.5 KB |
-| Larry on the first screen | 88.4 KB | 50.9 KB |
+| Larry on the first screen | 88.4 KB | 40.4 KB |
 | Larry in the deck chair | 105.1 KB | 31.6 KB |
 | Footer picture | 142.3 KB | 47.5 KB |
 | Logo | 44.9 KB | 13.6 KB |
 | Fonts, five files | 1096.4 KB | 59.7 KB |
 | Page, styles, scripts and data | 50.5 KB | 43.6 KB |
-| **Total** | **2,332 KB** | **564 KB** |
+| **Total** | **2,332 KB** | **553 KB** |
 
 These totals include the parts that load on scroll.
 
@@ -84,4 +84,4 @@ I compared the files with the masters at full pixels. Snow, runs, the ridge and 
 
 - GitHub Pages adds its own network time. These runs do not include it.
 - Heat, battery and real phone speed are untested.
-- These runs include Alex's phone Larry. A new desktop Larry will change the desktop line.
+- These runs include both of Alex's Larry drawings.

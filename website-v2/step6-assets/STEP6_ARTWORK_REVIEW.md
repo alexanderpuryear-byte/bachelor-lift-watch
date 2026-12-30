@@ -82,11 +82,29 @@ The file is 1127 x 1396 with real transparency. The only changes made to it: tri
 
 No difference blocks him from use at this size. Fix the pencil and the brow if he is redrawn.
 
-**Desktop.** The lettered drawing has not arrived. Desktop still shows the approved drawing as a stand-in. `tests/larry-candidates.js` will test it at 200, 210 and 220 px.
+## Alex's desktop Larry, a candidate
+
+Same file size and the same light cleanup. Nothing was redrawn, flipped or stretched. He stands at the right and looks up at the mountain. 200, 210 and 220 px are all clear of text and controls at 1440 x 900 and 1920 x 1080. I recommend 210 px. Tablets show him at about 180 px.
+
+**Against mascot guidelines v1.3**
+
+| Point | Finding |
+|---|---|
+| Body, hat, glasses, vest, bare feet, fur marks | Match. Nearly the approved pose, turned the other way. |
+| Pencil and clipboard | Both there. |
+| Colors | Match. Each is within a few steps of the brand value, too close to see. |
+| Hat mark and vest lettering | Both there. THE LIFT LEDGER is spelled right and reads the right way. |
+| Lettering side | On his other side of the zipper, compared with the approved drawing. The guide does not name a side. |
+| Expression | Close. The eyes are wider and look up. The smile is the same. |
+| Lettering size | Readable on sharp screens. On an ordinary screen at 210 px it breaks up. The guide says to drop lettering that cannot be read. |
+| Cream keyline on dark | Left off, as on the phone. |
+| File type | PNG only. The guide asks for an SVG master. |
+
+No difference blocks him. **The two drawings differ in one visible way:** desktop Larry holds a pencil and phone Larry does not.
 
 ## Weak points that remain
 
-- Desktop Larry faces us. He should face the mountain.
+- Phone Larry has no pencil. Desktop Larry does.
 - Up close, forest trees still look alike.
 - Locals have not checked the high phone angle. Geography is verified. Recognition is not.
 - Nothing was tested on a real phone, in sunlight, or at 320 px wide.

@@ -8,11 +8,11 @@
    "afterScrollKB": 2180,
    "fontsKB": 1096,
    "requests": 21,
-   "lcpMs": 1344,
+   "lcpMs": 1352,
    "lcpRuns": [
-    1340,
-    1344,
-    1380
+    1328,
+    1352,
+    1372
    ],
    "lcpElement": "fg-dusk-phone.webp",
    "cls": 0.002,
@@ -111,15 +111,15 @@
    "afterScrollKB": 2180,
    "fontsKB": 1096,
    "requests": 21,
-   "lcpMs": 1372,
+   "lcpMs": 1344,
    "lcpRuns": [
     1336,
-    1372,
-    1436
+    1344,
+    1368
    ],
    "lcpElement": "fg-dusk-phone.webp",
    "cls": 0.002,
-   "mountainLoadedMs": 11528,
+   "mountainLoadedMs": 11524,
    "files": [
     [
      "index.html",
@@ -134,16 +134,16 @@
      1.3
     ],
     [
-     "simulated.js",
-     5.5
+     "site.css",
+     6.1
     ],
     [
      "art.js",
      5.9
     ],
     [
-     "site.css",
-     6.1
+     "simulated.js",
+     5.5
     ],
     [
      "quotes.js",
@@ -214,15 +214,15 @@
    "afterScrollKB": 2333,
    "fontsKB": 1096,
    "requests": 21,
-   "lcpMs": 488,
+   "lcpMs": 492,
    "lcpRuns": [
-    476,
-    488,
+    456,
+    492,
     492
    ],
    "lcpElement": "fg-dusk-desktop.webp",
    "cls": 0.001,
-   "mountainLoadedMs": 1971,
+   "mountainLoadedMs": 1981,
    "files": [
     [
      "index.html",
@@ -237,12 +237,12 @@
      1.3
     ],
     [
-     "simulated.js",
-     5.5
-    ],
-    [
      "site.css",
      6.1
+    ],
+    [
+     "simulated.js",
+     5.5
     ],
     [
      "quotes.js",
@@ -317,15 +317,15 @@
    "afterScrollKB": 2333,
    "fontsKB": 1096,
    "requests": 21,
-   "lcpMs": 476,
+   "lcpMs": 488,
    "lcpRuns": [
-    472,
-    476,
-    488
+    484,
+    488,
+    492
    ],
    "lcpElement": "fg-dusk-desktop.webp",
    "cls": 0.001,
-   "mountainLoadedMs": 1976,
+   "mountainLoadedMs": 1972,
    "files": [
     [
      "index.html",
@@ -420,15 +420,15 @@
    "afterScrollKB": 491,
    "fontsKB": 60,
    "requests": 22,
-   "lcpMs": 1836,
+   "lcpMs": 1820,
    "lcpRuns": [
-    1804,
-    1836,
-    1864
+    1800,
+    1820,
+    1824
    ],
    "lcpElement": "snow-phone-1320.avif",
    "cls": 0,
-   "mountainLoadedMs": 2446,
+   "mountainLoadedMs": 2445,
    "files": [
     [
      "index.html",
@@ -451,7 +451,7 @@
      0
     ],
     [
-     "larry-shadow-phone.svg",
+     "larry-shadow.svg",
      0.6
     ],
     [
@@ -475,7 +475,7 @@
      21.9
     ],
     [
-     "larry-snow-front-phone.svg",
+     "larry-snow-front.svg",
      0.6
     ],
     [
@@ -527,15 +527,15 @@
    "afterScrollKB": 392,
    "fontsKB": 60,
    "requests": 20,
-   "lcpMs": 1696,
+   "lcpMs": 1676,
    "lcpRuns": [
-    1680,
-    1696,
-    1696
+    1656,
+    1676,
+    1676
    ],
    "lcpElement": "snow-phone-880.avif",
    "cls": 0,
-   "mountainLoadedMs": 1855,
+   "mountainLoadedMs": 1907,
    "files": [
     [
      "index.html",
@@ -562,7 +562,7 @@
      16
     ],
     [
-     "larry-shadow-phone.svg",
+     "larry-shadow.svg",
      0.6
     ],
     [
@@ -570,7 +570,7 @@
      17.2
     ],
     [
-     "larry-snow-front-phone.svg",
+     "larry-snow-front.svg",
      0.6
     ],
     [
@@ -586,12 +586,12 @@
      11.6
     ],
     [
-     "lato-900i.woff2",
-     12.5
-    ],
-    [
      "larry-phone-v1.avif",
      21.9
+    ],
+    [
+     "lato-900i.woff2",
+     12.5
     ],
     [
      "art.js",
@@ -622,19 +622,19 @@
   {
    "page": "step 6",
    "view": "desktop 1440x900 @1",
-   "firstLoadKB": 369,
-   "afterScrollKB": 448,
+   "firstLoadKB": 358,
+   "afterScrollKB": 438,
    "fontsKB": 60,
    "requests": 20,
-   "lcpMs": 424,
+   "lcpMs": 408,
    "lcpRuns": [
-    416,
-    424,
-    432
+    404,
+    408,
+    416
    ],
    "lcpElement": "snow-desktop-1920.avif",
    "cls": 0,
-   "mountainLoadedMs": 379,
+   "mountainLoadedMs": 368,
    "files": [
     [
      "index.html",
@@ -693,12 +693,12 @@
      3.2
     ],
     [
-     "core.js",
-     6.4
+     "larry-desktop-v1.avif",
+     39.2
     ],
     [
-     "larry-snow.avif",
-     49.7
+     "core.js",
+     6.4
     ],
     [
      "site.js",
@@ -721,19 +721,19 @@
   {
    "page": "step 6",
    "view": "desktop 1440x900 @2",
-   "firstLoadKB": 484,
-   "afterScrollKB": 563,
+   "firstLoadKB": 474,
+   "afterScrollKB": 553,
    "fontsKB": 60,
    "requests": 22,
-   "lcpMs": 464,
+   "lcpMs": 460,
    "lcpRuns": [
-    464,
-    464,
-    472
+    456,
+    460,
+    464
    ],
    "lcpElement": "snow-desktop-2880.avif",
    "cls": 0,
-   "mountainLoadedMs": 498,
+   "mountainLoadedMs": 489,
    "files": [
     [
      "index.html",
@@ -788,12 +788,12 @@
      61.5
     ],
     [
-     "art.js",
-     3.2
+     "larry-desktop-v1.avif",
+     39.2
     ],
     [
-     "larry-snow.avif",
-     49.7
+     "art.js",
+     3.2
     ],
     [
      "core.js",
