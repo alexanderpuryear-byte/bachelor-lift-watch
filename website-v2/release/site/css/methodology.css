@@ -1,0 +1,232 @@
+/* The methodology page. Same night, set for reading. */
+.doc {
+  font-size: 19px;
+  line-height: 1.6;
+}
+.doc .band {
+  height: 440px;
+  background:
+    linear-gradient(rgba(13, 10, 66, 0.55), rgba(13, 10, 66, 0.05) 40%, var(--night-1) 97%),
+    image-set(url(../art/flat-desktop-1440.avif) type("image/avif"), url(../art/flat-desktop-1440.webp) type("image/webp")) 50% 26% / cover var(--night-1);
+}
+.doc main {
+  max-width: 1180px;
+  margin: -150px auto 0;
+  padding: 0 var(--px) 40px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 720px);
+  gap: 0 72px;
+}
+.doc .intro {
+  grid-column: 1 / 3;
+  margin-bottom: 56px;
+}
+.doc h1 {
+  font-size: clamp(52px, 7.4vw, 104px);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  text-shadow: 0 0 30px rgba(11, 8, 56, 0.6);
+}
+.doc .intro p {
+  font-size: 24px;
+  line-height: 1.45;
+  max-width: 760px;
+  margin-top: 22px;
+}
+.toc {
+  align-self: start;
+  position: sticky;
+  top: 28px;
+  font-size: 16px;
+}
+.toc a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--violet-20);
+}
+.toc a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.doc section {
+  margin-bottom: 68px;
+  scroll-margin-top: 24px;
+}
+.doc section h2 {
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin-bottom: 16px;
+}
+.doc section h3 {
+  font-size: 21px;
+  font-weight: 900;
+  margin: 26px 0 4px;
+}
+.doc section p {
+  margin-bottom: 14px;
+}
+.doc a {
+  text-underline-offset: 4px;
+}
+.doc .copy {
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--violet-20);
+}
+.doc dl {
+  margin: 18px 0;
+}
+.doc dt + dd {
+  margin-bottom: 14px;
+}
+.doc dt {
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.doc dd {
+  margin-left: 28px;
+}
+.doc ul.plain li {
+  padding: 12px 0;
+  box-shadow: 0 1px rgba(255, 255, 255, 0.16);
+}
+.formula {
+  font-size: 21px;
+  font-weight: 700;
+  border-top: 2px solid #4fe0a0;
+  border-bottom: 2px solid #4fe0a0;
+  padding: 16px 0;
+  margin: 20px 0;
+  line-height: 1.45;
+}
+.doc table {
+  font-size: 18px;
+}
+#worth .b {
+  width: 40%;
+  padding-right: 8px;
+}
+#worth .b i {
+  display: block;
+  height: 7px;
+  background: #fff;
+}
+#two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 22px;
+}
+#two a {
+  text-decoration: none;
+  display: block;
+}
+#two .hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+#two strong {
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+#two svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#two text {
+  fill: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+#two .go {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 899px) {
+  .doc {
+    font-size: 17px;
+  }
+  .doc .band {
+    height: 300px;
+  }
+  .doc main {
+    display: block;
+    margin-top: -110px;
+  }
+  .doc .intro {
+    margin-bottom: 26px;
+  }
+  .doc .intro p {
+    font-size: 19px;
+    margin-top: 16px;
+  }
+  .toc {
+    position: static;
+    margin-bottom: 48px;
+    columns: 2;
+    column-gap: 20px;
+  }
+  .toc a {
+    min-height: 44px;
+    line-height: 1.2;
+    break-inside: avoid;
+  }
+  .doc section {
+    margin-bottom: 52px;
+  }
+  .doc section h2 {
+    font-size: 29px;
+  }
+  .formula {
+    font-size: 18px;
+  }
+  .doc table {
+    font-size: 15px;
+  }
+  .doc th,
+  .doc td {
+    padding-left: 8px;
+  }
+  .doc th:first-child {
+    padding-left: 0;
+  }
+  #worth .b {
+    width: 26%;
+  }
+  #two {
+    grid-template-columns: 1fr;
+  }
+}
+
+.doc .top,
+.doc .top nav {
+  flex-wrap: wrap;
+}
+@media (max-width: 899px) {
+  .doc th {
+    overflow-wrap: anywhere;
+  }
+}
+#two .hd {
+  flex-wrap: wrap;
+}

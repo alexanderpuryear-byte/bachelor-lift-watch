@@ -1,0 +1,19 @@
+The Lift Ledger V2. Release candidate, for review. Nothing here is live.
+
+ON YOUR COMPUTER, no setup
+  Open look/index.html for the website.
+  Open review-mode/index.html for the website with the yellow review bar.
+  Both carry the published data from the day this was packed.
+  "Make a picture" and "Copy link" can refuse to work from a folder. Use the server below for those.
+
+ON YOUR iPHONE
+  The private preview link is easiest.
+  Or, with Node installed on your computer and both on the same wifi:
+    1. Open a terminal in this folder.
+    2. Run: node start.mjs
+    3. Type one of the printed addresses into Safari on the phone.
+
+WHAT IS IN HERE
+  release/       the exact files that would go live, plus a copy of the data
+  look/          the same site, set up to open without a server
+  review-mode/   the same site, with simulated seasons and failure states

@@ -1,0 +1,70 @@
+/* REVIEW ONLY. The yellow bar. Never part of the release. */
+#rv {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #ffc85c;
+  color: #16115e;
+  padding: 6px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  align-items: center;
+  font:
+    700 15px "Ledger Sans",
+    Lato,
+    sans-serif;
+}
+#rv label {
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#rv select {
+  font: inherit;
+  min-height: 44px;
+  background: #fff;
+  color: inherit;
+  border: 2px solid #16115e;
+  border-radius: 5px;
+  padding: 0 8px;
+  max-width: 62vw;
+}
+#rv p {
+  flex: 1 1 200px;
+  margin: 0;
+}
+#rv input {
+  width: 20px;
+  height: 20px;
+}
+.simd body::after {
+  content: "Simulated";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 39;
+  background: #ffc85c;
+  color: #16115e;
+  font:
+    900 14px "Ledger Sans",
+    Lato,
+    sans-serif;
+  padding: 3px 9px;
+  pointer-events: none;
+}
+@media (max-width: 599px) {
+  #rv {
+    padding: 4px 10px;
+    font-size: 14px;
+  }
+  #rv p {
+    flex: 0 0 100%;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  #rv label + label {
+    display: none;
+  }
+}
