@@ -1,0 +1,13 @@
+phone 18 days fast scrubbing, 4 s: frame median 16.0 ms, 95% under 46.0, worst 64.0, late 31 of 194, long tasks 0, network requests 0
+phone tap to painted answer, worst of 8: 32 ms
+phone 18 days mountain to math and back, 4 times: frame median 16.0 ms, 95% under 19.0, worst 77.0, late 8 of 820, long tasks 0
+phone 18 days replay, 5 s: frame median 16.0 ms, 95% under 19.0, worst 24.0, late 0 of 312, long tasks 1 (worst 58 ms)
+phone 180 days one day change, script and layout: median 9.0 ms, worst 25.0
+phone 180 days fast scrubbing, 4 s: frame median 16.0 ms, 95% under 38.0, worst 56.0, late 15 of 213, long tasks 0, network requests 0
+desktop 18 days one day change, script and layout: median 3.0 ms, worst 7.0
+desktop 18 days fast scrubbing, 4 s: frame median 16.0 ms, 95% under 18.0, worst 23.0, late 0 of 248, long tasks 0, network requests 0
+desktop tap to painted answer, worst of 8: 13 ms
+desktop 18 days mountain to math and back, 4 times: frame median 16.0 ms, 95% under 17.0, worst 23.0, late 0 of 827, long tasks 0
+desktop 18 days replay, 5 s: frame median 16.0 ms, 95% under 17.0, worst 18.0, late 0 of 312, long tasks 0
+desktop 180 days one day change, script and layout: median 2.0 ms, worst 8.0
+desktop 180 days fast scrubbing, 4 s: frame median 16.0 ms, 95% under 18.0, worst 29.0, late 0 of 249, long tasks 0, network requests 0

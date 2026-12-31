@@ -1,0 +1,45 @@
+ok    home: language, title, one h1
+ok    home: headings never skip a level
+ok    home: header, nav, main, footer
+ok    home: every control has a name
+ok    home: every image has alt
+ok    home: no repeated ids
+ok    home: no control inside a control
+ok    methodology: language, title, one h1
+ok    methodology: headings never skip a level
+ok    methodology: header, nav, main, footer
+ok    methodology: every control has a name
+ok    methodology: every image has alt
+ok    methodology: no repeated ids
+ok    methodology: no control inside a control
+ok    Tab: the first stop is the skip link
+ok    Tab: every stop is on screen
+ok    Tab: every stop shows where it is
+       Skip to the lift > The Lift Ledger, > The Mountain > How It Works > Northwest Not op > Outback Did not  > Summit Not opene > Cloudchaser Open > Pine Marten Did  > Skyliner Open 96 > Red Chair Open 1 > Sunrise Open 96% > Rainbow Open 96% > 18 days open > How it works > Previous open da > Tuesday, Decembe > 32.9% Daily Lift > How 32.9% adds u > Replay the day > December Season  > Copy a link to t > Make a picture > Northwest Not op > Outback Did not  > Summit Not opene > Cloudchaser Open > Pine Marten Did  > Skyliner Open 96 > Red Chair Open 1 > Sunrise Open 96% > Rainbow Open 96% > Check the math > Larry wrote down > Skyliner 1,293 f > Pine Marten 1,36 > Sunrise 808 ft 6 > Rainbow 597 ft 5 > Cloudchaser 1,44 > Red Chair 1,158  > Outback 1,780 ft > Northwest 2,365  > Summit 1,725 ft  > See how they ave > Read the whole m > Follow Larry > How It Works > Mt. Bachelor’s o > Skip to the lift >
+ok    keys: reach the date
+ok    keys: the calendar opens and takes focus
+ok    keys: December 24 chosen
+ok    keys: focus is back on the date
+ok    keys: reach Replay
+ok    keys: focus is on Play
+ok    keys: reach the check list
+ok    keys: a check in the list moves the clock
+ok    keys: Escape leaves the replay
+ok    keys: a lift in the ranking
+ok    keys: the lift is followed
+ok    nine lifts in words for the day
+       Cloudchaser. Open 19% of the day. In order: on hold 12%, open 19%, on hold 69%. Follow this lift
+ok    nine lifts in words for the season
+ok    the timeline is a slider that says its day
+ok    the season chart has a sentence
+ok    contrast, desktop: 279 readings of text against 95% of the pixels behind them
+ok    contrast, phone: 244 readings of text against 95% of the pixels behind them
+ok    contrast, small phone: 267 readings of text against 95% of the pixels behind them
+ok    contrast, replay on a phone: 249 readings of text against 95% of the pixels behind them
+ok    contrast, score on desktop: 301 readings of text against 95% of the pixels behind them
+ok    contrast, methodology: 398 readings of text against 95% of the pixels behind them
+ok    home: 200% zoom has no sideways scroll
+ok    score: 200% zoom has no sideways scroll
+ok    replay: 200% zoom has no sideways scroll
+ok    methodology: 200% zoom has no sideways scroll
+42 of 42 accessibility checks passed

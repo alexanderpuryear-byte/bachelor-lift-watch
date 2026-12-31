@@ -1,0 +1,462 @@
+[
+ {
+  "set": "real",
+  "dev": "phone",
+  "first": {
+   "kb": 464,
+   "record": 30,
+   "requests": 56,
+   "lcp": 2036,
+   "cls": 0,
+   "mountain": 1381,
+   "score": 2019,
+   "blocking": 236
+  },
+  "again": {
+   "kb": 30,
+   "record": 30,
+   "requests": 21,
+   "lcp": 428,
+   "cls": 0,
+   "mountain": 221,
+   "score": 410,
+   "blocking": 163
+  },
+  "slowestTaps": [
+   [
+    64,
+    2,
+    "addt"
+   ],
+   [
+    56,
+    2,
+    {}
+   ],
+   [
+    56,
+    1,
+    {}
+   ],
+   [
+    56,
+    1,
+    "dn"
+   ]
+  ]
+ },
+ {
+  "set": "real",
+  "dev": "desktop",
+  "first": {
+   "kb": 525,
+   "record": 30,
+   "requests": 56,
+   "lcp": 484,
+   "cls": 0,
+   "mountain": 276,
+   "score": 424,
+   "blocking": 21
+  },
+  "again": {
+   "kb": 30,
+   "record": 30,
+   "requests": 21,
+   "lcp": 156,
+   "cls": 0,
+   "mountain": 54,
+   "score": 99,
+   "blocking": 0
+  },
+  "slowestTaps": [
+   [
+    80,
+    0,
+    "lines"
+   ],
+   [
+    56,
+    0,
+    "addt"
+   ],
+   [
+    48,
+    0,
+    "w"
+   ],
+   [
+    32,
+    0,
+    {}
+   ]
+  ]
+ },
+ {
+  "set": "sim60",
+  "dev": "phone",
+  "first": {
+   "kb": 462,
+   "record": 28,
+   "requests": 98,
+   "lcp": 2532,
+   "cls": 0,
+   "mountain": 1401,
+   "score": 2513,
+   "blocking": 380
+  },
+  "again": {
+   "kb": 28,
+   "record": 28,
+   "requests": 63,
+   "lcp": 464,
+   "cls": 0,
+   "mountain": 217,
+   "score": 441,
+   "blocking": 352
+  },
+  "slowestTaps": [
+   [
+    56,
+    2,
+    {}
+   ],
+   [
+    56,
+    2,
+    "addt"
+   ],
+   [
+    48,
+    2,
+    {}
+   ],
+   [
+    40,
+    1,
+    "dn"
+   ]
+  ]
+ },
+ {
+  "set": "sim60",
+  "dev": "desktop",
+  "first": {
+   "kb": 523,
+   "record": 28,
+   "requests": 98,
+   "lcp": 552,
+   "cls": 0,
+   "mountain": 282,
+   "score": 495,
+   "blocking": 37
+  },
+  "again": {
+   "kb": 28,
+   "record": 28,
+   "requests": 63,
+   "lcp": 168,
+   "cls": 0,
+   "mountain": 54,
+   "score": 111,
+   "blocking": 61
+  },
+  "slowestTaps": [
+   [
+    64,
+    0,
+    "lines"
+   ],
+   [
+    48,
+    0,
+    "addt"
+   ],
+   [
+    40,
+    0,
+    "w"
+   ],
+   [
+    32,
+    0,
+    {}
+   ]
+  ]
+ },
+ {
+  "set": "sim90",
+  "dev": "phone",
+  "first": {
+   "kb": 475,
+   "record": 41,
+   "requests": 128,
+   "lcp": 2852,
+   "cls": 0,
+   "mountain": 1393,
+   "score": 2832,
+   "blocking": 482
+  },
+  "again": {
+   "kb": 41,
+   "record": 41,
+   "requests": 93,
+   "lcp": 484,
+   "cls": 0,
+   "mountain": 215,
+   "score": 466,
+   "blocking": 483
+  },
+  "slowestTaps": [
+   [
+    64,
+    1,
+    "addt"
+   ],
+   [
+    56,
+    2,
+    {}
+   ],
+   [
+    56,
+    1,
+    "dn"
+   ],
+   [
+    40,
+    2,
+    {}
+   ]
+  ]
+ },
+ {
+  "set": "sim90",
+  "dev": "desktop",
+  "first": {
+   "kb": 536,
+   "record": 41,
+   "requests": 128,
+   "lcp": 608,
+   "cls": 0,
+   "mountain": 286,
+   "score": 554,
+   "blocking": 59
+  },
+  "again": {
+   "kb": 41,
+   "record": 41,
+   "requests": 93,
+   "lcp": 192,
+   "cls": 0,
+   "mountain": 60,
+   "score": 122,
+   "blocking": 51
+  },
+  "slowestTaps": [
+   [
+    88,
+    0,
+    "lines"
+   ],
+   [
+    56,
+    0,
+    "addt"
+   ],
+   [
+    40,
+    1,
+    {}
+   ],
+   [
+    40,
+    0,
+    "w"
+   ]
+  ]
+ },
+ {
+  "set": "sim120",
+  "dev": "phone",
+  "first": {
+   "kb": 488,
+   "record": 54,
+   "requests": 158,
+   "lcp": 3180,
+   "cls": 0,
+   "mountain": 1399,
+   "score": 3158,
+   "blocking": 572
+  },
+  "again": {
+   "kb": 54,
+   "record": 54,
+   "requests": 123,
+   "lcp": 512,
+   "cls": 0,
+   "mountain": 220,
+   "score": 493,
+   "blocking": 546
+  },
+  "slowestTaps": [
+   [
+    72,
+    2,
+    "addt"
+   ],
+   [
+    48,
+    2,
+    {}
+   ],
+   [
+    48,
+    1,
+    "w"
+   ],
+   [
+    40,
+    2,
+    {}
+   ]
+  ]
+ },
+ {
+  "set": "sim120",
+  "dev": "desktop",
+  "first": {
+   "kb": 549,
+   "record": 54,
+   "requests": 158,
+   "lcp": 764,
+   "cls": 0,
+   "mountain": 301,
+   "score": 703,
+   "blocking": 168
+  },
+  "again": {
+   "kb": 54,
+   "record": 54,
+   "requests": 123,
+   "lcp": 228,
+   "cls": 0,
+   "mountain": 60,
+   "score": 136,
+   "blocking": 92
+  },
+  "slowestTaps": [
+   [
+    96,
+    0,
+    "lines"
+   ],
+   [
+    56,
+    0,
+    "addt"
+   ],
+   [
+    48,
+    0,
+    "w"
+   ],
+   [
+    40,
+    1,
+    {}
+   ]
+  ]
+ },
+ {
+  "set": "sim180",
+  "dev": "phone",
+  "first": {
+   "kb": 515,
+   "record": 80,
+   "requests": 218,
+   "lcp": 3900,
+   "cls": 0,
+   "mountain": 1398,
+   "score": 3874,
+   "blocking": 851
+  },
+  "again": {
+   "kb": 80,
+   "record": 80,
+   "requests": 183,
+   "lcp": 596,
+   "cls": 0,
+   "mountain": 253,
+   "score": 569,
+   "blocking": 737
+  },
+  "slowestTaps": [
+   [
+    72,
+    0,
+    "addt"
+   ],
+   [
+    64,
+    1,
+    "dn"
+   ],
+   [
+    48,
+    2,
+    {}
+   ],
+   [
+    40,
+    1,
+    {}
+   ]
+  ]
+ },
+ {
+  "set": "sim180",
+  "dev": "desktop",
+  "first": {
+   "kb": 575,
+   "record": 80,
+   "requests": 218,
+   "lcp": 812,
+   "cls": 0,
+   "mountain": 280,
+   "score": 753,
+   "blocking": 146
+  },
+  "again": {
+   "kb": 80,
+   "record": 80,
+   "requests": 183,
+   "lcp": 248,
+   "cls": 0,
+   "mountain": 67,
+   "score": 149,
+   "blocking": 175
+  },
+  "slowestTaps": [
+   [
+    96,
+    0,
+    "lines"
+   ],
+   [
+    64,
+    0,
+    "addt"
+   ],
+   [
+    48,
+    0,
+    "w"
+   ],
+   [
+    40,
+    0,
+    {}
+   ]
+  ]
+ }
+]

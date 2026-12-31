@@ -1,0 +1,186 @@
+[
+ {
+  "set": "sim60",
+  "dev": "phone",
+  "first": {
+   "kb": 476,
+   "record": 32,
+   "requests": 101,
+   "lcp": 2004,
+   "cls": 0,
+   "mountain": 1453,
+   "score": 1608,
+   "blocking": 329
+  },
+  "again": {
+   "kb": 32,
+   "record": 28,
+   "requests": 64,
+   "lcp": 592,
+   "cls": 0,
+   "mountain": 390,
+   "score": 567,
+   "blocking": 330
+  },
+  "slowestTaps": [
+   [
+    64,
+    3,
+    {}
+   ],
+   [
+    64,
+    1,
+    "dk"
+   ],
+   [
+    56,
+    2,
+    "addt"
+   ],
+   [
+    40,
+    2,
+    {}
+   ]
+  ]
+ },
+ {
+  "set": "sim120",
+  "dev": "phone",
+  "first": {
+   "kb": 505,
+   "record": 61,
+   "requests": 161,
+   "lcp": 2020,
+   "cls": 0,
+   "mountain": 1471,
+   "score": 1646,
+   "blocking": 445
+  },
+  "again": {
+   "kb": 58,
+   "record": 54,
+   "requests": 124,
+   "lcp": 624,
+   "cls": 0,
+   "mountain": 375,
+   "score": 598,
+   "blocking": 471
+  },
+  "slowestTaps": [
+   [
+    64,
+    1,
+    "addt"
+   ],
+   [
+    64,
+    2,
+    "dk"
+   ],
+   [
+    56,
+    2,
+    {}
+   ],
+   [
+    40,
+    2,
+    {}
+   ]
+  ]
+ },
+ {
+  "set": "sim180",
+  "dev": "phone",
+  "first": {
+   "kb": 534,
+   "record": 90,
+   "requests": 221,
+   "lcp": 1976,
+   "cls": 0,
+   "mountain": 1470,
+   "score": 1729,
+   "blocking": 647
+  },
+  "again": {
+   "kb": 85,
+   "record": 80,
+   "requests": 184,
+   "lcp": 672,
+   "cls": 0,
+   "mountain": 390,
+   "score": 647,
+   "blocking": 665
+  },
+  "slowestTaps": [
+   [
+    64,
+    1,
+    "addt"
+   ],
+   [
+    56,
+    1,
+    "dk"
+   ],
+   [
+    48,
+    2,
+    {}
+   ],
+   [
+    40,
+    1,
+    {}
+   ]
+  ]
+ },
+ {
+  "set": "sim90",
+  "dev": "phone",
+  "first": {
+   "kb": 491,
+   "record": 46,
+   "requests": 131,
+   "lcp": 2000,
+   "cls": 0,
+   "mountain": 1472,
+   "score": 1651,
+   "blocking": 395
+  },
+  "again": {
+   "kb": 45,
+   "record": 41,
+   "requests": 94,
+   "lcp": 616,
+   "cls": 0,
+   "mountain": 386,
+   "score": 591,
+   "blocking": 427
+  },
+  "slowestTaps": [
+   [
+    80,
+    1,
+    "addt"
+   ],
+   [
+    56,
+    2,
+    {}
+   ],
+   [
+    56,
+    1,
+    "dk"
+   ],
+   [
+    48,
+    1,
+    {}
+   ]
+  ]
+ }
+]

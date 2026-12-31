@@ -1,0 +1,21 @@
+ok    Chrome 1363x936 mountain: the picture never scrolls inside its frame
+ok    Chrome 1363x936 score: the picture never scrolls inside its frame
+ok    Chrome 1363x936 replay: the picture never scrolls inside its frame
+ok    Chrome 1363x936 one lift: the picture never scrolls inside its frame
+ok    Chrome 1363x936: after views, history and turning the screen, position zero is the first picture
+ok    Chrome 1440x900 mountain: the picture never scrolls inside its frame
+ok    Chrome 1440x900 score: the picture never scrolls inside its frame
+ok    Chrome 1440x900 replay: the picture never scrolls inside its frame
+ok    Chrome 1440x900 one lift: the picture never scrolls inside its frame
+ok    Chrome 1440x900: after views, history and turning the screen, position zero is the first picture
+ok    Chrome 1024x768 mountain: the picture never scrolls inside its frame
+ok    Chrome 1024x768 score: the picture never scrolls inside its frame
+ok    Chrome 1024x768 replay: the picture never scrolls inside its frame
+ok    Chrome 1024x768 one lift: the picture never scrolls inside its frame
+ok    Chrome 1024x768: after views, history and turning the screen, position zero is the first picture
+ok    Chrome 390x844 mountain: the picture never scrolls inside its frame
+ok    Chrome 390x844 score: the picture never scrolls inside its frame
+ok    Chrome 390x844 replay: the picture never scrolls inside its frame
+ok    Chrome 390x844 one lift: the picture never scrolls inside its frame
+ok    Chrome 390x844: after views, history and turning the screen, position zero is the first picture
+20 of 20 viewport checks passed

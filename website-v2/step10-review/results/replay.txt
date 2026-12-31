@@ -1,0 +1,34 @@
+ok    Dec 24, 11:00 AM: seven on hold on the mountain
+ok    Dec 24, 11:00 AM: slider words match the mountain
+ok    Dec 24, 11:00 AM: the announcement matches the mountain
+ok    back to 9:15 AM: the announcement matches the mountain
+ok    back to 9:15 AM: slider words match
+ok    leaving replay cancels its waiting announcement
+ok    nothing from the replay is left in the live region
+ok    switching days drops the old day’s words
+ok    and the new day’s replay agrees with itself
+ok    scrub to 10:00 AM: all parts agree
+ok    scrub to 11:40 AM: all parts agree
+ok    scrub to 1:50 PM: all parts agree
+ok    scrub to 9:20 AM: all parts agree
+ok    scrub to 3:05 PM: all parts agree
+ok    scrub to 10:50 AM: all parts agree
+ok    scrub to 10:15 AM: all parts agree
+ok    scrub to 12:00 PM: all parts agree
+ok    scrubbing: at most one announcement after it stops
+ok    key ArrowRight: all parts agree
+ok    key ArrowRight: all parts agree
+ok    key ArrowLeft: all parts agree
+ok    key ArrowLeft: all parts agree
+ok    key ArrowLeft: all parts agree
+ok    key Home: all parts agree
+ok    key ArrowRight: all parts agree
+ok    key End: all parts agree
+ok    key ArrowLeft: all parts agree
+ok    restart: 9:00 AM and all parts agree
+ok    playing: every one of 40 frames read agrees
+ok    pause holds, and what is spoken is what is shown
+ok    exit and reopen: starts whole at the first check
+ok    the day’s score never moves
+ok    14 days, 858 readings forward and back, 7490 statuses against the raw files
+33 of 33 replay checks passed

@@ -1,0 +1,29 @@
+MiniBrowser 2.52.6
+window 1440x947
+ok    loads with the published numbers
+ok    pictures load
+ok    fonts load
+ok    drag the chair
+ok    chair lands on the day
+ok    arrow key
+ok    mountain becomes the math
+ok    and back
+ok    browser back
+ok    browser forward
+ok    follow a lift from the list
+ok    replay link waits
+ok    replay plays
+ok    season levelled
+ok    calendar
+ok    unpublished link
+ok    180 days in a narrow window
+ok    methodology page
+ok    the picture is drawn
+       old | 37.4% | The newest files didn’t load. This is the ledger as of December 29.
+Try again
+
+ok    one day missing: never a partial total
+ok    the mountain stays put in its frame
+ok    replay at 11:00 AM says 11:00 AM
+ok    and back at 9:15 AM says 9:15 AM
+23 of 23 passed in webkit

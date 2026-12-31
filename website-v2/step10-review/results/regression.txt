@@ -1,0 +1,28 @@
+ok    extraction markers appear once each, in order
+ok    scoring block fingerprint
+ok    baseline belongs to this snapshot and time
+ok    Season Lift Score
+ok    Days Open and season range
+ok    every Daily Lift Score
+ok    lifts that ran and did not, every day
+ok    status sequences, every lift, every day
+ok    lift percents
+ok    lift ranking
+ok    lift weights
+ok    days each lift ran
+ok    season share of each status
+ok    4:59 PM hides the day
+ok    4:59 PM leaves earlier days alone
+ok    5:00 PM shows the day
+ok    the next afternoon changes nothing
+ok    a first check at 9:45 covers back to 9:00
+ok    a first check at 9:50 leaves 5 minutes uncovered
+ok    uncovered time lowers the lift percent
+ok    a check before opening does not count
+ok    a missed check carries the last status forward
+ok    hold and expected are not open
+ok    Chipmunk Carpet alone does not open a day
+ok    the gate follows daylight time
+ok    protected files match main
+
+All checks passed.

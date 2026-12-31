@@ -1,0 +1,27 @@
+ok    real: 18 days, every observation true from that day and earlier ones only
+ok    real: most kinds are rare. {"first":4,"high":4,"move":1,"twin":1} on 18 days
+ok    real: hindsight never changes what a day said
+ok    real: the season sentence counts right
+ok    real: three measures, each its own number
+ok    sim180: 180 days, every observation true from that day and earlier ones only
+ok    sim180: most kinds are rare. {"first":5,"move":3,"every":13,"twin":14,"high":8,"mile":3,"all":1} on 180 days
+ok    sim180: hindsight never changes what a day said
+ok    sim180: the season sentence counts right
+ok    sim180: three measures, each its own number
+ok    day1: 1 days, every observation true from that day and earlier ones only
+ok    day1: most kinds are rare. {} on 1 days
+ok    day1: hindsight never changes what a day said
+ok    day1: the season sentence counts right
+ok    day1: three measures, each its own number
+ok    306 pairs of days: no claim about time open or sameness that the record doesn't carry
+       Same number of lifts. Two very different days. Five lifts ran on both days. Each was open longer on December 25.
+ok    the other day is a solid mark, the season average is the dashed one
+ok    stop comparing leaves the day where it was
+ok    and back to the same day on the mountain
+ok    1440px: 391 frames of the change, words, units and numbers always the same step, total never a made up one
+ok    390px: 407 frames of the change, words, units and numbers always the same step, total never a made up one
+ok    a loud day opens nine more, not forty one
+ok    and every one of the 41 is reachable
+ok    the observation steps aside during a drag and returns after it
+ok    numbers under the lines never touch, nine sizes, three steps
+25 of 25 story checks passed

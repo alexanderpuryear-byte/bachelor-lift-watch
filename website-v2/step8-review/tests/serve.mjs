@@ -8,7 +8,8 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.resolve(HERE, '../../..'),
-  RELEASE = path.join(REPO, 'website-v2/release'),
+  /* RELEASE_DIR points the same tests at another checkout, such as the post-launch refinement branch */
+  RELEASE = path.resolve(process.env.RELEASE_DIR || path.join(REPO, 'website-v2/release')),
   REVIEW = path.join(REPO, 'website-v2/step8-review');
 const T = {
   html: 'text/html; charset=utf-8',

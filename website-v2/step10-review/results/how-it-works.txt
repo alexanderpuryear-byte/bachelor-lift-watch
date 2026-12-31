@@ -1,0 +1,22 @@
+ok    weight table: nine lifts, height and share, from production
+ok    weight table: total
+ok    rounding note matches the column (100.1%)
+ok    worked example: 18 days, 27 numbers and a total each
+ok    every daily score listed
+ok    sum, days and result
+ok    try it: a full Northwest day is its whole share
+ok    try it: closed all day is nothing
+ok    the picked day is in the address
+ok    link back to that day on the mountain
+ok    it opens the mountain on that day, adding up
+ok    How It Works is marked as the page you are on
+ok    The Mountain leads back to the day you left
+ok    no script errors
+ok    a shared day opens on that day
+ok    a day that is not published falls back to the newest
+ok    pre5: honest
+ok    day1: honest
+ok    preseason: honest
+ok    lostday: honest
+ok    down: honest
+21 of 21 How It Works checks passed

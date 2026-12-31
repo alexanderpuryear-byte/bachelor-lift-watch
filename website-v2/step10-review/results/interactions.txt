@@ -1,0 +1,74 @@
+ok    drag: chair stays under the hand
+ok    drag: score, date and section always agree
+ok    drag: season score never moves
+ok    drag: no history entries on the way
+ok    drag: slight tilt, never more than 9 degrees
+ok    drag: cable meets the grip
+ok    release: one history entry, link shows the day
+ok    release: chair exactly over the day
+ok    release: nothing keeps moving
+ok    release: instruction gone
+ok    return visit: no instruction
+ok    reload keeps the day
+ok    back returns to the latest day
+ok    forward returns to the day
+ok    settling never passes the day
+ok    hover shows date and score
+ok    click picks that day at once
+ok    next day
+ok    latest
+ok    arrow keys move one day each
+ok    a run of arrow keys is one history entry
+ok    home
+ok    end
+ok    calendar opens on the chosen day
+ok    calendar picks by keyboard
+ok    escape closes it, focus returns
+ok    unpublished days are not buttons
+ok    score: lines stand within about a second
+ok    score: finished in about two seconds
+ok    score: link and lift kept
+ok    return: same day, same lift, back on the mountain
+ok    15 rapid clicks end in a whole state
+ok    lines land exactly where they started
+ok    date change in mid-flight: numbers agree
+ok    and it finishes
+ok    resize in mid-flight lands
+ok    left for another tab in mid-flight, whole on return
+ok    step 1
+ok    step 2
+ok    step 3
+ok    compare: dashes appear
+ok    follow: tap a name
+ok    follow: chart says what it shows
+ok    follow: lift kept while riding
+ok    copy link: exact address
+ok    copied link restores day and lift
+ok    one step back to all nine
+ok    back follows the lift again
+ok    link #northwest-score
+ok    link #2026-12-24-replay
+ok    link #season
+ok    link #2026-12-25-replay
+ok    replay: never starts itself
+ok    replay: still waiting
+ok    replay: plays in proportion
+ok    replay: pause holds
+ok    replay: arrow keys go check to check
+ok    replay: restart
+ok    replay: 12 to 20 seconds
+ok    replay: score never changed
+ok    replay: exit keeps the day
+ok    no-change day: says so, no button to press
+ok    touch: drag the chair
+ok    touch: an upward swipe on the chart scrolls the page
+ok    touch: and leaves the day alone
+ok    touch: tap a day
+ok    turned sideways: same day, whole page
+ok    180 days: any December day in three taps
+ok    180 days: holding at the edge rides on into later months
+ok    180 days: the overview jumps
+ok    reduced motion: the math is there at once
+ok    reduced motion: chair is there at once, no swing
+ok    screen reader: one announcement after a long drag
+73 of 73 interaction checks passed

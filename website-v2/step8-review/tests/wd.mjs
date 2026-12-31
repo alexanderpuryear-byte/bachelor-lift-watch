@@ -217,6 +217,27 @@ try {
   );
   ok('one day missing: never a partial total', await js(() => LL.src.state === 'old' || LL.season === null));
   S.set('real');
+  /* step 10: the mountain can't be scrolled inside its frame, and the replay says what it shows */
+  if (E.RELEASE_DIR) {
+    await go(U + '/#2026-12-24-replay');
+    const f = await js(async function () {
+      const sc = document.querySelector('.scene');
+      sc.scrollTop = 400;
+      document.querySelector('#fg').scrollIntoView({ block: 'end' });
+      await new Promise((r) => setTimeout(r, 300));
+      const top = sc.scrollTop;
+      scrollTo(0, 0);
+      document.querySelector('[data-at="660"]').click();
+      await new Promise((r) => setTimeout(r, 1200));
+      const a = document.querySelector('#say').textContent;
+      document.querySelector('[data-at="555"]').click();
+      await new Promise((r) => setTimeout(r, 1200));
+      return { top, a, b: document.querySelector('#say').textContent, now: LL.now.words };
+    });
+    ok('the mountain stays put in its frame', f.top === 0, f);
+    ok('replay at 11:00 AM says 11:00 AM', /11:00 AM.*On hold: .*Outback.*Skyliner.*Sunrise/i.test(f.a), f);
+    ok('and back at 9:15 AM says 9:15 AM', /9:15 AM/.test(f.b) && !/11:00/.test(f.b) && f.b.includes(f.now), f);
+  }
   console.log(`${n - bad} of ${n} passed in ${which}`);
 } catch (e) {
   bad++;

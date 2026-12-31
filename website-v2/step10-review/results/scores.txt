@@ -1,0 +1,12 @@
+December 30: 64.8535% with every check, 64.8535% if checks had stopped at 3:30. Scheduled minutes {"cloudchaser":390,"northwest":390,"outback":390,"pine-marten":420,"rainbow":390,"red-chair":390,"skyliner":420,"summit":360,"sunrise":420} open minutes {"cloudchaser":375,"northwest":0,"outback":375,"pine-marten":405,"rainbow":375,"red-chair":375,"skyliner":405,"summit":0,"sunrise":405}
+ok    Scoring block: 6 of 6
+ok    December 29 snapshot: 5608 of 5608
+ok    Known values: 6 of 6
+ok    Newest production data: 5942 of 5942
+ok    Simulated 180 days: 52142 of 52142
+ok    4 PM checks: 15 of 15
+ok    5 PM rule: 14 of 14
+ok    Season line: 3 of 3
+ok    Methodology page: 2 of 2
+Newest data: through 2026-12-30, season 38.8716%, 19 days open, 2026-12-30 64.8535% with 7 lifts
+63738 of 63738 comparisons match

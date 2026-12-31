@@ -1,0 +1,27 @@
+ok    19 published open days
+ok    season 38.9%
+ok    December 30 is 64.9%, seven lifts
+ok    each day equals the sum of its lifts
+ok    phone and desktop agree
+ok    no score is typed into the code
+2026-12-12 21.2% 2
+2026-12-13 21.2% 2
+2026-12-14 14.7% 2
+2026-12-15 18.9% 3
+2026-12-16 20.7% 2
+2026-12-17 26.9% 3
+2026-12-18 26.3% 4
+2026-12-19 34.6% 5
+2026-12-20 38.5% 5
+2026-12-21 47.8% 6
+2026-12-22 56.0% 6
+2026-12-23 56.0% 6
+2026-12-24 21.6% 6
+2026-12-25 58.1% 6
+2026-12-26 48.9% 7
+2026-12-27 67.4% 7
+2026-12-28 62.1% 7
+2026-12-29 32.9% 5
+2026-12-30 64.9% 7
+scripts/season.mjs: {"eff":38.87158711608839,"openDays":19,"first":"2026-12-12","last":"2026-12-30","label":"2026-27 season"}
+6 of 6 December 30 checks passed

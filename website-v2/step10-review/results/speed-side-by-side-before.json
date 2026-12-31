@@ -1,0 +1,48 @@
+[
+ {
+  "set": "real",
+  "dev": "phone",
+  "first": {
+   "kb": 464,
+   "record": 30,
+   "requests": 56,
+   "lcp": 2060,
+   "cls": 0,
+   "mountain": 1405,
+   "score": 2032,
+   "blocking": 254
+  },
+  "again": {
+   "kb": 30,
+   "record": 30,
+   "requests": 21,
+   "lcp": 444,
+   "cls": 0,
+   "mountain": 238,
+   "score": 420,
+   "blocking": 178
+  },
+  "slowestTaps": [
+   [
+    64,
+    2,
+    {}
+   ],
+   [
+    64,
+    2,
+    "addt"
+   ],
+   [
+    56,
+    1,
+    "dn"
+   ],
+   [
+    48,
+    2,
+    {}
+   ]
+  ]
+ }
+]

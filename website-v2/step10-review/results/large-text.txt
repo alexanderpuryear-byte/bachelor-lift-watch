@@ -1,0 +1,17 @@
+ok    phone: no sideways scroll
+ok    phone: no words on words or cut off
+ok    phone replay: no sideways scroll
+ok    phone replay: no words on words or cut off
+ok    phone score: no sideways scroll
+ok    phone score: no words on words or cut off
+ok    phone methodology: no sideways scroll
+ok    phone methodology: no words on words or cut off
+ok    desktop: no sideways scroll
+ok    desktop: no words on words or cut off
+ok    desktop replay: no sideways scroll
+ok    desktop replay: no words on words or cut off
+ok    desktop score: no sideways scroll
+ok    desktop score: no words on words or cut off
+ok    desktop methodology: no sideways scroll
+ok    desktop methodology: no words on words or cut off
+16 of 16 large text checks passed

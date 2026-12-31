@@ -1,0 +1,13 @@
+ok    nothing asked of Elfsight on the mountain
+ok    nor while reading the day
+ok    asked once when the section is near, and shown
+ok    no layout shift from it
+ok    never asked twice
+ok    blocked by the browser: a sentence and a link to the profile
+ok    never answers: a sentence and a link to the profile
+ok    loads but draws nothing: a sentence and a link to the profile
+ok    offline: the link, and nothing asked
+ok    back online: the feed arrives by itself
+ok    phone: nothing asked on the mountain
+ok    phone: shown, no sideways scroll
+12 of 12 Instagram checks passed

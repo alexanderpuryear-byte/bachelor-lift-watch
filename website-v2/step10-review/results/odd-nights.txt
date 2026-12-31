@@ -1,0 +1,91 @@
+ok    4:59 PM: the newest day shown is yesterday
+ok    4:59 PM: says when today goes in
+ok    4:59 PM: today’s file is not even asked for
+ok    4:59 PM: no script errors
+ok    4:59 PM: a link to today shows yesterday and says why
+ok    4:59 PM: and the address is corrected
+ok    unpublished link: no script errors
+ok    watching at 4:59:40
+ok    5 PM: the new day arrives without a reload
+ok    5 PM: the season score moves with it
+ok    5 PM: no script errors
+ok    5 PM while reading December 22: stays on December 22
+ok    and offers the new entry
+ok    taking the offer goes there
+ok    5 PM, old day: no script errors
+ok    5 PM during a replay: the replay is not interrupted
+ok    and the new day is in once it closes
+ok    5 PM, replay: no script errors
+ok    the five-minute look asks for the two lists and the newest day only
+ok    five minutes: no script errors
+ok    lostday: no season total
+ok    lostday: says one day is missing
+ok    lostday: the days that arrived still work
+ok    lostday: another day opens
+ok    lostday: the ranking gives no season percents
+ok    lostday: trying again brings the total back
+ok    lostday: and keeps the chosen day
+ok    lostday: no script errors
+ok    badfile: no season total
+ok    badfile: says one day is missing
+ok    badfile: the days that arrived still work
+ok    badfile: another day opens
+ok    badfile: the ranking gives no season percents
+ok    badfile: trying again brings the total back
+ok    badfile: and keeps the chosen day
+ok    badfile: no script errors
+ok    nothing loads: a plain message, no numbers
+ok    nothing loads: trying again works
+ok    nothing loads: no script errors
+ok    return visit, files down: last whole ledger with a date
+ok    return visit: no script errors
+ok    return visit, one day down: last whole ledger, not a partial total
+ok    return visit 2: no script errors
+ok    return visit, new night fails to load: yesterday’s ledger, dated
+ok    return visit 3: no script errors
+      (clock set back, saved record) 2026-12-29
+ok    clock set back: no script errors
+ok    before the season: no number, and it says what will start it
+ok    before the season: nothing pretends to be a chart
+ok    preseason: no script errors
+ok    opening day: "1 day open"
+ok    opening day: season equals the day
+ok    opening day: no word "average of 1 days"
+ok    opening day: no script errors
+ok    July: says the last entry, not the next update
+ok    July: no script errors
+ok    a day with nothing open: days open does not change
+ok    and it says so
+ok    closed day: no script errors
+ok    missing checks: the lift says no data, not closed
+ok    gaps: no script errors
+ok    no comments file: the section is just not there
+ok    no comments: no script errors
+ok    slow data: the mountain is up and no number is guessed
+ok    slow data: then it arrives
+ok    bad link #2026-13-45
+ok    bad link #2026-13-45: no script errors
+ok    bad link #2099-01-01
+ok    bad link #2099-01-01: no script errors
+ok    bad link #2026-12-13x
+ok    bad link #2026-12-13x: no script errors
+ok    bad link #nonsense
+ok    bad link #nonsense: no script errors
+ok    bad link #%E0%A4%A
+ok    bad link #%E0%A4%A: no script errors
+ok    bad link #<img src=x onerror=alert(1)>
+ok    bad link #<img src=x onerror=alert(1)>: no script errors
+ok    bad link #2026-12-22-nolift
+ok    bad link #2026-12-22-nolift: no script errors
+ok    the live site’s old #how link goes to the methodology page
+ok    the picture is drawn, 1080 by 1350
+ok    named for its day
+       302 KB Thursday, December 24. Daily Lift Score 21.6%. Six of nine lifts ran. The mountain with each lift line colored by status.
+ok    Escape closes it and focus returns
+ok    picture: no script errors
+ok    phone: the share sheet gets the exact view
+       Skyliner, December 22. Open 96% of the day.
+ok    share sheet: no script errors
+ok    no clipboard: the link is shown to copy by hand
+ok    no clipboard: no script errors
+87 of 87 edge checks passed
