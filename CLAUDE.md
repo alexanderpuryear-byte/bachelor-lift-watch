@@ -16,7 +16,7 @@ Read these first:
 8. [website-v2/step6-assets/STEP6_ARTWORK_REVIEW.md](website-v2/step6-assets/STEP6_ARTWORK_REVIEW.md) and [STEP6_ASSET_MANIFEST.md](website-v2/step6-assets/STEP6_ASSET_MANIFEST.md). The artwork for C1. Alex approved both Larry drawings and the side view chair on December 30, 2026.
 9. [website-v2/step7-prototype/STEP7_REVIEW.md](website-v2/step7-prototype/STEP7_REVIEW.md) and [STEP7_INTERACTION_SPEC.md](website-v2/step7-prototype/STEP7_INTERACTION_SPEC.md). The working interactive prototype. Alex approved the interactions on December 30, 2026.
 10. [website-v2/step8-review/STEP8_IMPLEMENTATION_SUMMARY.md](website-v2/step8-review/STEP8_IMPLEMENTATION_SUMMARY.md). The complete website, in `website-v2/release/`. Alex approved its design and implementation on December 30, 2026. Its tests are in `website-v2/step8-review/tests/`.
-11. [website-v2/step9-review/STEP9_CREATIVE_REVIEW.md](website-v2/step9-review/STEP9_CREATIVE_REVIEW.md) and [STEP9_REMAINING_ISSUES.md](website-v2/step9-review/STEP9_REMAINING_ISSUES.md). Refinement: two destinations (The Mountain, How It Works), the Instagram feed restored, the ledger look. Not deployed. Waiting for Alex's review. More tests in `website-v2/step9-review/tests/`. The nightly summary file in `website-v2/step9-review/summary/` is a proposal. Do not install it without Alex's explicit approval.
+11. [website-v2/step9-review/STEP9_CREATIVE_REVIEW.md](website-v2/step9-review/STEP9_CREATIVE_REVIEW.md) and [STEP9_REMAINING_ISSUES.md](website-v2/step9-review/STEP9_REMAINING_ISSUES.md). Refinement: two destinations (The Mountain, How It Works), the Instagram feed restored, the ledger look. Live since December 30, 2026, on Alex's go-ahead (launch commit `1aa7673`). `main` now holds the website: `index.html`, `methodology/`, `site/`, `app.js`. `website-v2/release/` is the copy that launched. More tests in `website-v2/step9-review/tests/`. The nightly summary file in `website-v2/step9-review/summary/` is a proposal. Do not install it without Alex's explicit approval.
 
 ## Who decides what
 
@@ -35,7 +35,7 @@ Read these first:
 - Never edit `data/`, `scripts/`, `.github/workflows/`, `CNAME`, or the scoring block in `app.js` as part of design work.
 - Found a scoring or data problem? Write it in the discrepancies file and tell Alex. Do not fix it.
 - Weather categories, wind thresholds, weather-adjusted efficiency and "other downtime" in older documents are not requirements.
-- Redesign work stays on `redesign-v2`. Do not merge to `main` or deploy without Alex's go-ahead.
+- Redesign work stays on `redesign-v2`. The launch is done. Further changes to `main` need Alex's go-ahead.
 - Run `node tests/regression/check.mjs` before any review. It must pass.
 - Never say a missed check cannot affect a score. It can.
 - The repository is public. Keep private details out of it.

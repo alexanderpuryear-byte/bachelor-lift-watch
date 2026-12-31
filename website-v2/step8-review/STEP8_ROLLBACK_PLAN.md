@@ -1,6 +1,6 @@
 # Step 8: rollback plan
 
-**Not executed.** The old site is one commit away. The data never moves, so going back loses nothing.
+**Not used.** Launch commit: `1aa7673`. Last commit of the old site: `18171d6`. The old site is one commit away. The data never moves, so going back loses nothing.
 
 ## When to go back
 
@@ -13,8 +13,8 @@ A layout flaw is not a reason. Fix it forward.
 
 ## How
 
-1. `git revert -m 1 <launch merge>` on `main`, then push. Do not reset or force push. Collection commits land on `main` every 15 minutes and would be lost.
-2. If the revert conflicts, restore the files by name: `git checkout v1-final -- index.html app.js larry.js`, then `git rm -r site methodology 404.html robots.txt sitemap.xml`, commit and push.
+1. `git revert 1aa7673` on `main`, then push. Do not reset or force push. Collection commits land on `main` every 15 minutes and would be lost.
+2. If the revert conflicts, restore the files by name: `git checkout 18171d6 -- index.html app.js larry.js`, then `git rm -r site methodology 404.html robots.txt sitemap.xml`, commit and push.
 3. Wait for Pages, then ten minutes for caches.
 
 ## Check

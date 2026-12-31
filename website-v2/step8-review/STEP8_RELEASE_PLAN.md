@@ -1,6 +1,6 @@
 # Step 8: release plan
 
-**Not executed. It needs your approval.**
+**Executed December 30, 2026, 9:18 PM Pacific,** with the Step 9 files, on Alex's go-ahead. Launch commit `1aa7673` on `main`. The commit before it is `18171d6`. Step 2 under Before, a real iPhone and VoiceOver, was not done. The summary file was not installed. `larry.js` stays for now.
 
 ## Files that change on `main`
 
