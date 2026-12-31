@@ -1,0 +1,15 @@
+1500 1900 sky-desktop-2400.avif mountain-desktop-2880.avif snow-desktop-1920.avif
+1500 1237 sky-desktop-2400.avif mountain-desktop-1920.avif snow-desktop-1920.avif
+1300 1400 sky-desktop-2400.avif mountain-desktop-2880.avif snow-desktop-1920.avif
+1250 1240 sky-desktop-2400.avif mountain-desktop-1920.avif snow-desktop-1920.avif
+905 900 sky-desktop-1600.avif mountain-desktop-1920.avif snow-desktop-1920.avif
+660 640 sky-desktop-1600.avif mountain-desktop-1920.avif snow-desktop-1920.avif
+1100 900 sky-desktop-1600.avif mountain-desktop-1920.avif snow-desktop-1920.avif
+930 1000 sky-desktop-1600.avif mountain-desktop-1920.avif snow-desktop-1920.avif
+1200 1230 sky-desktop-2400.avif mountain-desktop-1920.avif snow-desktop-1920.avif
+1100 1240 sky-desktop-2400.avif mountain-desktop-1920.avif snow-desktop-1920.avif
+800 840 sky-desktop-1600.avif mountain-desktop-1920.avif snow-desktop-1920.avif
+930 1150 sky-phone-1320.avif mountain-phone-1320.avif snow-phone-1320.avif
+1024 1366 sky-phone-1320.avif mountain-phone-1320.avif snow-phone-1320.avif
+big v-mountain big desktop 620 mountain-desktop-1920.avif 0
+468 sizes 0 bad
