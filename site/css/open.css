@@ -1,0 +1,840 @@
+/* The opening: a tall evening sky, one question, two numbers, and the mountain below. Loaded last.
+   Everything that changes on the way down is a keyframe here, running from the top of the page (0%) to the
+   interactive mountain (100%). Browsers with scroll timelines run them alone. The rest are stepped by open.js. */
+:root {
+  --lead: 300px;
+  --y0: 0px;
+  --p: 0;
+}
+.stage {
+  position: relative;
+  padding-top: var(--lead);
+  overflow: hidden;
+  overflow: clip;
+  background: #140f58;
+}
+.scene {
+  overflow: visible;
+  background: none;
+}
+
+/* ---------- the logo stays with you until the mountain has arrived */
+.topw {
+  position: absolute;
+  z-index: 9;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--lead) + 96px);
+  pointer-events: none;
+}
+#page {
+  position: relative;
+}
+.topw .top {
+  position: sticky;
+  inset: 0 auto auto;
+  top: 0;
+}
+.top > *,
+.top nav > * {
+  pointer-events: auto;
+}
+.top nav a {
+  color: #fff !important;
+  gap: 7px;
+}
+.top nav a svg {
+  transition: transform 0.2s;
+}
+.top nav a:hover svg {
+  transform: translate(1.5px, -1.5px);
+}
+
+/* ---------- more sky. the painting's own evening carries on upward in the same colors */
+#back picture {
+  -webkit-mask-image: linear-gradient(transparent 1%, #000 14.5%);
+  mask-image: linear-gradient(transparent 1%, #000 14.5%);
+}
+#back::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 84%;
+  height: calc(var(--lead) + 60%);
+  background: linear-gradient(to top, #b3739f 0, #6c4fa5 16px, #4a389c 52px, #3a2d93 110px, #2c2384 190px, #1f1970 300px, #16115e 430px, #110d50 620px, #0f0b49);
+}
+.veil {
+  top: calc(var(--lead) * -1) !important;
+  background: none !important;
+}
+
+/* ---------- the words */
+.open {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100svh;
+  padding: calc(66px + 3.4svh) 20px 0;
+  text-align: center;
+  pointer-events: none;
+}
+.open a,
+.open button {
+  pointer-events: auto;
+}
+.place {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.34em;
+  margin-right: -0.34em;
+  text-transform: uppercase;
+  color: var(--sun);
+}
+.open h1 {
+  font-size: clamp(28px, 10.45vw, 42px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: clamp(10px, 2.3svh, 22px) auto 0;
+  text-wrap: balance;
+}
+.open .nb {
+  white-space: nowrap;
+}
+.act1 {
+  position: relative;
+  display: inline-block;
+}
+.act1 svg {
+  position: absolute;
+  left: -2%;
+  bottom: -0.13em;
+  width: 104%;
+  height: 0.2em;
+  overflow: visible;
+}
+.act1 path {
+  fill: none;
+  stroke: var(--signal-coral);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sum {
+  --fit: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: calc(clamp(30px, 10vw, 46px) * var(--fit));
+  width: max-content;
+  margin: clamp(18px, 4.3svh, 40px) auto 0;
+}
+.st {
+  display: block;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+}
+.pt {
+  display: block;
+  width: max-content;
+  margin: 0 auto;
+  white-space: nowrap;
+  transform-origin: 0 0;
+}
+.sum .n {
+  font-size: calc(clamp(56px, 21.5vw, 86px) * var(--fit));
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  font-feature-settings: "tnum" 0;
+}
+/* the sign hangs outside, so the digits sit over their own label */
+.sum .n i {
+  font-size: 0.46em;
+  vertical-align: 0.72em;
+  margin: 0 0 0 0.06em;
+}
+.sum .n small {
+  font-size: 0.4em;
+}
+.sum .l {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 6px;
+  position: relative;
+}
+.sum .l::after {
+  content: "";
+  position: absolute;
+  inset: -14px -8px;
+}
+.sum .l {
+  text-decoration: underline 1px rgba(255, 255, 255, 0.42);
+  text-underline-offset: 5px;
+}
+.st:hover .l {
+  text-decoration-color: #fff;
+}
+.dv {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(var(--dx), var(--dy));
+}
+.none1:empty {
+  display: none;
+}
+.none1 {
+  max-width: 420px;
+  margin: 10px auto;
+  font-size: 18px;
+}
+
+/* ---------- Larry on his way up. artwork, not a control: nothing here can be pressed or dragged */
+.cable {
+  position: absolute;
+  inset: 0;
+  height: calc(var(--lead) + 100svh);
+  overflow: visible;
+  pointer-events: none;
+}
+.cable > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: visible;
+}
+.cable > svg path {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.85;
+  stroke-width: 1.6;
+}
+/* --at is a place along the cable, 0 at the left edge and 1 at the right */
+.go,
+.drift {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.go {
+  top: var(--c0);
+}
+.drift {
+  transform: translate(calc(var(--cx) * 0.735), calc(var(--cy) * 0.735));
+}
+.car {
+  --w: 84px;
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 220/330;
+  left: calc(var(--w) / -2);
+  top: calc(var(--w) * -0.028);
+  transform-origin: 50% 2%;
+}
+.car > * {
+  position: absolute;
+}
+.car > svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.car .grip {
+  stroke-width: 11;
+}
+.car .thin {
+  stroke-width: 4;
+  opacity: 0.8;
+}
+.car rect {
+  fill: #2a2390;
+}
+.car picture {
+  width: 64%;
+  left: 19%;
+  top: 30%;
+}
+.car img {
+  width: 100%;
+  height: auto;
+}
+.car .bod {
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 74% 86%, 70% 81.5%, 50% 82%, 22% 81.5%, 16% 78%, 0 78%);
+}
+.car .leg {
+  transform-origin: 36% 78%;
+  clip-path: polygon(0 78%, 48.2% 78%, 48.2% 100%, 0 100%);
+  translate: 0 3%;
+}
+.car .leg.b {
+  transform-origin: 62% 78%;
+  clip-path: polygon(48.2% 78%, 100% 78%, 100% 100%, 48.2% 100%);
+}
+
+/* ---------- the way down */
+.down {
+  position: absolute;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  width: 56px;
+  height: 48px;
+  margin-left: -28px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  filter: drop-shadow(0 0 5px rgba(11, 8, 56, 0.9)) drop-shadow(0 0 12px rgba(11, 8, 56, 0.8));
+}
+
+/* ---------- over the mountain: the same two numbers, small, and the four statuses in a row */
+.season {
+  display: none;
+}
+.fl .season,
+.v-replay .season,
+.failed .season,
+.empty .season {
+  display: block;
+}
+.key {
+  top: 106px !important;
+  left: 0 !important;
+  right: 0 !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  font-size: 15px;
+}
+.key ul {
+  display: flex !important;
+  gap: 20px !important;
+}
+.key li {
+  gap: 7px;
+  white-space: nowrap;
+}
+.key p {
+  display: none;
+  font-weight: 400;
+}
+.pub {
+  top: auto !important;
+  bottom: 10px !important;
+}
+
+/* ---------- the keyframes */
+@keyframes hush1 {
+  0%,
+  4% {
+    opacity: 1;
+    transform: none;
+  }
+  24%,
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes shrink {
+  0%,
+  7% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+  58%,
+  100% {
+    transform: translate(var(--x), var(--y)) scale(var(--k));
+  }
+}
+/* a label stays under its number until the number is small, then steps up beside it */
+@keyframes tuck {
+  0%,
+  7% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+  58% {
+    transform: translate(var(--x), calc(var(--y) + 27px)) scale(var(--k));
+    animation-timing-function: ease-in-out;
+  }
+  78%,
+  100% {
+    transform: translate(var(--x), var(--y)) scale(var(--k));
+  }
+}
+@keyframes hush0 {
+  0%,
+  2% {
+    opacity: 1;
+  }
+  12%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes arrive {
+  0%,
+  46% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  72%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes late {
+  0%,
+  66% {
+    opacity: 0;
+  }
+  92%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes gone {
+  0% {
+    opacity: 1;
+  }
+  16%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes away {
+  0%,
+  34% {
+    opacity: 1;
+  }
+  64%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes climb {
+  0% {
+    transform: none;
+  }
+  100% {
+    transform: translate(calc(var(--cx) * 0.34), calc(var(--cy) * 0.34));
+  }
+}
+@keyframes lower {
+  0% {
+    transform: translateY(var(--sky, 0px));
+  }
+  100% {
+    transform: translateY(var(--sky1, 0px));
+  }
+}
+@keyframes giveway {
+  0%,
+  58% {
+    opacity: 1;
+    visibility: visible;
+  }
+  74%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.place,
+.open h1,
+.pt,
+.dv,
+.down,
+.cable,
+.go,
+#back,
+#labels,
+#tot,
+.key,
+.season,
+.how,
+.dimw,
+.scene #larry {
+  animation: 1s linear calc(var(--p) * -1s) both paused;
+}
+.open h1 {
+  animation-name: hush1;
+}
+.place {
+  animation-name: hush0;
+}
+.pt {
+  animation-name: shrink;
+}
+.pt.l {
+  animation-name: tuck;
+}
+.scene #larry {
+  animation-name: arrive;
+}
+.dv,
+#labels,
+#tot,
+.key,
+.season,
+.how,
+.dimw {
+  animation-name: late;
+}
+.down {
+  animation-name: gone;
+}
+.cable {
+  animation-name: away;
+}
+.go {
+  animation-name: climb;
+}
+#back {
+  animation-name: lower;
+}
+.sda .place,
+.sda .open h1,
+.sda .pt,
+.sda .dv,
+.sda .down,
+.sda .cable,
+.sda .go,
+.sda #back,
+.sda #labels,
+.sda #tot,
+.sda .key,
+.sda .season,
+.sda .how,
+.sda .dimw,
+.sda .scene #larry {
+  animation-duration: auto;
+  animation-delay: 0s;
+  animation-play-state: running;
+  animation-timeline: scroll(root block);
+  animation-range: var(--y0) calc(var(--y0) + var(--lead));
+}
+/* the math, a replay and one lift put their own words up there, so the season's two numbers step aside */
+.v-score .sum,
+.v-replay .sum,
+.fl .sum {
+  animation: giveway 1s linear calc(var(--p) * -1s) both paused;
+}
+.sda .v-score .sum,
+.sda .v-replay .sum,
+.sda .fl .sum {
+  animation-duration: auto;
+  animation-delay: 0s;
+  animation-play-state: running;
+  animation-timeline: scroll(root block);
+  animation-range: var(--y0) calc(var(--y0) + var(--lead));
+}
+[data-at="sky"] #labels,
+[data-at="sky"] .lift .hit {
+  pointer-events: none;
+}
+[data-at="sky"] #labels .tag {
+  pointer-events: none;
+}
+
+/* ---------- once, on arrival: the underline is drawn, the chair glides in a little and hangs still */
+@media (prefers-reduced-motion: no-preference) {
+  .fresh1 body:not(.loading) .act1 path {
+    stroke-dasharray: 1;
+    animation: ink 0.7s 0.35s cubic-bezier(0.3, 0.6, 0.3, 1) backwards;
+  }
+  .fresh1 body:not(.loading) .drift {
+    animation: glide 4.8s cubic-bezier(0.2, 0.55, 0.3, 1) backwards;
+  }
+  .fresh1 body:not(.loading) .car {
+    animation: hang 4.8s ease-in-out;
+  }
+  .fresh1 body:not(.loading) .leg {
+    animation: dangle 4.8s ease-in-out;
+  }
+  .fresh1 body:not(.loading) .leg.b {
+    animation-delay: 0.22s;
+  }
+  .down svg {
+    animation: nudge 1.5s 1.2s ease-in-out 3;
+  }
+}
+@keyframes glide {
+  from {
+    transform: translate(calc(var(--cx) * 0.6), calc(var(--cy) * 0.6));
+  }
+}
+@keyframes hang {
+  0% {
+    rotate: 1.6deg;
+  }
+  22% {
+    rotate: -1.3deg;
+  }
+  44% {
+    rotate: 0.9deg;
+  }
+  66% {
+    rotate: -0.5deg;
+  }
+  84% {
+    rotate: 0.2deg;
+  }
+}
+@keyframes dangle {
+  0%,
+  100% {
+    transform: none;
+  }
+  18% {
+    transform: rotate(5deg);
+  }
+  38% {
+    transform: rotate(-4deg);
+  }
+  58% {
+    transform: rotate(3deg);
+  }
+  78% {
+    transform: rotate(-1.5deg);
+  }
+}
+@keyframes nudge {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- phones */
+@media (max-width: 599px) {
+  .top {
+    padding: 14px 10px 0 20px;
+  }
+  .key {
+    top: 104px !important;
+    font-size: 14px;
+  }
+  .key ul {
+    gap: min(3.6vw, 16px) !important;
+  }
+  .key li {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .pub {
+    bottom: 12px !important;
+  }
+}
+@media (max-width: 599px) and (max-height: 799px) {
+  .key {
+    top: 95px !important;
+  }
+  body .pub {
+    bottom: 7px !important;
+  }
+}
+@media (max-width: 359px) {
+  .key li {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .key ul {
+    gap: 9px !important;
+  }
+  body:not(.v-replay, .big) .key {
+    bottom: auto;
+  }
+  body:not(.v-replay, .big) .key ul {
+    justify-content: center;
+  }
+}
+
+/* ---------- the wide painting has its evening glow lower down, so its sky carries on from deep blue */
+.wide #back::before {
+  background: linear-gradient(to top, #18125f 0, #18125f 60px, #130f54 260px, #0f0b49 520px, #0c0940);
+}
+
+/* ---------- tablets */
+@media (min-width: 600px) and (max-width: 899px) {
+  .open h1 {
+    font-size: clamp(34px, min(7.6vw, 9svh), 64px);
+  }
+  .sum .n {
+    font-size: calc(clamp(56px, min(16vw, 17svh), 128px) * var(--fit));
+  }
+  .sum {
+    gap: calc(8vw * var(--fit));
+  }
+  body:not(.big) .pub {
+    left: auto !important;
+    right: var(--px) !important;
+  }
+  .car {
+    --w: clamp(72px, 11svh, 112px);
+  }
+}
+@media (max-width: 599px) and (max-height: 700px) {
+  .car {
+    --w: 72px;
+  }
+}
+
+/* ---------- one lift, or a replay, on phones and tablets: a name, a number and a line, above the statuses */
+@media (max-width: 899px) {
+  body:not(.big) .season {
+    top: 65px !important;
+    left: var(--px) !important;
+    right: var(--px) !important;
+    width: auto !important;
+    max-width: none !important;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 14px;
+  }
+  body.fl:not(.big) .season,
+  body.v-replay:not(.big) .season {
+    display: grid;
+  }
+  body:not(.big) .season .k {
+    grid-column: 1/-1;
+    font-size: 16px;
+    line-height: 20px;
+    margin: 0;
+  }
+  body:not(.big) .season .n {
+    font-size: 38px !important;
+    line-height: 40px !important;
+    margin: 0 !important;
+  }
+  body:not(.big) .season .c {
+    font-size: 14px !important;
+    line-height: 18px !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  body.fl:not(.big) .key,
+  body.v-replay:not(.big) .key {
+    top: 133px !important;
+  }
+}
+@media (max-width: 599px) and (max-height: 799px) {
+  body:not(.big) .season {
+    top: 59px !important;
+  }
+  body:not(.big) .season .n {
+    font-size: 32px !important;
+    line-height: 32px !important;
+  }
+  body.fl:not(.big) .key,
+  body.v-replay:not(.big) .key {
+    top: 116px !important;
+  }
+}
+
+/* ---------- laptops and up: wider, not only bigger */
+@media (min-width: 900px) {
+  .open {
+    padding-top: calc(58px + 4.6svh);
+  }
+  .place {
+    font-size: clamp(13px, 1.75svh, 17px);
+    letter-spacing: 0.42em;
+    margin-right: -0.42em;
+  }
+  .open h1 {
+    font-size: clamp(42px, min(8.8svh, 6.4vw), 104px);
+    line-height: 1;
+    margin-top: clamp(8px, 2svh, 22px);
+  }
+  .act1 path {
+    stroke-width: 6;
+  }
+  .sum {
+    margin-top: clamp(16px, 3.8svh, 46px);
+    gap: calc(clamp(56px, 6vw, 110px) * var(--fit));
+  }
+  .sum .n {
+    font-size: calc(clamp(72px, 14.4svh, 180px) * var(--fit));
+    line-height: 0.88;
+  }
+  .sum .l {
+    font-size: clamp(16px, 2.1svh, 22px);
+    margin-top: clamp(4px, 1svh, 12px);
+  }
+  .car {
+    --w: clamp(92px, 12.5svh, 140px);
+  }
+  .down {
+    bottom: 18px;
+  }
+  .key {
+    top: 88px !important;
+  }
+}
+@media (min-width: 1200px) {
+  body:not(.big) .key p {
+    display: block;
+  }
+}
+
+/* ---------- enlarged text: one plain column, no travel */
+.big .stage {
+  padding-top: 0;
+}
+.big .topw {
+  position: static;
+  height: auto;
+}
+.big .open {
+  position: static;
+  height: auto;
+  padding: 20px 16px 28px;
+  background: #16115e;
+}
+.big .open h1,
+.big .open .nb {
+  white-space: normal;
+}
+.big .sum {
+  display: grid;
+  width: auto;
+}
+.big .cable,
+.big .down,
+.big .dv {
+  display: none;
+}
+.big .pt,
+.big .place,
+.big .open h1,
+.big .key,
+.big .season,
+.big .how,
+.big #tot,
+.big .dimw {
+  animation: none !important;
+}
+.big .key ul {
+  flex-wrap: wrap;
+}
