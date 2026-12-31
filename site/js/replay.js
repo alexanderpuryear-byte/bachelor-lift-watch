@@ -118,7 +118,7 @@
             ? LL.G.sm
               ? `Pacific time. The day scored ${LL.p(d.pct)}%.`
               : `Recorded, not live. Pacific time.<br>The whole day scored ${LL.p(d.pct)}%.`
-            : 'The last check so far. Pacific time.<br>A recording, not the lifts right now.',
+            : 'Status at the last check. Pacific time.<br>A recording, not the lifts right now.',
     );
     LL.$$('#rlist li').forEach((li, i) => {
       const c = R.at[i],
@@ -198,6 +198,18 @@
     const b = e.target.closest('[data-at]');
     if (b) jump(+b.dataset.at);
   };
+  /* resting on a line of the list points at its lifts on the mountain */
+  const point = (e, on) => {
+    const at = e.target.closest?.('[data-at]')?.dataset.at;
+    for (const [id] of R.found?.[at] || []) for (const x of [LL.Ls[id].g, LL.tags[id]]) x.classList.toggle('hv', on);
+  };
+  for (const [a, on] of [
+    ['pointerover', true],
+    ['pointerout', false],
+    ['focusin', true],
+    ['focusout', false],
+  ])
+    q('#rlist').addEventListener(a, (e) => point(e, on));
   q('#rng').addEventListener('input', (e) => {
     stop();
     R.v = +e.target.value;
@@ -224,5 +236,6 @@
     S.t = LL.now = null;
     LL.hot = null;
     document.body.classList.remove('hots');
+    for (const id in LL.tags) for (const x of [LL.Ls[id].g, LL.tags[id]]) x.classList.remove('hv');
   };
 })();

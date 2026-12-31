@@ -111,16 +111,28 @@
       'aria-label',
       `${LL.openDays(A.n)}, one column each. The average is ${LL.p(LL.season)}%. ${LL.fmt(d.date, 'md')} is selected, ${LL.p(d.pct)}%.`,
     );
-    const above = LL.days.filter((x) => x.pct > LL.season).length;
+    /* above, below or level at the one decimal everyone can see */
+    const avg1 = +LL.p(LL.season),
+      above = LL.days.filter((x) => +LL.p(x.pct) > avg1).length,
+      below = LL.days.filter((x) => +LL.p(x.pct) < avg1).length,
+      level = LL.days.length - above - below;
     LL.txt(
       q('#sum'),
       LL.days.length === 1
         ? 'One day so far, so the season is that day.'
-        : `${above} ${above === 1 ? 'day sits' : 'days sit'} above the line, ${LL.days.length - above} below. What sticks out fills the gaps, exactly.`,
+        : !above && !below
+          ? 'Every day so far scored the same. Every open day counts equally.'
+          : `${LL.Num(above)} ${above === 1 ? 'day' : 'days'} scored above the season average. ${LL.Num(below)} scored below it.${level ? ` ${LL.Num(level)} matched it.` : ''} Every open day counts equally.`,
     );
     LL.html(
       q('#trio'),
-      `<b>${LL.p(LL.season)}%</b> is the season, each open day counted once. <b>${LL.p(d.pct)}%</b> is ${LL.fmt(d.date, 'md')}, taller lifts counting for more. <b>${d.ran} of ${LL.lifts.length}</b> is how many ran, even briefly.`,
+      [
+        [LL.past ? 'That season' : 'This season', LL.pc(LL.season), `Average of ${LL.days.length} open ${LL.days.length === 1 ? 'day' : 'days'}`],
+        [LL.fmt(d.date, 'md'), LL.pc(d.pct), 'Daily Lift Score'],
+        ['Lifts that ran', `${d.ran} <small>of ${LL.lifts.length}</small>`, `Open at least once on ${LL.fmt(d.date, 'md')}`],
+      ]
+        .map(([k, n, w]) => `<div><dt>${k}</dt><dd class="n">${n}</dd><dd>${w}</dd></div>`)
+        .join(''),
     );
   };
   /* why there is no season total right now */
@@ -135,7 +147,7 @@
     const a = S.level,
       u = yes ? 1 : 0;
     q('#lev').setAttribute('aria-pressed', String(yes));
-    LL.txt(q('#lev span'), yes ? 'Show the recorded days' : 'Level the days');
+    LL.txt(q('#lev span'), yes ? 'Show the daily scores' : 'See how they average out');
     LL.txt(q('#lvn'), yes ? 'A demonstration. The dashed outlines are the recorded scores. They haven’t changed.' : '');
     if (now) level(u);
     else stop = LL.tween(M.level * Math.max(0.25, Math.abs(u - a)), (t) => level(lerp(a, u, t)), null, E.linear);

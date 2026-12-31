@@ -17,25 +17,25 @@
     const now = window.LEDGER.pacific(),
       before = now.min < window.LEDGER.PUBLISH_MIN;
     if (LL.past) return `Last entry ${LL.fmt(LL.latest.date, 'y')}`;
-    if (LL.latest?.date === now.date) return phone ? 'Updated daily at 5 PM Pacific' : 'Not live. Updated daily at 5 PM Pacific.';
-    if (before) return phone ? 'Today goes in at 5 PM Pacific' : 'Not live. Today goes in at 5 PM Pacific.';
+    if (LL.latest?.date === now.date) return phone ? 'Not live. Updated daily at 5 PM' : `${innerWidth < 900 ? 'Not live.' : 'Independent, and not live.'} Updated daily at 5 PM Pacific.`;
+    if (before) return phone ? 'Not live. Today goes in at 5 PM' : `${innerWidth < 900 ? 'Not live.' : 'Independent, and not live.'} Today goes in at 5 PM Pacific.`;
     if (LL.src.quietToday) return phone ? 'No lift opened today' : 'No public lift was recorded open today, so today isn’t an open day.';
-    return phone ? 'Updated daily at 5 PM Pacific' : 'Not live. Updated daily at 5 PM Pacific.';
+    return phone ? 'Not live. Updated daily at 5 PM' : `${innerWidth < 900 ? 'Not live.' : 'Independent, and not live.'} Updated daily at 5 PM Pacific.`;
   };
 
   /* ---------- the words */
   const seasonWords = (l, r) => {
     const n = LL.days.length,
-      compact = LL.G?.sm && phone;
+      compact = (LL.G?.sm && phone) || (innerWidth >= 900 && innerWidth < 1280);
     if (l) {
       const ran = LL.missing.length ? '' : LL.ranText(r);
       return `${compact ? (ran ? ran.replace(' open', '').replace(' this season', '') + '. ' : '') : ran ? ran + '.<br>' : ''}${LL.ft(l.vertical)} feet. <button class="lk" data-share>${LL.shareWord()}</button>`;
     }
     if (LL.season == null) return '';
     const def = compact
-      ? 'Average lift time that ran, weighted by vertical.'
-      : 'The average share of scheduled lift time that ran, weighted by vertical rise.';
-    return `<span class="def">${def}</span><button class="lk open" data-season aria-label="${LL.openDays(n)}. See how each day counts"><b>${n}</b> ${n === 1 ? 'day' : 'days'} open</button>`;
+      ? `Share of scheduled time open.${innerWidth < 360 ? '' : ' Taller lifts count more.'}`
+      : 'The share of scheduled lift time recorded open. Taller lifts count for more.';
+    return `<b class="lb">Mt. Bachelor Season Lift Score</b><span class="def">${def}</span><span class="fx"><button class="lk open" data-season aria-label="${LL.openDays(n)}. See how each day counts"><b>${n}</b> ${n === 1 ? 'day' : 'days'} open</button><a class="lk" href="methodology/">How it works</a></span>`;
   };
   function text() {
     const d = LL.day(),
@@ -60,7 +60,7 @@
     const t = LL.titleOf();
     if (title !== t) document.title = title = t;
     if (!replay) {
-      set('#sk', id ? `${l.name}, this season` : 'Mt. Bachelor Season Lift Score');
+      set('#sk', id ? `${l.name}, this season` : 'How often did the lifts actually run?');
       LL.html(q('#sn'), LL.season == null || (id && r.pct == null) ? '<small>No total</small>' : LL.pc(id ? r.pct : LL.season));
       LL.html(q('#sc'), seasonWords(l, r));
     }

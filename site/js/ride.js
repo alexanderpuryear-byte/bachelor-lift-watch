@@ -127,7 +127,7 @@
     T.hint = null;
     if (!LL.mem.get('rode') && !T.rode && n > 1) {
       T.hint = el('text', { class: 'hint', y: CY + 28 }, s);
-      T.hint.textContent = innerWidth < 1280 ? 'Drag the chair' : 'Drag the chair through the season';
+      T.hint.textContent = innerWidth < 1280 ? 'Drag the chair' : 'Drag the chair. Pick any lift';
     }
     over();
     P = null;

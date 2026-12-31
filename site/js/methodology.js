@@ -105,7 +105,8 @@
     if (!l) return;
     run.style.setProperty('--f', v + '%');
     LL.txt(q('#tp'), v + '%');
-    LL.attr(run, 'aria-valuetext', `${v}% of the day`);
+    LL.attr(run, 'aria-label', `${l.name} operating time as a percentage of scheduled hours`);
+    LL.attr(run, 'aria-valuetext', `${v}% of the scheduled day, ${LL.p(l.w * v)} points`);
     LL.html(
       q('#tr'),
       `<span>${LL.p(l.w * 100)}% <i>of the vertical</i></span><span>× ${v}% <i>of the day</i></span><span class="is">= ${LL.p(l.w * v)} <i>points</i></span>`,

@@ -29,7 +29,7 @@
       w0 = tall ? W * (W > 600 || sm ? 1 : 1.13) : Math.max(W, H * 1.42);
     let w = w0,
       h = (w * ART0.h) / ART0.w;
-    const peak = tall ? (sm ? 182 : W > 600 ? Math.min(270, 270 - (1024 - H) * 0.6) : Math.min(238, H * 0.272)) : H * 0.215;
+    const peak = tall ? (sm ? 190 : W > 600 ? Math.min(270, 270 - (1024 - H) * 0.6) : Math.min(252, H * 0.29)) : H * 0.215;
     let oy = Math.min(0, peak - pk * h);
     if (!tall) oy = Math.min(oy, G0() - (mob ? 32 : 48) - Math.max(...ART0.lifts.northwest.map((p) => p[1])) * h);
     if (oy + h < H * 0.8) {
@@ -133,6 +133,8 @@
     V.tb = el('rect', { class: 'tb' }, g);
     V.pc = {};
     for (const l of LL.lifts) V.pc[l.id] = el('rect', { class: 'piece' }, g);
+    V.tv = el('path', { class: 'vs' }, g);
+    V.v1 = el('text', { class: 'gs', 'text-anchor': 'end' }, g);
     V.t100 = el('text', { class: 'gs', 'text-anchor': 'middle' }, g);
     V.tn = el('text', { class: 'gn', 'text-anchor': 'middle' }, g);
     V.ga = el('path', { class: 'ga' }, g);
@@ -276,6 +278,8 @@
       summit: [1, -9, -4, 'r'],
     },
   };
+  /* which measurement is on screen right now. the numbers under the lifts and the words beside them both ask here */
+  LL.liveStage = () => (V.p < 1.5 ? 1 : V.p < 2.5 ? 2 : 3);
   function labels(d, p) {
     const O = G.sm
         ? {
@@ -298,7 +302,7 @@
             : PL[G.n],
       st = p >= 0.98,
       mid = p > 0.02 && !st,
-      stage = p < 1.5 ? 1 : p < 2.5 ? 2 : 3,
+      stage = LL.liveStage(),
       up = W < 600 || (!mob && W < 1280),
       R = LL.s.view === 'replay' && LL.now;
     for (const l of LL.lifts) {
@@ -361,10 +365,10 @@
               .replace(/, gap.*/, ', gaps')
               .replace(/^Not opened yet$/, W < 1280 ? 'Not yet' : '$&');
         LL.txt(b, '');
-        LL.txt(m, tall || mob ? '' : cw);
+        LL.html(m, R && (!mob || (W >= 360 && LL.hot?.has(l.id))) && LL.now.lifts[l.id].cur in GL ? LL.icon(LL.now.lifts[l.id].cur) + (mob ? '' : cw) : tall || mob ? '' : cw);
         LL.attr(t, 'aria-label', R ? `${l.name}. ${cw}` : `${l.name}. ${LL.word(d, l.id)}`);
         const o = O[l.id] || [0, 0, 0, 'l'],
-          key = 'm' + W + 'x' + H + m.textContent;
+          key = 'm' + W + 'x' + H + (m._t || '');
         if (t._p !== key) {
           t._p = key;
           t.style.width = '';
@@ -414,7 +418,16 @@
       LL.attr(e, 'class', c);
     });
     const o = clamp((u - 0.6) / 0.4);
-    for (const e of [V.t100, V.tn, V.ga, V.g1, V.g2]) e.style.opacity = o;
+    for (const e of [V.t100, V.tn, V.ga, V.g1, V.g2, V.tv, V.v1]) e.style.opacity = o;
+    const vs = LL.s.vs && LL.byDate[LL.s.vs];
+    show(V.tv, vs);
+    show(V.v1, vs && W >= 900);
+    if (vs) {
+      const y = S.base - (H * vs.pct) / 100;
+      A(V.tv, { d: `M${S.tx - S.tw / 2 - 7} ${y.toFixed(1)}h${S.tw + 14}` });
+      A(V.v1, { x: S.tx - S.tw / 2 - 13, y: y + 5 });
+      LL.txt(V.v1, LL.fmt(vs.date, 's'));
+    }
     const sm = W < 600;
     A(V.t100, { x: S.tx, y: S.top - 9 });
     LL.txt(V.t100, sm ? '100' : '100%');
@@ -441,6 +454,11 @@
     lines(d, p, LL.s.view === 'replay' ? LL.now : null);
     labels(d, p);
     total(d, p);
+    /* the words change with the numbers, not ahead of them */
+    if (LL.s.view === 'score' && V.told !== LL.liveStage()) {
+      V.told = LL.liveStage();
+      LL.drawMath(d);
+    }
   };
   /* p moves toward its target at each stretch's own pace. interrupt it, reverse it, resize it: it always knows where it is */
   let raf = 0,
