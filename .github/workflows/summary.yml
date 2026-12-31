@@ -1,0 +1,54 @@
+name: Nightly summary
+
+# Writes data/summary.json after the 5 PM Pacific update so late season pages open fast.
+# A head start only: the page still reads and scores every day file, and shows those if they differ.
+# Times are UTC and cover both standard and daylight time. A run before 5 PM writes yesterday's summary again.
+# It also runs when a person corrects a day file, the lift list or the scoring code.
+on:
+  schedule:
+    - cron: '4,19,34 0-2 * * *'
+  push:
+    branches: [main]
+    paths: ['data/days/**', 'data/index.json', 'data/lifts.json', 'app.js', 'site/js/record.js', 'scripts/summary.mjs']
+  # GitHub drops some scheduled runs. The share card runs at the same hours, so each of its runs is a backup.
+  workflow_run:
+    workflows: ['Share card']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: summary
+  cancel-in-progress: false
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Write the summary
+        run: |
+          set +e
+          node scripts/summary.mjs > /tmp/summary.json
+          code=$?
+          if [ $code -eq 2 ]; then exit 0; fi
+          if [ $code -ne 0 ]; then git rm -q --ignore-unmatch data/summary.json; exit 0; fi
+          mv /tmp/summary.json data/summary.json
+      - name: Commit it if it changed
+        run: |
+          git config user.name "lift-watch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/summary.json 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Summary $(TZ=America/Los_Angeles date '+%a %b %-d')"
+          # another job may push at the same moment. one more try, then the next run has it
+          for i in 1 2; do git pull --rebase --quiet && git push && exit 0; sleep 10; done
+          exit 1

@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="site/css/ledger.css">
   <link rel="stylesheet" href="site/css/open.css">
   <script>/* ask for the two small lists before anything else is parsed */
-  document.documentElement.className='js';window.LL_EARLY={};for(const f of['index','lifts']){(LL_EARLY[f]=fetch('data/'+f+'.json?t='+Math.floor(Date.now()/3e5))).catch(()=>{})}</script>
+  document.documentElement.className='js';window.LL_EARLY={};for(const f of['index','lifts','summary']){(LL_EARLY[f]=fetch('data/'+f+'.json?t='+Math.floor(Date.now()/3e5))).catch(()=>{})}</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"WebSite","@id":"https://www.theliftledger.com/#site","url":"https://www.theliftledger.com/","name":"The Lift Ledger","description":"An independent record of how much of Mt. Bachelor's scheduled lift time actually runs."},

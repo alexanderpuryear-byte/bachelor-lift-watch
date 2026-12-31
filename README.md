@@ -35,6 +35,10 @@ Nobody enters anything.
 | `assets/` | The share card's picture, logo and fonts, and the previous site's pictures |
 | `tools/mountain/` | The scripts that render the share card's mountain picture |
 
+## The nightly summary
+
+`data/summary.json` holds the season's scores, ready made, so a slow phone does not wait for every day file. `.github/workflows/summary.yml` writes it after 5 PM Pacific with `scripts/summary.mjs`, which runs the site's own scoring code. It is a head start only. The page still reads and scores every day file, and those win if anything differs. If the summary is missing, old or does not add up, the page ignores it.
+
 ## The share card's mountain picture
 
 Rendered from USGS 3DEP elevation (AWS Terrain Tiles) with lift lines, runs and forest from OpenStreetMap. See `tools/mountain/README.md`.
