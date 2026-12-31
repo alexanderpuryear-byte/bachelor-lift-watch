@@ -641,8 +641,9 @@ body.loading:not(.drawn) #fg {
   border-radius: 2px;
   background: #fff;
 }
-.sg .to {
-  border-color: #4fe0a0;
+/* the step being travelled to. one step is lit at a time */
+.sg .to:not([aria-pressed="true"]) {
+  border-color: rgba(79, 224, 160, 0.45);
 }
 #vsb b {
   display: block;
