@@ -121,8 +121,8 @@
       LL.days.length === 1
         ? 'One day so far, so the season is that day.'
         : !above && !below
-          ? 'Every day so far scored the same. Every open day counts equally.'
-          : `${LL.Num(above)} ${above === 1 ? 'day' : 'days'} scored above the season average. ${LL.Num(below)} scored below it.${level ? ` ${LL.Num(level)} matched it.` : ''} Every open day counts equally.`,
+          ? 'Every day so far scored the same.'
+          : `${LL.Num(above)} ${above === 1 ? 'day' : 'days'} scored above the season average. ${LL.Num(below)} scored below it.${level ? ` ${LL.Num(level)} matched it.` : ''}`,
     );
     LL.html(
       q('#trio'),

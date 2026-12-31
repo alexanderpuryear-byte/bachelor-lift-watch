@@ -40,7 +40,7 @@
       longer = both.length > 0 && both.every((id) => hi.frac[id] - lo.frac[id] > 0.005),
       same = A.length === B.length;
     return {
-      head: same && Math.abs(d.pct - vs.pct) >= 5 ? 'Same number of lifts. Two very different days.' : 'Two days, side by side.',
+      head: same && Math.abs(d.pct - vs.pct) >= 5 ? (innerWidth < 360 ? 'Same count. Very different days.' : 'Same number of lifts. Two very different days.') : 'Two days, side by side.',
       why:
         same && both.length === A.length
           ? `The same ${LL.num(A.length)} ran on both days.${longer ? ` Each was open longer on ${LL.fmt(hi.date, 'md')}.` : ''}`

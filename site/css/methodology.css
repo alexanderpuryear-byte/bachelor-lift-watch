@@ -421,6 +421,12 @@
   font-size: 22px;
   font-weight: 900;
 }
+#charts .pt.s {
+  font-size: 14px;
+}
+#charts .tt.s {
+  font-size: 17px;
+}
 .b.open {
   fill: var(--pine-green);
 }
@@ -601,7 +607,8 @@
     display: block;
   }
   .pickday select {
-    font-size: 18px;
+    font-size: 16px;
+    padding: 0 6px;
     flex: 1;
     min-width: 0;
   }
@@ -641,8 +648,7 @@
     width: 40px;
   }
   .pickday select {
-    font-size: 15px;
-    padding: 0 4px;
+    padding: 0 2px;
   }
 }
 .book h2 {

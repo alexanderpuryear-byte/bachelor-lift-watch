@@ -265,10 +265,22 @@
     text();
     LL.drawRide();
     LL.morph(target(), true);
+    if (later) return;
     LL.drawDay();
     LL.drawRank();
     LL.drawSeason();
     if (S.view === 'replay') LL.paintReplay();
+  };
+  /* the first time, the mountain and the score are painted before anything below them is drawn */
+  let later = null;
+  const rest = () => {
+    if (!later) return;
+    clearTimeout(later);
+    later = null;
+    LL.drawDay();
+    LL.drawRank();
+    LL.drawSeason();
+    LL.larry(true);
   };
   /* a replay link to a day with nothing to replay is just that day */
   const guard = () => {
@@ -279,6 +291,7 @@
   };
   LL.on((k) => {
     if (!LL.latest) return;
+    rest();
     if (k.still) {
       LL.frame();
       return;
@@ -389,6 +402,10 @@
     Object.assign(S, o);
     guard();
     if (section === undefined) LL.address('replace');
+    if (S.view === 'mountain' && section === undefined && !scrollY) {
+      later = setTimeout(rest, 400);
+      requestAnimationFrame(() => setTimeout(rest));
+    }
     all();
     if (S.view === 'season') {
       LL.levelTo(true, true);
@@ -399,7 +416,7 @@
       LL.toast(S.notice);
       S.notice = '';
     }
-    LL.larry(true);
+    if (!later) LL.larry(true);
   }
   LL.fail = () => {
     S.load = 'failed';
