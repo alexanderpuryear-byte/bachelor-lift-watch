@@ -9,6 +9,8 @@ Branch `post-launch-refinement-v1`, from the live commit `1aa7673`. The website 
 3. **Score view.** The explanation and the numbers change together. No feet under a "Score" heading.
 4. **The How It Works slider** has a real name and says its value and points.
 5. **An old Instagram link** goes to the Instagram section.
+6. **The heights under the lifts** ran together on phones. They don't now.
+7. **One step of the math is lit at a time.** Two were, for a moment.
 
 ## Changed on The Mountain
 

@@ -15,7 +15,7 @@ Every line that changed, and the ones I kept against advice. "Before" is the liv
 | Compare button | Six lifts ran on December 25 too. It scored 58.1%. Compare | Compare with December 25 / Six lifts ran that day too. It scored 58.1%. | Leads with what it does |
 | Replay list | What each check found | Recorded changes | It lists changes, not checks |
 | Rankings | Supporting line only | Ranked by how often each lift ran during its scheduled hours. Height only breaks a tie. Pick a lift to see its season. | Stops people reading the order as weighted |
-| Season average | 8 days sit above the line, 11 below. What sticks out fills the gaps, exactly. | Eight days scored above the season average. Eleven scored below it. Every open day counts equally. | Your wording. Handles one day, ties, and no difference at all |
+| Season average | 8 days sit above the line, 11 below. What sticks out fills the gaps, exactly. | Eight days scored above the season average. Eleven scored below it. | Your wording, less the last sentence. The section heading already says every day counts the same. Handles one day, ties, and no difference at all |
 | Average button | Level the days / Show the recorded days | See how they average out / Show the daily scores | |
 | Three measures | One paragraph holding all three | Three short columns: this season, the day, lifts that ran | |
 | Instagram | Apparently, keeping a record of every chairlift wasn't enough. / @larrytheyeti3 on Instagram | I was told the ledger needed a social media presence. / Follow Larry | |
