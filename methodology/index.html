@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How the score works | The Lift Ledger</title>
+  <meta name="description" content="How The Lift Ledger scores Mt. Bachelor's lifts: what is checked, when, how each lift is weighted, what happens to missed checks, and a real day worked out in full.">
+  <link rel="canonical" href="https://www.theliftledger.com/methodology/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Lift Ledger">
+  <meta property="og:url" content="https://www.theliftledger.com/methodology/">
+  <meta property="og:title" content="How the score works | The Lift Ledger">
+  <meta property="og:description" content="Every step from a lift report to a score, with a real day you can check by hand.">
+  <meta property="og:image" content="https://www.theliftledger.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Lift Ledger's Season Lift Score for Mt. Bachelor: the average share of scheduled lift time that ran, weighted by vertical rise.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.theliftledger.com/assets/share.png">
+  <meta name="theme-color" content="#0B0838">
+  <link rel="icon" type="image/png" sizes="32x32" href="../site/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../site/img/icon-180.png">
+  <link rel="preload" as="font" type="font/woff2" href="../site/fonts/lato-900.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../site/fonts/lato-700.woff2" crossorigin>
+  <link rel="stylesheet" href="../site/css/scene.css">
+  <link rel="stylesheet" href="../site/css/replay.css">
+  <link rel="stylesheet" href="../site/css/sections.css">
+  <link rel="stylesheet" href="../site/css/ledger.css">
+  <link rel="stylesheet" href="../site/css/methodology.css">
+  <script>document.documentElement.className="js";window.LL_EARLY={};for(const f of["index","lifts"]){(LL_EARLY[f]=fetch("../data/"+f+".json?t="+Math.floor(Date.now()/3e5))).catch(()=>{})}</script>
+  <!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-BIKe1DJZdTmfZdCxAn7Tg.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body class="doc">
+<a class="skip" href="#why">Skip to the method</a>
+<header class="top">
+  <a href="../" data-back aria-label="The Lift Ledger, back to the mountain"><img src="../site/img/logo.svg" alt="" class="logo" width="178" height="50"></a>
+  <nav aria-label="Main"><a href="../" data-back>The Mountain</a><a href="./" aria-current="page">How It Works</a></nav>
+</header>
+<div class="cover">
+  <div class="in-cover">
+    <h1>How the score works.</h1>
+    <p>The question is pretty simple. How much of the time that the lifts could have been running were they actually running?</p>
+  </div>
+</div>
+<main class="book">
+  <ol class="short" aria-label="The short version">
+    <li><a href="#how-much">Taller lifts count for more.</a></li>
+    <li><a href="#status">Only time recorded as open counts.</a></li>
+    <li><a href="#season">Every open day counts the same.</a></li>
+  </ol>
+
+  <section id="why" aria-labelledby="h-why"><span id="measures"></span>
+    <div class="side by">
+      <div>
+        <h2 id="h-why">There is, however, one small complication.</h2>
+        <p>Rainbow gives you <span data-fill="ft:rainbow"></span> feet of vertical per ride. Northwest gives you <span data-fill="ft:northwest"></span>. Giving those two lifts the same weight didn’t make a whole lot of sense to me.</p>
+        <p class="strong">So taller lifts count for more.</p>
+      </div>
+      <figure id="pair"></figure>
+    </div>
+  </section>
+
+  <section id="collect" aria-labelledby="h-collect"><span id="sources"></span><span id="when"></span>
+    <h2 id="h-collect">How I collect the data</h2>
+    <p>Every 15 minutes, from 9 AM to 4 PM Pacific, I check <a href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" rel="noopener">Mt. Bachelor’s publicly available lift report</a> and record the status of each lift.</p>
+    <p>This is, of course, a perfectly normal way to spend a winter.</p>
+    <figure id="ticks"></figure>
+    <p>The results are published here every day at 5 PM Pacific. Nothing from today shows before then.</p>
+    <div class="two-up">
+      <div id="gaps">
+        <h3>Between checks</h3>
+        <p>Each lift keeps its last recorded status until the next check. If a check is missed or fails, the previous status carries forward. That can move a score either way. The day’s last status holds until the lift’s scheduled close.</p>
+        <p>My first check inside a lift’s hours also covers up to 45 minutes before it. Scheduled time that no check covers is marked as no data. It doesn’t count as open.</p>
+      </div>
+      <div id="hours">
+        <h3>Scheduled hours</h3>
+        <p>Scheduled hours are the operating hours Mt. Bachelor posts for each lift, whether or not it has opened for the season. Nothing after the posted close counts for a lift or against it.</p>
+        <p>If no hours are posted that day, I use the last ones that were. Red Chair is listed as select days only, so I give it a standard day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculate" aria-labelledby="h-calc">
+    <h2 id="h-calc">How I calculate the score</h2>
+    <div class="step" id="lifts"><h3>Which lifts count?</h3>
+      <p>Every lift with more than 300 feet of vertical drop. At Mt. Bachelor, that gives us <span data-fill="lifts"></span> lifts and a combined <span data-fill="total"></span> feet of vertical.</p>
+    </div>
+    <div class="step" id="how-much"><h3>How much does each lift count?</h3>
+      <p>Each lift’s share of the daily score is its share of the total vertical. Northwest accounts for <span data-fill="share:northwest"></span> of the score. Rainbow accounts for <span data-fill="share:rainbow"></span>.</p>
+      <p>An hour of Northwest running carries about <span data-fill="ratio"></span> times the weight of an hour of Rainbow, assuming the same scheduled hours.</p>
+      <div class="exhibit">
+        <p class="aside">For those of you who would like to check my work. Which, frankly, I encourage.</p>
+        <img class="lar" loading="lazy" src="../site/img/larry-desktop-v1.avif" width="150" height="207" alt="">
+        <table id="worth"><caption class="vh">How much each lift counts</caption><thead><tr><th scope="col">Lift</th><th scope="col">Vertical Drop</th><th scope="col">Share of Daily Lift Score</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+        <p class="fine" id="round" hidden></p>
+      </div>
+      <div class="try" id="try" role="group" aria-labelledby="h-try">
+        <h4 id="h-try">Try it</h4>
+        <p><label for="tl1">If</label> <select id="tl1" aria-label="Lift"></select> <label for="ts">were open for <output id="tp" for="ts"></output> of its scheduled day</label></p>
+        <input type="range" id="ts" min="0" max="100" step="5" value="50">
+        <p id="tr" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="step" id="status"><h3>What counts as open?</h3>
+      <p>A lift counts as open when Mt. Bachelor reports it as open. Closed lifts, holds, delays and expected openings don’t earn any credit toward the score.</p>
+      <p>There are plenty of perfectly good reasons for a lift to be closed. The score simply records whether it was available to ride.</p>
+      <ul class="signs"><li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#36B77E"/><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="#16115E" stroke-width="2.4" stroke-linecap="round"/></svg><b>Open</b> counts</li><li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#FF653F"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" fill="none" stroke="#16115E" stroke-width="2.4" stroke-linecap="round"/></svg><b>Closed</b> doesn’t</li><li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#FFC85C"/><path d="M5.5 10h9" fill="none" stroke="#16115E" stroke-width="2.4" stroke-linecap="round"/></svg><b>On hold</b> doesn’t</li><li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#8E8CB0"/><path d="M10 5.5v9M5.5 10h9" fill="none" stroke="#16115E" stroke-width="2.4" stroke-linecap="round"/></svg><b>Expected</b> doesn’t</li><li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17" stroke="currentColor" stroke-width="5" stroke-dasharray="2.5 2.5"/></svg><b>No data</b> doesn’t</li></ul>
+    </div>
+    <div class="step" id="day"><h3>How is the daily score calculated?</h3>
+      <p>I take the percentage of scheduled time each lift ran, multiply it by that lift’s share of the total vertical, and add everything together.</p>
+      <p>Here is a real one. Pick any day you like.</p>
+      <div class="exhibit" id="worked">
+        <div class="pickday"><button id="dprev" aria-label="Previous open day"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><select id="dsel" aria-label="Day to work out"></select><button id="dnext" aria-label="Next open day"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <p class="sum" id="dsum"></p>
+        <div id="charts"></div>
+        <button class="cmp" id="cmp" aria-pressed="false" hidden></button>
+        <div class="scroll" tabindex="0" role="region" aria-label="The day, worked out"><table id="example"><thead><tr><th scope="col">Lift</th><th scope="col">Share of vertical</th><th scope="col">Time open</th><th scope="col">Points</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+        <p id="take"></p>
+        <p class="fine">Shown to two decimals. The score adds the unrounded numbers and rounds once, at the end, so a column can miss its total by a hundredth or two.</p>
+        <p><a class="go" id="onmt" href="../"><span>See this day on the mountain</span> <svg class="ar" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M1 7h18M13.5 1.5L19 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+    </div>
+    <div class="step" id="season"><h3>How is the season score calculated?</h3>
+      <p>Add up every daily score and divide by the number of days the mountain has been open.</p>
+      <p>A day counts as soon as any public lift opens. Opening day carries exactly the same weight as a powder day in February. Chipmunk Carpet is only for ski school, so it can’t open a day by itself. A season runs from August 1 to July 31.</p>
+      <div class="exhibit" id="s-sum">
+        <p id="sum"></p>
+        <div class="lvb"><button class="pill" id="lev"><span></span></button><p id="lvn" role="status"></p></div>
+        <div id="avg" role="img"></div>
+        <p class="sum" id="divide"></p>
+        <details id="every"><summary>Every day, added up</summary><div></div></details>
+        <p id="trio" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranking" aria-labelledby="h-ranking">
+    <h2 id="h-ranking">How the lifts are ranked</h2>
+    <p>Each lift’s number is the average share of its scheduled time it was open, across every open day. Vertical doesn’t weigh in here. Ties go to the taller lift. A lift ran on a day if any check inside its hours found it open. <a href="../#s-lifts">See the ranking</a>.</p>
+  </section>
+
+  <section id="limits" aria-labelledby="h-limits">
+    <h2 id="h-limits">A few things worth mentioning.</h2>
+    <p>A low score doesn’t necessarily mean it was a bad day to go skiing. Some of my best days on the mountain have been spent lapping the same chair.</p>
+    <p>The score also doesn’t tell you whether a lift should have been open. Wind, snow coverage, avalanche mitigation, maintenance and a long list of other things go into those decisions. I’ll leave those to the people who know what they’re doing.</p>
+    <p>Every tracked lift is included from opening day, even the ones that typically open later in the season. Northwest and Summit alone account for <span data-fill="pair-share"></span> of the score, so that makes a pretty big difference early in the winter.</p>
+    <p>And because I check every 15 minutes, a brief closure or opening between checks may go unrecorded. I write down what the lift report says. I can’t see whether the chairs were turning.</p>
+    <p>All I’m keeping track of is how often the lifts ran.</p>
+    <p>What you choose to do with that information over a beer is entirely up to you.</p>
+  </section>
+
+  <section id="changes" aria-labelledby="h-changes">
+    <h2 id="h-changes">What has changed</h2>
+    <dl><dt>December 30, 2026</dt><dd>Checks run until 4 PM Pacific. They used to end at 3:30 PM. Earlier scores did not change.</dd>
+    <dt>December 29, 2026</dt><dd>Scores are weighted by vertical. Every earlier day was scored again the same way.</dd></dl>
+  </section>
+  <p class="home"><a class="go" href="../" data-back><span>Back to The Mountain</span> <svg class="ar" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M1 7h18M13.5 1.5L19 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+</main>
+<footer id="s-larry" class="snowy"><span id="who"></span>
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="wrap">
+    <picture><source type="image/avif" srcset="../site/img/larry-apres.avif"><img loading="lazy" width="270" height="252" src="../site/img/larry-apres.webp" alt="Larry the yeti in a deck chair with a mug"></picture>
+    <div>
+      <p class="bye">Anyway, that’s the ledger. I’m going skiing.</p>
+      <ul class="links">
+        <li><a href="../" data-back>Back to The Mountain</a></li>
+        <li><a href="https://www.instagram.com/larrytheyeti3/" rel="noopener">Larry on Instagram</a></li>
+        <li><a href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" rel="noopener">Mt. Bachelor’s official lift report, for conditions right now</a></li>
+      </ul>
+      <p class="fine"><b>The Lift Ledger is independent and is not affiliated with Mt. Bachelor.</b> It is a record, updated daily at 5 PM Pacific. It is not live. Lift status and hours come from Mt. Bachelor’s public lift report. Terrain is from USGS elevation data. Lift, run and forest positions © OpenStreetMap contributors. The sky and foreground are artwork.</p>
+    </div>
+  </div>
+</footer>
+<p id="say" class="vh" role="status" aria-live="polite"></p>
+<p id="toast" role="status" hidden></p>
+<noscript><p class="nojs">The words are all here. The numbers in the tables are worked out from the live record, and that needs JavaScript.</p></noscript>
+<script src="../app.js" defer></script>
+<script src="../site/js/core.js" defer></script>
+<script src="../site/js/record.js" defer></script>
+<script src="../site/js/data.js" defer></script>
+<script src="../site/js/season.js" defer></script>
+<script src="../site/js/methodology.js" defer></script>
+</body>
+</html>
