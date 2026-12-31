@@ -315,6 +315,7 @@
           (st ? ' sta' : '') +
           (R && LL.hot?.has(l.id) ? ' hot' : '') +
           (st && up ? ' up' : '') +
+          (st && W < 600 && (stage === 1 || (stage === 2 && W < 375)) ? ' ft' : '') +
           (t.classList.contains('hv') ? ' hv' : '');
       if (t._c !== c) {
         t._c = c;
