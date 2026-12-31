@@ -102,7 +102,7 @@ body.loading .sum {
   color: var(--sun);
 }
 .intro h1 {
-  font-size: clamp(28px, 10.45vw, 42px);
+  font-size: clamp(28px, 10.45vw, 46px);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.03em;
