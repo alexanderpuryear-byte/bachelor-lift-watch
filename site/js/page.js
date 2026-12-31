@@ -398,7 +398,8 @@
       B.className = 'empty';
       LL.geo();
       LL.html(q('#n1'), '');
-      LL.html(q('.open .none1') || q('#sc'), 'No open day in the record. The ledger starts with the first day a public lift runs, at 5 PM Pacific.');
+      LL.html(q('.none1') || q('#sc'), 'No open day in the record. The ledger starts with the first day a public lift runs, at 5 PM Pacific.');
+      LL.openGeo(LL.G);
       return;
     }
     S.load = LL.missing.length ? 'partial' : 'ready';

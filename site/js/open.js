@@ -9,7 +9,7 @@
     B = document.body,
     stage = q('.stage'),
     sum = q('#sum1'),
-    cable = q('.cable'),
+    cable = q('.ropeway'),
     PT = ['#n1', '#l1', '#n2', '#l2'].map((s) => q(s)),
     O = (LL.O = { lead: 0, p: 0, y0: 0 });
   /* the browser runs the scroll animations itself where it can. elsewhere the same keyframes are stepped from here */
@@ -34,8 +34,11 @@
       svh = probe.offsetHeight || innerHeight;
     /* a browser may keep running the old positions until the timeline is set up again */
     root.classList.remove('sda');
+    root.classList.add('set');
+    paused = [];
     O.y0 = stage.getBoundingClientRect().top + scrollY;
     stage.classList.toggle('wide', !G.tall);
+    stage.classList.toggle('low', G.sm);
     css('sky', (G.tall ? G.art.h * (W < 600 ? 0.108 : 0.1) : 0) + 'px');
     css('sky1', (G.tall ? G.art.h * (W < 600 ? 0.088 : 0.08) : 0) + 'px');
     if (big) {
@@ -49,9 +52,10 @@
     const room = Math.min(W - (mob ? 36 : 120), 1100),
       need = PT[1].offsetParent ? sum.scrollWidth : 0;
     if (need > room) sum.style.setProperty('--fit', (room / need).toFixed(3));
-    const words = at(sum)[1] + sum.offsetHeight;
+    const last = sum.offsetHeight ? sum : q('.none1').offsetHeight ? q('.none1') : q('.intro h1'),
+      words = at(last)[1] + last.offsetHeight;
     /* the summit stands clear of the words, and the day's report waits below the first screen */
-    const summit = Math.max(words + (svh < 520 ? 30 : mob ? clamp(svh * 0.13, 72, 116) : clamp(svh * 0.1, 64, 110)), G.summit + svh - G.g0 + 26);
+    const summit = Math.max(words + (svh < 520 ? 30 : mob ? clamp(svh * 0.13, 72, 116) : clamp(svh * 0.1, 64, 110)), G.summit + svh - G.g0 + (G.sm ? -60 : 26));
     const lead = (O.lead = Math.round(Math.max(120, summit - G.summit)));
     css('lead', lead + 'px');
     css('y0', O.y0 + 'px');
@@ -96,27 +100,43 @@
   const lerp = LL.lerp;
 
   /* ---------- progress. the lines are drawn from here, everything else is a keyframe in open.css */
+  const NAMES = new Set(['hush0', 'hush1', 'shrink', 'tuck', 'late', 'sooner', 'arrive', 'gone', 'away', 'climb', 'lower', 'giveway']);
   let raf = 0,
-    was = -1;
+    was = -1,
+    kind = '',
+    paused = [];
   const step = () => {
     raf = 0;
     const p = O.lead ? clamp((scrollY - O.y0) / O.lead) : 1;
     O.p = p;
     /* with motion turned down there is no travel. it is one state or the other */
-    const u = S.reduced ? (p < 0.55 ? 0 : 1) : p,
+    const u = S.reduced ? (p < 0.2 ? 0 : 1) : p,
       r = clamp((u - 0.5) / 0.38);
-    if ((!NATIVE || S.reduced) && u !== was) css('p', (was = u).toFixed(4));
-    if (NATIVE && !S.reduced && !root.classList.contains('sda')) {
+    /* moving each paused animation to its place costs far less than a variable the whole page inherits */
+    if (!NATIVE || S.reduced || !O.lead) {
+      const k = B.className;
+      if (k !== kind || !paused.length) {
+        kind = k;
+        paused = document.getAnimations().filter((a) => NAMES.has(a.animationName));
+        was = -1;
+      }
+      if (u !== was) {
+        was = u;
+        for (const a of paused) a.currentTime = u * 1000;
+      }
+    }
+    if (NATIVE && !S.reduced && O.lead && !root.classList.contains('sda')) {
       void root.offsetWidth;
       root.classList.add('sda');
     }
-    B.dataset.at = p < 0.55 ? 'sky' : 'mountain';
+    B.dataset.at = u < 0.55 ? 'sky' : 'mountain';
     if (LL.V.r !== r) {
       LL.V.r = r;
       LL.frame();
     }
   };
-  LL.step1 = step;
+  /* a lift, the math or a replay swaps what stands up there, so the new pieces are put in their places too */
+  new MutationObserver(() => (!NATIVE || S.reduced || !O.lead) && B.className !== kind && step()).observe(B, { attributeFilter: ['class'] });
   addEventListener(
     'scroll',
     () => {
@@ -137,7 +157,7 @@
       quiet = 0;
       const d = clamp((scrollY - from) / 160, -1, 1) * 2.4;
       if (Math.abs(d) < 0.5 || O.p >= 0.7) return;
-      q('.car').animate?.([0, d, -d * 0.6, d * 0.3, 0].map((a) => ({ rotate: a.toFixed(2) + 'deg' })), { duration: 2200, easing: 'ease-in-out' });
+      q('.seat').animate?.([0, d, -d * 0.6, d * 0.3, 0].map((a) => ({ rotate: a.toFixed(2) + 'deg' })), { duration: 2200, easing: 'ease-in-out' });
     }, 90);
   };
 
@@ -151,7 +171,8 @@
     q('#dd').focus({ preventScroll: true });
   };
   /* someone moving by keyboard or screen reader reaches the lifts before they have scrolled. take the page along */
-  for (const e of ['#labels', '.key', '.season', '.how'])
+  for (const e of ['#labels', '.key', '.season', '.how', '#day', '#tl'])
     q(e).addEventListener('focusin', () => O.p < 0.98 && scrollY < LL.atMountain() && LL.toMountain(true));
+  if (!window.ART) root.classList.add('set');
   if (location.hash.length < 2) root.classList.add('fresh1');
 })();

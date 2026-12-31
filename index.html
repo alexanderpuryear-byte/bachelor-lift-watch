@@ -52,16 +52,17 @@
 </header></div>
 <main id="home">
 <div class="stage">
-  <section class="open" aria-label="The season so far">
+  <section class="intro" aria-label="The season so far">
     <p class="place">Mt. Bachelor</p>
     <h1>How often did the <span class="nb">lifts <span class="act1">actually<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 9.500C38 4.800 86 3.400 128 5.200C156 6.400 178 6.200 196 3.600C170 8.200 120 8.800 74 9.600"/></svg></span> run?</span></h1>
     <div class="sum" id="sum1">
-      <a class="st" href="methodology/"><span class="pt n" id="n1"></span> <span class="pt l" id="l1">Season Lift Score</span></a>
-      <button class="st" data-season><span class="pt n" id="n2"></span> <span class="pt l" id="l2">Days open</span></button>
+      <a class="fig" href="methodology/"><span class="pt n" id="n1">&nbsp;</span> <span class="pt l" id="l1">Season Lift Score</span></a>
+      <button class="fig" data-season><span class="pt n" id="n2">&nbsp;</span> <span class="pt l" id="l2">Days open</span></button>
       <i class="dv" aria-hidden="true"></i>
     </div>
     <p class="none1"></p>
-    <div class="cable" aria-hidden="true"><svg><path/></svg><div class="go"><div class="drift"><div class="car">
+    <div class="fail" id="fail" role="alert" hidden><p class="k">The ledger didn’t load.</p><p>The record is fine. The connection probably isn’t.</p><button class="add" id="retry"><span>Try again</span></button></div>
+    <div class="ropeway" aria-hidden="true"><svg><path/></svg><div class="go"><div class="drift"><div class="seat">
       <svg viewBox="0 0 220 330"><path class="grip" d="M95 6h30"/><path d="M110 8v26q0 10-6 14t-6 14v12"/><path d="M22 268L41 92q2-16 16-16h106q14 0 16 16l19 176"/><path class="thin" d="M36 196H184M33 222H187"/><rect x="17" y="262" width="186" height="17" rx="8.500"/></svg>
       <picture class="leg a"><source type="image/avif" srcset="site/img/larry-phone-v1.avif"><img src="site/img/larry-phone-v1.webp" alt="" decoding="async" fetchpriority="low" width="342" height="480"></picture><picture class="leg b"><source type="image/avif" srcset="site/img/larry-phone-v1.avif"><img src="site/img/larry-phone-v1.webp" alt="" decoding="async" fetchpriority="low" width="342" height="480"></picture><picture class="bod"><source type="image/avif" srcset="site/img/larry-phone-v1.avif"><img src="site/img/larry-phone-v1.webp" alt="" decoding="async" fetchpriority="low" width="342" height="480"></picture></div></div></div></div>
     <button class="down" id="down" aria-label="Go to the mountain and the daily report"><svg viewBox="0 0 34 18" width="34" height="18" aria-hidden="true"><path d="M3 3l14 11L31 3" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -73,7 +74,6 @@
  <svg id="lines" aria-hidden="true"></svg>
  <div id="fg"><picture><source media="(max-width:599px),(max-aspect-ratio:13/16) and (max-width:1130px)" type="image/avif" srcset="site/art/snow-phone-880.avif 880w, site/art/snow-phone-1320.avif 1320w" sizes="100vw"><source type="image/avif" srcset="site/art/snow-desktop-1920.avif 1920w, site/art/snow-desktop-2880.avif 2880w, site/art/snow-desktop-3840.avif 3840w" sizes="100vw"><source media="(max-width:599px),(max-aspect-ratio:13/16) and (max-width:1130px)" type="image/webp" srcset="site/art/snow-phone-880.webp 880w, site/art/snow-phone-1320.webp 1320w" sizes="100vw"><img fetchpriority="low" src="site/art/snow-desktop-1920.webp" srcset="site/art/snow-desktop-1920.webp 1920w, site/art/snow-desktop-2880.webp 2880w, site/art/snow-desktop-3840.webp 3840w" sizes="100vw" alt="" decoding="async"></picture></div><div id="labels"></div>
     <div class="season"><h2 class="k" id="sk"></h2><p class="n" id="sn"></p><div class="c" id="sc"></div></div>
-    <div class="fail" id="fail" role="alert" hidden><p class="k">The ledger didn’t load.</p><p>The record is fine. The connection probably isn’t.</p><button class="add" id="retry"><span>Try again</span></button></div>
     <div class="key" id="key" role="group" aria-label="How to read a lift line"></div>
     <div class="how" id="how"></div>
    <div class="day" id="day"><div class="when"><button data-step="-1" aria-label="Previous open day"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2><button id="dd" aria-haspopup="dialog"><span></span><svg viewBox="0 0 14 9" width="14" height="9" aria-hidden="true"><path d="M1.5 1.5L7 7l5.500-5.500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2><button data-step="1" aria-label="Next open day"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="latest" id="latest"><span></span><svg class="ar" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M1 7h18M13.5 1.5L19 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>

@@ -17,6 +17,12 @@
   overflow: visible;
   background: none;
 }
+/* nothing shows until it has its place, so nothing jumps */
+html:not(.set) .scene,
+html:not(.set) .ropeway,
+body.loading .sum {
+  visibility: hidden;
+}
 
 /* ---------- the logo stays with you until the mountain has arrived */
 .topw {
@@ -71,7 +77,7 @@
 }
 
 /* ---------- the words */
-.open {
+.intro {
   position: absolute;
   z-index: 6;
   top: 0;
@@ -82,8 +88,8 @@
   text-align: center;
   pointer-events: none;
 }
-.open a,
-.open button {
+.intro a,
+.intro button {
   pointer-events: auto;
 }
 .place {
@@ -95,7 +101,7 @@
   text-transform: uppercase;
   color: var(--sun);
 }
-.open h1 {
+.intro h1 {
   font-size: clamp(28px, 10.45vw, 42px);
   font-weight: 900;
   line-height: 1.05;
@@ -103,7 +109,7 @@
   margin: clamp(10px, 2.3svh, 22px) auto 0;
   text-wrap: balance;
 }
-.open .nb {
+.intro .nb {
   white-space: nowrap;
 }
 .act1 {
@@ -136,7 +142,7 @@
   width: max-content;
   margin: clamp(18px, 4.3svh, 40px) auto 0;
 }
-.st {
+.fig {
   display: block;
   color: #fff;
   text-align: center;
@@ -181,7 +187,7 @@
   text-decoration: underline 1px rgba(255, 255, 255, 0.42);
   text-underline-offset: 5px;
 }
-.st:hover .l {
+.fig:hover .l {
   text-decoration-color: #fff;
 }
 .dv {
@@ -193,31 +199,49 @@
   background: rgba(255, 255, 255, 0.5);
   transform: translate(var(--dx), var(--dy));
 }
+.empty .sum,
+.empty .down,
+.failed .sum,
+.failed .down,
+.failed .seat {
+  display: none;
+}
+.intro .fail {
+  position: static;
+  max-width: 460px;
+  margin: 22px auto 0;
+}
+.intro .fail .k {
+  font-size: 28px;
+}
+.fail:not([hidden]) ~ .ropeway {
+  display: none;
+}
 .none1:empty {
   display: none;
 }
 .none1 {
   max-width: 420px;
-  margin: 10px auto;
+  margin: 24px auto 0;
   font-size: 18px;
 }
 
 /* ---------- Larry on his way up. artwork, not a control: nothing here can be pressed or dragged */
-.cable {
+.ropeway {
   position: absolute;
   inset: 0;
   height: calc(var(--lead) + 100svh);
   overflow: visible;
   pointer-events: none;
 }
-.cable > svg {
+.ropeway > svg {
   position: absolute;
   left: 0;
   top: 0;
   width: 100%;
   overflow: visible;
 }
-.cable > svg path {
+.ropeway > svg path {
   fill: none;
   stroke: #fff;
   stroke-opacity: 0.85;
@@ -236,8 +260,8 @@
 .drift {
   transform: translate(calc(var(--cx) * 0.735), calc(var(--cy) * 0.735));
 }
-.car {
-  --w: 84px;
+.seat {
+  --w: 100px;
   position: absolute;
   width: var(--w);
   aspect-ratio: 220/330;
@@ -245,10 +269,10 @@
   top: calc(var(--w) * -0.028);
   transform-origin: 50% 2%;
 }
-.car > * {
+.seat > * {
   position: absolute;
 }
-.car > svg {
+.seat > svg {
   inset: 0;
   width: 100%;
   height: 100%;
@@ -259,34 +283,37 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.car .grip {
+.seat > svg * {
+  opacity: 1;
+  stroke-opacity: 1;
+}
+.seat .grip {
   stroke-width: 11;
 }
-.car .thin {
+.seat .thin {
   stroke-width: 4;
-  opacity: 0.8;
 }
-.car rect {
+.seat rect {
   fill: #2a2390;
 }
-.car picture {
+.seat picture {
   width: 64%;
   left: 19%;
   top: 30%;
 }
-.car img {
+.seat img {
   width: 100%;
   height: auto;
 }
-.car .bod {
+.seat .bod {
   clip-path: polygon(0 0, 100% 0, 100% 86%, 74% 86%, 70% 81.5%, 50% 82%, 22% 81.5%, 16% 78%, 0 78%);
 }
-.car .leg {
+.seat .leg {
   transform-origin: 36% 78%;
   clip-path: polygon(0 78%, 48.2% 78%, 48.2% 100%, 0 100%);
   translate: 0 3%;
 }
-.car .leg.b {
+.seat .leg.b {
   transform-origin: 62% 78%;
   clip-path: polygon(48.2% 78%, 100% 78%, 100% 100%, 48.2% 100%);
 }
@@ -345,11 +372,11 @@
 /* ---------- the keyframes */
 @keyframes hush1 {
   0%,
-  4% {
+  2% {
     opacity: 1;
     transform: none;
   }
-  24%,
+  15%,
   100% {
     opacity: 0;
     transform: translateY(-14px);
@@ -392,6 +419,16 @@
     opacity: 0;
   }
 }
+@keyframes sooner {
+  0%,
+  3% {
+    opacity: 0;
+  }
+  30%,
+  100% {
+    opacity: 1;
+  }
+}
 @keyframes arrive {
   0%,
   46% {
@@ -431,6 +468,7 @@
   64%,
   100% {
     opacity: 0;
+    visibility: hidden;
   }
 }
 @keyframes climb {
@@ -462,11 +500,11 @@
   }
 }
 .place,
-.open h1,
+.intro h1,
 .pt,
 .dv,
 .down,
-.cable,
+.ropeway,
 .go,
 #back,
 #labels,
@@ -475,23 +513,30 @@
 .season,
 .how,
 .dimw,
-.scene #larry {
-  animation: 1s linear calc(var(--p) * -1s) both paused;
+.scene #larry,
+.low .scene > .day,
+.low #tl {
+  animation: var(--an) 1s linear calc(var(--p) * -1s) both paused !important;
 }
-.open h1 {
-  animation-name: hush1;
+.intro h1 {
+  --an: hush1;
 }
 .place {
-  animation-name: hush0;
+  --an: hush0;
 }
 .pt {
-  animation-name: shrink;
+  --an: shrink;
 }
 .pt.l {
-  animation-name: tuck;
+  --an: tuck;
 }
 .scene #larry {
-  animation-name: arrive;
+  --an: arrive;
+}
+/* on a small screen the mountain gets the room, and the day's report fades in as it rises */
+.low .scene > .day,
+.low #tl {
+  --an: sooner;
 }
 .dv,
 #labels,
@@ -500,26 +545,26 @@
 .season,
 .how,
 .dimw {
-  animation-name: late;
+  --an: late;
 }
 .down {
-  animation-name: gone;
+  --an: gone;
 }
-.cable {
-  animation-name: away;
+.ropeway {
+  --an: away;
 }
 .go {
-  animation-name: climb;
+  --an: climb;
 }
 #back {
-  animation-name: lower;
+  --an: lower;
 }
 .sda .place,
-.sda .open h1,
+.sda .intro h1,
 .sda .pt,
 .sda .dv,
 .sda .down,
-.sda .cable,
+.sda .ropeway,
 .sda .go,
 .sda #back,
 .sda #labels,
@@ -528,27 +573,29 @@
 .sda .season,
 .sda .how,
 .sda .dimw,
-.sda .scene #larry {
-  animation-duration: auto;
-  animation-delay: 0s;
-  animation-play-state: running;
-  animation-timeline: scroll(root block);
-  animation-range: var(--y0) calc(var(--y0) + var(--lead));
+.sda .scene #larry,
+.sda .low .scene > .day,
+.sda .low #tl {
+  animation-duration: auto !important;
+  animation-delay: 0s !important;
+  animation-play-state: running !important;
+  animation-timeline: scroll(root block) !important;
+  animation-range: var(--y0) calc(var(--y0) + var(--lead)) !important;
 }
 /* the math, a replay and one lift put their own words up there, so the season's two numbers step aside */
 .v-score .sum,
 .v-replay .sum,
 .fl .sum {
-  animation: giveway 1s linear calc(var(--p) * -1s) both paused;
+  animation: giveway 1s linear calc(var(--p) * -1s) both paused !important;
 }
 .sda .v-score .sum,
 .sda .v-replay .sum,
 .sda .fl .sum {
-  animation-duration: auto;
-  animation-delay: 0s;
-  animation-play-state: running;
-  animation-timeline: scroll(root block);
-  animation-range: var(--y0) calc(var(--y0) + var(--lead));
+  animation-duration: auto !important;
+  animation-delay: 0s !important;
+  animation-play-state: running !important;
+  animation-timeline: scroll(root block) !important;
+  animation-range: var(--y0) calc(var(--y0) + var(--lead)) !important;
 }
 [data-at="sky"] #labels,
 [data-at="sky"] .lift .hit {
@@ -567,7 +614,7 @@
   .fresh1 body:not(.loading) .drift {
     animation: glide 4.8s cubic-bezier(0.2, 0.55, 0.3, 1) backwards;
   }
-  .fresh1 body:not(.loading) .car {
+  .fresh1 body:not(.loading) .seat {
     animation: hang 4.8s ease-in-out;
   }
   .fresh1 body:not(.loading) .leg {
@@ -672,12 +719,12 @@
 
 /* ---------- the wide painting has its evening glow lower down, so its sky carries on from deep blue */
 .wide #back::before {
-  background: linear-gradient(to top, #18125f 0, #18125f 60px, #130f54 260px, #0f0b49 520px, #0c0940);
+  background: linear-gradient(to top, #15105a 0, #100c4d 80px, #0e0b47 320px, #0c0940 700px);
 }
 
 /* ---------- tablets */
 @media (min-width: 600px) and (max-width: 899px) {
-  .open h1 {
+  .intro h1 {
     font-size: clamp(34px, min(7.6vw, 9svh), 64px);
   }
   .sum .n {
@@ -690,13 +737,13 @@
     left: auto !important;
     right: var(--px) !important;
   }
-  .car {
+  .seat {
     --w: clamp(72px, 11svh, 112px);
   }
 }
 @media (max-width: 599px) and (max-height: 700px) {
-  .car {
-    --w: 72px;
+  .seat {
+    --w: 80px;
   }
 }
 
@@ -733,6 +780,9 @@
     margin: 0 !important;
     max-width: none !important;
   }
+  body:not(.big) .season .c .lk::after {
+    inset: -15px -8px;
+  }
   body.fl:not(.big) .key,
   body.v-replay:not(.big) .key {
     top: 133px !important;
@@ -752,9 +802,26 @@
   }
 }
 
+/* a phone on its side: the statuses stand beside those words, not under them */
+@media (min-width: 600px) and (max-width: 899px) {
+  body.fl:not(.big) .wide .season,
+  body.v-replay:not(.big) .wide .season {
+    right: auto !important;
+  }
+  body.v-replay:not(.big) .wide .season .c {
+    white-space: nowrap;
+  }
+  body.fl:not(.big) .wide .key,
+  body.v-replay:not(.big) .wide .key {
+    top: 62px !important;
+    left: auto !important;
+    right: var(--px) !important;
+  }
+}
+
 /* ---------- laptops and up: wider, not only bigger */
 @media (min-width: 900px) {
-  .open {
+  .intro {
     padding-top: calc(58px + 4.6svh);
   }
   .place {
@@ -762,7 +829,7 @@
     letter-spacing: 0.42em;
     margin-right: -0.42em;
   }
-  .open h1 {
+  .intro h1 {
     font-size: clamp(42px, min(8.8svh, 6.4vw), 104px);
     line-height: 1;
     margin-top: clamp(8px, 2svh, 22px);
@@ -771,7 +838,7 @@
     stroke-width: 6;
   }
   .sum {
-    margin-top: clamp(16px, 3.8svh, 46px);
+    margin-top: clamp(16px, 4.4svh, 54px);
     gap: calc(clamp(56px, 6vw, 110px) * var(--fit));
   }
   .sum .n {
@@ -782,7 +849,7 @@
     font-size: clamp(16px, 2.1svh, 22px);
     margin-top: clamp(4px, 1svh, 12px);
   }
-  .car {
+  .seat {
     --w: clamp(92px, 12.5svh, 140px);
   }
   .down {
@@ -806,28 +873,29 @@
   position: static;
   height: auto;
 }
-.big .open {
+.big .intro {
   position: static;
   height: auto;
   padding: 20px 16px 28px;
   background: #16115e;
 }
-.big .open h1,
-.big .open .nb {
+.big .intro h1,
+.big .intro .nb {
   white-space: normal;
 }
 .big .sum {
   display: grid;
   width: auto;
 }
-.big .cable,
+.big #back::before,
+.big .ropeway,
 .big .down,
 .big .dv {
   display: none;
 }
 .big .pt,
 .big .place,
-.big .open h1,
+.big .intro h1,
 .big .key,
 .big .season,
 .big .how,
