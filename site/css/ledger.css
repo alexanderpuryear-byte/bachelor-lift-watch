@@ -1,0 +1,416 @@
+/* Two materials below the mountain. The night is the mountain's. The paper is Larry's: ruled in violet, one coral margin.
+   Then the base: the real mountain once more, and the snow in front of it. Both pages use this file. */
+
+h2 {
+  text-wrap: balance;
+}
+
+/* ---------- the two destinations */
+.top nav a[aria-current="page"]::after {
+  transform: none;
+}
+.top nav a:not([aria-current="page"]) {
+  color: var(--violet-20);
+}
+.top nav a:not([aria-current="page"]):hover {
+  color: #fff;
+}
+.top nav a {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 899px) {
+  .top nav a {
+    font-size: 15px;
+    padding: 11px 8px;
+  }
+  .top nav a::after {
+    left: 8px;
+    right: 8px;
+  }
+}
+@media (max-width: 359px) {
+  .top > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .top {
+    padding-left: 10px;
+  }
+  .top .logo {
+    width: 98px;
+  }
+  .top nav a {
+    font-size: 14px;
+    padding: 11px 6px;
+  }
+  .top nav a::after {
+    left: 6px;
+    right: 6px;
+  }
+}
+
+/* ---------- a page from the ledger. everything written sits on its rules */
+.sheet {
+  --rule: 36px;
+  position: relative;
+  color: var(--midnight);
+  background:
+    linear-gradient(90deg, transparent 43px, rgba(255, 101, 63, 0.55) 43px 45px, transparent 45px),
+    repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), #dddbea calc(var(--rule) - 1px) var(--rule)) 0 14px,
+    var(--paper);
+  border-radius: 3px;
+  padding: 14px 28px calc(var(--rule) - 10px) 64px;
+  box-shadow: 0 18px 50px rgba(5, 3, 30, 0.45);
+}
+.sheet > * {
+  position: relative;
+}
+@media (max-width: 899px) {
+  .sheet {
+    --rule: 32px;
+    padding-left: 44px;
+    padding-right: 18px;
+    background:
+      linear-gradient(90deg, transparent 28px, rgba(255, 101, 63, 0.55) 28px 30px, transparent 30px),
+      repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), #dddbea calc(var(--rule) - 1px) var(--rule)) 0 14px,
+      var(--paper);
+  }
+}
+
+/* ---------- the day: what ran on the left, what people said on the right */
+.duo {
+  display: grid;
+  gap: 44px 72px;
+}
+@media (min-width: 1100px) {
+  .duo.said {
+    grid-template-columns: minmax(0, 1fr) 456px;
+    align-items: start;
+  }
+  .duo.said .ax,
+  .duo.said .st {
+    grid-template-columns: 140px 1fr 118px;
+    column-gap: 20px;
+  }
+  .duo.said .sheet {
+    margin-top: 34px;
+  }
+  .duo.all {
+    grid-template-columns: 1fr;
+  }
+}
+#group h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: var(--rule);
+}
+#group blockquote {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#gone blockquote {
+  font-size: 29px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: var(--rule);
+  margin-top: var(--rule);
+}
+#gone blockquote p {
+  text-indent: -0.42em;
+}
+#gone blockquote p::before {
+  content: "“";
+}
+#gone blockquote p::after {
+  content: "”";
+}
+#gone.long blockquote {
+  font-size: 23px;
+}
+#group cite {
+  display: block;
+  font-size: 16px;
+  font-style: normal;
+  color: #55527a;
+}
+#gone cite {
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: var(--rule);
+}
+#gmore summary {
+  font-size: 17px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+#gmore {
+  margin-top: 14px;
+}
+#gmore > div {
+  background: var(--paper);
+  margin: 10px 0 0;
+  columns: 3 300px;
+  column-gap: 44px;
+}
+#gmore blockquote {
+  break-inside: avoid;
+  padding: 14px 0 16px;
+  font-size: 17px;
+  line-height: 1.5;
+  border-top: 1px solid #c9c6dc;
+}
+.att {
+  font-size: 15px;
+  line-height: 1.45;
+  margin-top: 10px;
+  color: #55527a;
+  background: var(--paper);
+}
+
+/* ---------- the lift keeps going down past the page's middle */
+.ridge.a {
+  height: 330px;
+  background-size:
+    max(100%, 1500px) 330px,
+    max(100%, 1500px) 220px;
+}
+.ridge.a.in {
+  background-image: url(../img/lift-line.svg), url(../img/trees-a.svg);
+}
+@media (max-width: 899px) {
+  .ridge.a {
+    height: 190px;
+    background-size:
+      1100px 190px,
+      900px 130px;
+  }
+}
+
+/* ---------- the season, as a range: one step a day, white where a day stands above the average */
+#avg .rock {
+  fill: url(#rock);
+}
+#avg .over {
+  fill: #fff;
+}
+#avg .under {
+  stroke: #fff;
+  opacity: 0.6;
+}
+#avg .aln {
+  stroke: var(--alpine-gold);
+  stroke-width: 2.5;
+}
+#avg .asel {
+  fill: var(--alpine-gold);
+}
+
+/* ---------- the base: the mountain again, then snow */
+.horizon {
+  position: relative;
+  height: min(46vw, 660px);
+  overflow: hidden;
+  background: var(--night-deep);
+}
+.in > .horizon,
+.horizon.in {
+  background:
+    linear-gradient(var(--night-1), rgba(13, 10, 66, 0) 30%),
+    image-set(url(../art/flat-desktop-1440.avif) type("image/avif"), url(../art/flat-desktop-1440.webp) type("image/webp")) 50% 12% / max(100%, 1100px) auto
+      no-repeat var(--night-deep);
+}
+.horizon::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: min(18vw, 260px);
+}
+.in > .horizon::after,
+.horizon.in::after {
+  background: url(../img/snow-base.svg) 50% 100% / max(100%, 1700px) 100% no-repeat;
+}
+.snowy {
+  background: var(--violet-20);
+  color: var(--midnight);
+}
+.snowy :focus-visible {
+  outline-color: var(--midnight);
+}
+.s-ig h2 {
+  font-size: clamp(38px, 4.4vw, 64px);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.s-ig .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px 64px;
+  align-items: center;
+  padding-top: 40px;
+  padding-bottom: 72px;
+}
+.s-ig .lead {
+  color: var(--midnight);
+}
+.iglink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-top: 14px;
+  font-weight: 900;
+  font-size: 18px;
+  text-underline-offset: 5px;
+}
+/* the room the feed will need, held before it arrives */
+#feed {
+  min-height: 560px;
+  min-width: 0;
+  position: relative;
+}
+#feed .wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 18px;
+}
+#feed.ready .wait,
+#feed.asleep .wait {
+  display: none;
+}
+#feed.off {
+  min-height: 0;
+}
+#feed.off .wait {
+  position: static;
+  justify-items: start;
+  text-align: left;
+  place-content: start;
+  max-width: 460px;
+}
+#feed.off .wait b {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+footer.snowy {
+  padding: 24px 0 72px;
+}
+footer .hi,
+footer .bye {
+  color: var(--midnight);
+}
+footer .fine,
+footer .fine b {
+  color: #3b3769;
+}
+footer .fine b {
+  color: var(--midnight);
+}
+@media (max-width: 899px) {
+  .horizon {
+    height: 400px;
+  }
+  .in > .horizon,
+  .horizon.in {
+    background:
+      linear-gradient(var(--night-1), rgba(13, 10, 66, 0) 30%),
+      image-set(url(../art/flat-desktop-1440.avif) type("image/avif"), url(../art/flat-desktop-1440.webp) type("image/webp")) 50% 0 / 780px auto no-repeat
+        var(--night-deep);
+  }
+  .horizon::after {
+    height: 150px;
+  }
+  .in > .horizon::after,
+  .horizon.in::after {
+    background-size: 1100px 100%;
+  }
+  .s-ig h2 {
+    font-size: 34px;
+  }
+  .s-ig .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+  footer.snowy {
+    padding: 12px 0 56px;
+  }
+}
+
+/* ---------- touch and arrival. one small answer to each hand, nothing that waits */
+button:active:not(:disabled),
+.top nav a:active,
+.act:active,
+.links a:active,
+.iglink:active {
+  translate: 0 1px;
+}
+details[open] > div {
+  animation: opened 0.26s var(--e-out);
+}
+@keyframes opened {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+#toast {
+  animation: arrive 0.22s var(--e-out);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+/* between the two pages the logo stays put and the rest crosses over, where the browser can */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .top .logo {
+    view-transition-name: logo;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.2s;
+  }
+}
+.big .duo,
+.big .s-ig .wrap {
+  display: block;
+}
+.big .sheet {
+  background: var(--paper);
+  margin-top: 28px;
+  padding-left: 24px;
+}
+.big #gone blockquote,
+.big #group h3,
+.big #gone cite {
+  line-height: 1.3;
+}
+footer.snowy {
+  margin-bottom: -1px;
+}
+footer p,
+.doc p {
+  text-wrap: pretty;
+}
+#avg .av {
+  letter-spacing: -0.02em;
+}
