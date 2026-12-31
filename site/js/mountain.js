@@ -14,6 +14,19 @@
   probe.style.cssText = 'position:absolute;top:0;visibility:hidden;font:400 100px/1 Arial;pointer-events:none';
   probe.textContent = 'M';
   B.append(probe);
+  /* two paintings, one tall and one wide, and the lift lines are drawn for one of them. the query on the painting decides for both.
+     only enlarged text, where the scene is a short band, overrules it */
+  const tallArt = document.querySelectorAll('.scene picture source[media*="13/16"]'),
+    MQ = tallArt[0]?.media,
+    arts = ['#back', '#mid'].map((k) => [q(k), q(k + ' img')]);
+  /* a painting of the wrong shape is never stretched to fit. it waits for the right one */
+  const fits = () => arts.forEach(([a, i]) => a.classList.toggle('wait', !!i.naturalWidth && i.naturalHeight > i.naturalWidth !== tall));
+  arts.forEach(([, i]) => i.addEventListener('load', fits));
+  const paint = () => {
+    const m = matchMedia(MQ).matches === tall ? MQ : tall ? 'all' : 'not all';
+    tallArt.forEach((x) => x.media !== m && (x.media = m));
+    fits();
+  };
   LL.geo = () => {
     const big = probe.offsetHeight >= 128;
     B.classList.toggle('big', big);
@@ -21,19 +34,20 @@
     H = big ? Math.min(620, Math.max(420, innerHeight * 0.8)) : box.clientHeight;
     box.style.setProperty('--H', H + 'px');
     mob = innerWidth < 900;
-    tall = W <= H;
+    tall = big ? W <= H : matchMedia(MQ).matches;
     const n = tall ? 'phone' : 'desktop';
     ART0 = ART[n];
     const pk = ART0.lifts.summit.at(-1)[1],
       sm = tall && W < 600 && H < 800,
-      w0 = tall ? W * (W > 600 || sm ? 1 : 1.13) : Math.max(W, H * 1.42);
+      w0 = tall ? W * (W > 600 || sm ? 1 : 1.13) : Math.max(W, Math.min(H * 1.42, mob ? 1e4 : W / 0.9)); /* a squarish window crops the painting, but never the foot of a lift */
     let w = w0,
       h = (w * ART0.h) / ART0.w;
     const peak = tall ? (sm ? 190 : W > 600 ? Math.min(270, 270 - (1024 - H) * 0.6) : Math.min(252, H * 0.29)) : H * 0.215;
     let oy = Math.min(0, peak - pk * h);
     if (!tall) oy = Math.min(oy, G0() - (mob ? 32 : 48) - Math.max(...ART0.lifts.northwest.map((p) => p[1])) * h);
-    if (oy + h < H * 0.8) {
-      const k = (H * 0.8 - oy) / h;
+    const floor = H * 0.8;
+    if ((tall || mob) && oy + h < floor) {
+      const k = (floor - oy) / h;
       w *= k;
       h *= k;
       oy = Math.min(0, peak - pk * h);
@@ -48,13 +62,14 @@
         ];
     /* a lift with no place on the map yet waits off the edge. it still counts, and still joins the math */ for (const k in ART0.lifts)
       map[k] = ART0.lifts[k].map((p) => [ox + p[0] * w, oy + p[1] * h]);
+    paint();
     G = LL.G = { n, map, sm, W, H, mob, tall };
     for (const [i, b] of [
       ['back', 14],
       ['mid', 0],
     ])
       q('#' + i).style.cssText = `left:${ox - b}px;top:${oy}px;width:${w + 2 * b}px;height:${h}px`;
-    const fy = tall ? H - (W > 600 ? 320 : sm ? 262 : 352) : H * 0.655,
+    const fy = tall ? H - (W > 600 ? 320 : sm ? 262 : 352) : mob ? H * 0.655 : Math.min(H * 0.655, oy + h - W * 0.05) /* the snow comes up to meet the foot of the painting */,
       fw = tall ? Math.max(W, 390 * (W > 600 ? 2 : 1)) : W,
       fr = tall ? 900 / 1170 : 900 / 2880,
       ft = fy - (tall ? 0.1 : 0.13) * fw * fr;
