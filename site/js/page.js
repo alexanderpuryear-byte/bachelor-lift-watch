@@ -29,7 +29,7 @@
       compact = phone || (innerWidth >= 900 && innerWidth < 1280);
     if (l) {
       const ran = LL.missing.length ? '' : LL.ranText(r);
-      return `${compact ? (ran ? ran.replace(' open', '').replace(' this season', '') + '. ' : '') : ran ? ran + '.<br>' : ''}${LL.ft(l.vertical)} feet. <button class="lk" data-share>${LL.shareWord()}</button>`;
+      return `${compact ? (ran ? ran.replace(/ open$/, '').replace(' this season', '') + '. ' : '') : ran ? ran + '.<br>' : ''}${LL.ft(l.vertical)} feet. <button class="lk" data-share>${LL.shareWord()}</button>`;
     }
     return '';
   };
