@@ -9,12 +9,48 @@
   const PAUSE =
     '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.500 3h4v14h-4zM11.500 3h4v14h-4z" fill="currentColor"/></svg>';
   const small = () => innerWidth < 900;
+  /* one reading of the day at one minute. the clock, the lines, the signs, the names, the list, the slider and the
+     spoken words are all drawn from this and from nothing else, so they cannot describe different checks */
+  const WORD = { over: 'Day over', early: 'Not scheduled yet', wait: 'Not checked yet' };
+  LL.observe = (d, minute) => {
+    const r = LL.replay[d.date],
+      lifts = {},
+      by = {};
+    for (const l of LL.lifts) {
+      const [w0, w1] = (r.w[l.id] || '0-1').split('-').map(Number),
+        T = w1 - w0,
+        first = r.t.find((x) => x >= w0),
+        last = r.t.filter((x) => x <= minute && x >= w0).at(-1),
+        head = clamp((minute - w0) / T),
+        know = first != null && minute >= first;
+      let cur = know ? (minute >= w1 ? 'over' : null) : minute < w0 ? 'early' : 'wait',
+        a = 0;
+      if (!cur)
+        for (const [k, w] of d.segs[l.id]) {
+          if (head >= a - 1e-9) cur = k;
+          a += w;
+        }
+      const word = WORD[cur] || LL.STN[cur];
+      lifts[l.id] = { cur, word, lim: know ? head : 0, chk: last == null ? 0 : clamp((last - w0) / T) };
+      (by[word] ||= []).push(l.id);
+    }
+    const check = R.checks.filter((c) => c <= minute).at(-1) ?? null;
+    return {
+      minute,
+      check,
+      lifts,
+      words: `${check == null ? 'Before the first check' : LL.clock(check)}. ${Object.entries(by)
+        .map(([w, ids]) => `${w}: ${LL.names(ids)}`)
+        .join('. ')}.`,
+    };
+  };
   LL.canReplay = (d) => !!LL.replay?.[d.date];
 
   LL.openReplay = () => {
     const d = LL.day(),
       r = LL.replay[d.date],
       span = Object.values(r.w).map((x) => x.split('-').map(Number));
+    LL.hush();
     R.date = d.date;
     R.a = Math.min(...span.map((x) => x[0]));
     R.b = Math.max(...span.map((x) => x[1]));
@@ -58,10 +94,11 @@
   };
 
   function paint() {
+    const d = LL.day(),
+      now = (LL.now = LL.observe(d, R.v)),
+      last = now.check,
+      found = R.at.filter((c) => c <= R.v).at(-1);
     S.t = R.v;
-    const last = R.checks.filter((c) => c <= R.v).at(-1),
-      found = R.at.filter((c) => c <= R.v).at(-1),
-      d = LL.day();
     /* a lift stands out from the check that found the change until the next check, then rests */
     const next = R.checks.find((c) => c > found) ?? R.b;
     LL.hot = new Set(found != null && R.v < Math.max(next, found + 25) ? R.found[found].map((x) => x[0]) : []);
@@ -95,11 +132,7 @@
       } else li.firstChild.removeAttribute('aria-current');
     });
     if (found == null) q('#rlist').scrollTop = 0;
-    LL.attr(
-      range,
-      'aria-valuetext',
-      `${LL.clock(Math.round(R.v))}. ${LL.lifts.map((l) => `${l.name} ${LL.curWord(l.id).toLowerCase()}`).join(', ')}`,
-    );
+    LL.attr(range, 'aria-valuetext', now.words);
     const word = S.playing ? 'Pause' : R.v >= R.b ? 'Play again' : 'Play';
     LL.html(q('#pp'), (S.playing ? PAUSE : PLAY) + `<span>${word}</span>`);
     q('#nx').disabled = !R.at.some((c) => c > R.v);
@@ -132,24 +165,27 @@
     if (R.v >= R.b) {
       stop();
       paint();
-      LL.say('Replay finished.');
+      LL.say('Replay finished. The scheduled day is over.');
       return;
     }
     raf = requestAnimationFrame(run);
   };
+  const speak = () => LL.say(() => LL.now?.words || '');
   const jump = (v) => {
     stop();
     R.v = clamp(v, R.a, R.b);
     paint();
-    LL.say(() => q('#rng').getAttribute('aria-valuetext'));
+    speak();
   };
 
   q('#pp').onclick = () => {
     if (S.playing) {
       stop();
       paint();
+      speak();
       return;
     }
+    LL.hush();
     if (R.v >= R.b) R.v = R.checks[0] ?? R.a;
     S.playing = true;
     prev = 0;
@@ -183,8 +219,9 @@
   });
   LL.closeReplay = () => {
     stop();
+    LL.hush();
     q('#rp').hidden = true;
-    S.t = null;
+    S.t = LL.now = null;
     LL.hot = null;
     document.body.classList.remove('hots');
   };

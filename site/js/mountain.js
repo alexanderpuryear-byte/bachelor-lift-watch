@@ -151,9 +151,9 @@
 
   /* each lift's own travel, slightly staggered from the tallest down, so nine lines read as one move */
   const trav = (p, i) => E.inout(clamp(clamp(p) * 1.32 - (0.32 * i) / Math.max(1, LL.lifts.length - 1)));
-  function lines(d, p, rt) {
+  function lines(d, p, now) {
     const r = E.inout(clamp(p - 1)),
-      R = rt != null && LL.replay?.[d.date],
+      R = now,
       vs = LL.s.vs && LL.byDate[LL.s.vs],
       blank = false;
     LL.lifts.forEach((l, i) => {
@@ -175,26 +175,10 @@
         a += w;
       }
       a = 0;
-      let lim = 1,
-        cur = null,
-        head = 0,
-        chk = 0,
-        know = true;
-      if (R) {
-        const [w0, w1] = (R.w[l.id] || '0-1').split('-').map(Number),
-          T = w1 - w0,
-          f = R.t.find((x) => x >= w0),
-          last = R.t.filter((x) => x <= rt && x >= w0).at(-1);
-        head = clamp((rt - w0) / T);
-        know = f != null && rt >= f;
-        lim = know ? head : 0;
-        chk = last == null ? 0 : clamp((last - w0) / T);
-        cur = know ? (rt >= w1 ? 'over' : null) : rt < w0 ? 'early' : 'wait';
-      }
+      const { lim, chk, cur } = R ? R.lifts[l.id] : { lim: 1, chk: 0, cur: null };
       for (const [k, w] of d.segs[l.id]) {
         const u = lerp(a, to[k], r),
           v = Math.min(1, u + w);
-        if (R && know && !cur && head >= a - 1e-9 && head < a + w) cur = k;
         to[k] += w;
         a += w;
         const x = R ? Math.min(v, lim) : v;
@@ -215,7 +199,6 @@
       LL.attr(o.lit, 'd', lit ? LL.path(P.map((q) => [q[0] + (W < 600 ? 8.6 : 11.2) * t, q[1]])) : '');
       if (lit) o.lit.style.opacity = (0.75 * clamp(t * 1.5) * (1 - 0.45 * clamp(p - 1))).toFixed(2);
       LL.attr(o.car, 'd', R && lim > chk + 0.004 ? LL.path(LL.sub(P, chk, lim, C)) : '');
-      o.cur = cur;
       const still = (p < 0.02 || p === 1 || p >= 2) && !blank;
       for (const k in GL) {
         let at = null;
@@ -293,8 +276,6 @@
       summit: [1, -9, -4, 'r'],
     },
   };
-  const CUR = { over: 'Day over', early: 'Not scheduled yet', wait: 'Not checked yet' };
-  LL.curWord = (id) => CUR[Ls[id].cur] || LL.STN[Ls[id].cur] || '';
   function labels(d, p) {
     const O = G.sm
         ? {
@@ -319,7 +300,7 @@
       mid = p > 0.02 && !st,
       stage = p < 1.5 ? 1 : p < 2.5 ? 2 : 3,
       up = W < 600 || (!mob && W < 1280),
-      R = LL.s.view === 'replay';
+      R = LL.s.view === 'replay' && LL.now;
     for (const l of LL.lifts) {
       const t = tags[l.id],
         [b, s, m] = t.K,
@@ -374,7 +355,7 @@
         }
       } else {
         const cw = R
-          ? LL.curWord(l.id)
+          ? LL.now.lifts[l.id].word
           : LL.word(d, l.id)
               .replace(' of the day', '')
               .replace(/, gap.*/, ', gaps')
@@ -457,7 +438,7 @@
       p = V.p;
     q('.dim').style.opacity = E.inout(clamp(p));
     q('#fg').style.transform = mob || !p ? '' : `translateY(${(E.inout(clamp(p)) * 18).toFixed(1)}px)`;
-    lines(d, p, LL.s.view === 'replay' ? LL.s.t : null);
+    lines(d, p, LL.s.view === 'replay' ? LL.now : null);
     labels(d, p);
     total(d, p);
   };

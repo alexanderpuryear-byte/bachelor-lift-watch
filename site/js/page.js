@@ -336,6 +336,7 @@
       S.notice = '';
     } else if (k.view && S.view === 'score')
       LL.say(`${LL.fmt(LL.day().date, 'md')} adds up to ${LL.p(LL.day().pct)}%. Each lift’s points are listed under Check the math.`);
+    else if (S.view === 'replay' && (k.day || k.view)) LL.say(() => (LL.now ? `${LL.fmt(LL.day().date, 'md')}. ${LL.now.words}` : ''));
     else if (k.day && !q('#tl').matches(':focus')) LL.say(() => LL.dayText(LL.day()));
   });
   /* lifts whose day differs from the one you came from catch the light once. not while dragging */
@@ -432,6 +433,9 @@
   const watch = () => {
     for (const e of qq('#s-day, .ridge, .horizon, #feed')) near.observe(e);
   };
+
+  /* browsers without overflow: clip can still scroll the picture out from under its own frame. it never has a reason to move */
+  if (!CSS.supports('overflow', 'clip')) scene.addEventListener('scroll', () => scene.scrollTo(0, 0));
 
   let timer,
     w0 = innerWidth,
