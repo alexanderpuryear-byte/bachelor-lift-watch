@@ -14,7 +14,8 @@ const open = async (hash, o = {}) => {
   for (let i = 0; i < 50 && !(await p.evaluate(() => window.LL?.s.load === 'ready')); i++) { await p.clock.runFor(100); await new Promise((r) => setTimeout(r, 60)); }
   await p.clock.runFor(1500);
   await p.evaluate(() => LL.toMountain?.(true));
-  await new Promise((r) => setTimeout(r, 200));
+  /* the clock here is held still, so wait for the real scroll event and then let the page draw */
+  for (let i = 0; i < 40 && (await p.evaluate(() => LL.V.r ?? 1)) < 1; i++) { await new Promise((r) => setTimeout(r, 50)); await p.clock.runFor(50); }
   await p.clock.runFor(300);
   await p.evaluate(() => {
     window.spoken = [];

@@ -1,6 +1,6 @@
 # Step 11: a new opening, and one scroll into the mountain
 
-December 31, 2026. Code on `hero-scroll-v1`. Not merged. Not live.
+December 31, 2026. Code on `hero-scroll-v1`. Live since December 31, 2026 (merge commit `1470b79`).
 
 ## What changed
 

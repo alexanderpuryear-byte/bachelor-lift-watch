@@ -1,5 +1,7 @@
 # Larry on the chairlift: artwork brief
 
+**Superseded on December 31, 2026.** Alex asked for skis and goggles, and the drawing was made in house from the approved phone Larry. See `artwork/`. The rest of this brief is kept for the record.
+
 What is on the page now is a stand-in. It is the approved phone Larry (`site/img/larry-phone-v1.webp`), unchanged, placed in front of a chair drawn in white lines. He reads as riding. He was drawn standing, so his legs do not bend at the knee. One new drawing fixes that.
 
 ## The picture
