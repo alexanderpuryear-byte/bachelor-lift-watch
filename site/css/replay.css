@@ -314,7 +314,7 @@
     font-size: 52px !important;
   }
 }
-@media (min-width: 600px) and (max-width: 899px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 600px) and (max-width: 899px) and (min-aspect-ratio: 13/16) {
   #rp {
     grid-template-columns: 1fr 300px;
     gap: 0 20px;
@@ -401,7 +401,7 @@
     margin-top: 4px;
   }
 }
-@media (max-width: 899px) and (max-aspect-ratio: 1/1) {
+@media (max-width: 599px), (max-width: 899px) and (max-aspect-ratio: 13/16) {
   .season .fx {
     display: contents;
   }
@@ -739,7 +739,7 @@ body.loading:not(.drawn) #fg {
   }
 }
 /* a phone on its side */
-@media (min-width: 600px) and (max-width: 899px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 600px) and (max-width: 899px) and (min-aspect-ratio: 13/16) {
   .season .n {
     font-size: 56px !important;
     margin: 4px 0 4px -3px !important;
@@ -755,7 +755,7 @@ body.loading:not(.drawn) #fg {
     margin-top: 0;
   }
 }
-@media (min-width: 600px) and (max-width: 899px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 600px) and (max-width: 899px) and (min-aspect-ratio: 13/16) {
   .scene > .day {
     bottom: 174px !important;
   }
@@ -768,13 +768,13 @@ body.loading:not(.drawn) #fg {
   flex-wrap: wrap;
   white-space: normal;
 }
-@media (min-width: 600px) and (max-width: 719px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 600px) and (max-width: 719px) and (min-aspect-ratio: 13/16) {
   .season .lb {
     font-size: 14px;
     letter-spacing: -0.02em;
   }
 }
-@media (min-width: 600px) and (max-width: 719px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 600px) and (max-width: 719px) and (min-aspect-ratio: 13/16) {
   .season .lb {
     max-width: 150px;
     line-height: 1.15;
