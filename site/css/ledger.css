@@ -240,7 +240,7 @@ h2 {
 }
 /* the room the feed will need, held before it arrives */
 #feed {
-  min-height: 520px;
+  min-height: 560px;
   min-width: 0;
   position: relative;
 }
