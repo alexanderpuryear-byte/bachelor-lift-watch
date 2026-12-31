@@ -52,7 +52,7 @@ export const summaryFor = (w, now = w.now) => {
   const get = (p) => w.file.reply('data/' + p).body;
   for (const f of ['index.json', 'lifts.json']) fs.writeFileSync(`${dir}/data/${f}`, get(f));
   for (const d of JSON.parse(get('index.json'))) fs.writeFileSync(`${dir}/data/days/${d}.json`, get(`days/${d}.json`));
-  const r = spawnSync('node', [new URL('../../step9-review/summary/scripts/summary.mjs', import.meta.url).pathname, dir, now], {
+  const r = spawnSync('node', [fs.existsSync(path.join(RELEASE, 'scripts/summary.mjs')) ? path.join(RELEASE, 'scripts/summary.mjs') : new URL('../../step9-review/summary/scripts/summary.mjs', import.meta.url).pathname, dir, now], {
     env: { ...process.env, SITE: RELEASE },
     maxBuffer: 1 << 28,
   });

@@ -1,6 +1,6 @@
 # Step 9: late season summary file
 
-**Status: a proposal, built and tested. Not live, and not in the release.** The live job is untouched.
+**Status: live since December 31, 2026** (commit `639cec2` on `main`). The live job also runs after each share card run, as a backup, and tries its push twice. The rest of this page is the original proposal.
 
 ## The result
 

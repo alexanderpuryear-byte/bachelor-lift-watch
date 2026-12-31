@@ -1,7 +1,7 @@
 // The proposed nightly summary: right when it is right, ignored when it is not, and never the last word. Chromium.
 import { world, chromium, tally, summaryFor, snap } from '../../step8-review/tests/world.mjs';
 import { score, files } from '../../step8-review/tests/block.mjs';
-import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 const t = tally(),
   ok = t.ok,
   b = await chromium.launch();
@@ -143,6 +143,8 @@ ok('no open day yet: no summary is written', no.code === 2 && no.text === '');
 N.close();
 const R = await world('real');
 r = await open(R);
-ok('the release never asks for a summary', !R.count['data/summary.json']);
+/* the live site asks since December 31, 2026. the launch copy never did */
+const asks = /summary['"]\]/.test(fs.readFileSync(process.env.RELEASE_DIR ? process.env.RELEASE_DIR + '/index.html' : new URL('../../release/index.html', import.meta.url), 'utf8'));
+ok(asks ? 'the page asks for the summary once and loads without it' : 'the launch copy never asks for a summary', (R.count['data/summary.json'] || 0) === (asks ? 1 : 0) && r.end.state === 'live', R.count['data/summary.json']);
 R.close();
 process.exit(t.end('summary checks'));
