@@ -49,6 +49,8 @@ for (const z of SZ) {
     await p.goto(W0.url + (m ? m[2] : V[v]));
     await p.waitForFunction(() => !window.LL || LL.s.load !== 'loading', null, { timeout: v === 'math' ? 300 : 9000 }).catch(() => {});
     await p.waitForTimeout(500);
+    await p.evaluate(() => window.LL?.toMountain?.(true)).catch(() => {});
+    await p.waitForTimeout(150);
     if (v === 'replayend')
       await p.evaluate(() => {
         const r = document.querySelector('#rng');

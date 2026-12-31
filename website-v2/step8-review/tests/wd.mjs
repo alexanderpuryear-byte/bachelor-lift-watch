@@ -48,8 +48,26 @@ try {
     go = async (u) => {
       await rq('POST', B + '/url', { url: u });
       await wait(900);
+      await js(() => scrollY < 2 && window.LL?.toMountain?.(true)); /* the opening sits above the mountain since step 11 */
+      await wait(200);
     },
     shot = async (f) => E.OUT && fs.writeFileSync(`${E.OUT}/${which}-${f}.png`, Buffer.from(await rq('GET', B + '/screenshot'), 'base64'));
+  /* the opening, halfway, and the mountain: the same places in every engine */
+  await go(U);
+  if (await js(() => !!LL.O)) {
+    const R = [];
+    for (const q of [0, 0.25, 0.5, 0.75, 1, 0]) {
+      await js((q) => scrollTo({ top: LL.O.y0 + LL.O.lead * q, behavior: 'instant' }), q);
+      await wait(350);
+      await shot('scroll-' + R.length);
+      R.push(await js(() => { const g = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width)]; }, o = (s) => +(+getComputedStyle(document.querySelector(s)).opacity).toFixed(2); return { n1: g('#n1'), l1: g('#l1'), n2: g('#n2'), h1: o('.intro h1'), names: o('#labels'), key: o('.key'), r: LL.V.r, native: document.documentElement.classList.contains('sda') }; }));
+    }
+    console.log('scroll timeline run by the ' + (R[0].native ? 'browser' : 'page'));
+    ok('opening: question showing, names and statuses not', R[0].h1 === 1 && R[0].names === 0 && R[0].key === 0 && R[0].r === 0, R[0]);
+    ok('mountain: names and statuses showing, small numbers in a row', R[4].h1 === 0 && R[4].names === 1 && R[4].key === 1 && R[4].r === 1 && R[4].n1[2] < R[0].n1[2] / 2 && Math.abs(R[4].n1[1] - R[4].n2[1]) < 3 && R[4].l1[0] > R[4].n1[0] + R[4].n1[2], R[4]);
+    ok('back up: the same opening', JSON.stringify(R[5]) === JSON.stringify(R[0]), [R[0], R[5]]);
+    await go(U);
+  }
   const act = (...a) =>
       rq('POST', B + '/actions', { actions: [{ type: 'pointer', id: 'm', parameters: { pointerType: 'mouse' }, actions: a }] }),
     mv = (x, y, d = 0) => ({ type: 'pointerMove', x: Math.round(x), y: Math.round(y), duration: d, origin: 'viewport' }),
@@ -153,9 +171,9 @@ try {
   await wait(1200);
   ok('replay link waits', await js(() => !LL.s.playing && !document.querySelector('#rp').hidden));
   await click('#pp');
-  await wait(2500);
+  await wait(3200); /* the software renderer here draws about 14 pictures a second */
   const v = await js(() => +document.querySelector('#rng').value);
-  ok('replay plays', v > 580 && v < 640, v);
+  ok('replay plays', v > 580 && v < 660, v);
   await click('#pp');
   await shot('replay');
   await go('about:blank');
@@ -163,7 +181,8 @@ try {
   await wait(2200);
   ok('season levelled', await js(() => LL.s.level === 1 && scrollY > 500));
   await shot('season');
-  await js(() => scrollTo(0, 0));
+  await js(() => (LL.toMountain ? LL.toMountain(true) : scrollTo(0, 0)));
+  await wait(300);
   await click('#dd');
   await wait(400);
   ok('calendar', await js(() => document.querySelector('#cal').open));

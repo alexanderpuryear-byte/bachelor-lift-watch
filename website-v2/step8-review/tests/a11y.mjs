@@ -11,6 +11,8 @@ const open = async (path, o = {}) => {
   await p.clock.setFixedTime(new Date(W.now));
   await p.goto(W.url + path);
   await p.waitForTimeout(900);
+  await p.evaluate(() => window.LL?.toMountain?.(true)); /* the opening sits above the mountain since step 11 */
+  await p.waitForTimeout(150);
   return p;
 };
 for (const [name, path] of [

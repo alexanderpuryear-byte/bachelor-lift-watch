@@ -15,6 +15,9 @@ const st = (p) =>
       n: LL.days?.length ?? 0,
       sn: q('#sn').innerText.trim(),
       sc: q('#sc').innerText.trim(),
+      n1: q('#n1').innerText.trim(),
+      two: q('#n2').innerText.trim() + ' ' + q('#l2').innerText.trim(),
+      none: q('.none1').innerText,
       dn: q('#dn').innerText.trim(),
       dr: q('#dr').innerText,
       pub: q('#pub').innerText,
@@ -195,7 +198,7 @@ p = await open(W);
 s = await st(p);
 ok(
   'before the season: no number, and it says what will start it',
-  /No score yet/.test(s.sn) && /first day a public lift runs/.test(s.sc),
+  !s.n1 && /first day a public lift runs/.test(s.none),
   s,
 );
 ok(
@@ -207,7 +210,7 @@ await shut(p, 'preseason');
 W.set('day1');
 p = await open(W);
 s = await st(p);
-ok('opening day: "1 day open"', /1 day open/.test(s.sc.replace(/\s+/g, ' ')), s.sc);
+ok('opening day: "1 day open"', s.two === '1 Day open', s.two);
 const one = await p.evaluate(() => [LL.season, LL.latest.pct]);
 ok('opening day: season equals the day', one[0] === one[1], one);
 ok('opening day: no word "average of 1 days"', await p.evaluate(() => !/\b1 days|\b1 lifts/.test(document.body.innerText)));

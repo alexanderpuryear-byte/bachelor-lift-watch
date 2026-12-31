@@ -13,6 +13,8 @@ const open = async (o = {}, h = '') => {
   p.on('pageerror', (e) => ok('page error', 0, e.stack.slice(0, 300)));
   await p.goto(U + h);
   await p.waitForTimeout(900);
+  await p.evaluate(() => window.LL?.toMountain?.(true)); /* the opening sits above the mountain since step 11 */
+  await p.waitForTimeout(150);
   return p;
 };
 const st = (p) =>
@@ -360,6 +362,7 @@ const chair = (p) =>
     k = await p.context().newCDPSession(p),
     t = (type, x, y) => k.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
   let c = await chair(p);
+  const top0 = await p.evaluate(() => scrollY);
   await t('touchStart', c.x, c.y + 4);
   for (let i = 1; i <= 20; i++) {
     await t('touchMove', c.x - i * 9, c.y + 4 + Math.sin(i) * 3);
@@ -368,7 +371,7 @@ const chair = (p) =>
   await t('touchEnd');
   await p.waitForTimeout(500);
   let s = await st(p);
-  ok('touch: drag the chair', s.sel !== null && s.y === 0 && same(s), s);
+  ok('touch: drag the chair', s.sel !== null && s.y === top0 && same(s), s);
   const kept = s.day;
   await t('touchStart', 200, c.top + 90);
   for (let i = 1; i <= 20; i++) {
@@ -378,9 +381,9 @@ const chair = (p) =>
   await t('touchEnd');
   await p.waitForTimeout(700);
   s = await st(p);
-  ok('touch: an upward swipe on the chart scrolls the page', s.y > 120, s.y);
+  ok('touch: an upward swipe on the chart scrolls the page', s.y > top0 + 120, s.y);
   ok('touch: and leaves the day alone', s.day === kept, s.day);
-  await p.evaluate(() => scrollTo(0, 0));
+  await p.evaluate((y) => scrollTo(0, y), top0);
   await p.waitForTimeout(100);
   c = await chair(p);
   await p.touchscreen.tap(c.tl + 60, c.top + 100);

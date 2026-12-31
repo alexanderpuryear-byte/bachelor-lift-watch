@@ -13,6 +13,9 @@ const open = async (hash, o = {}) => {
   await p.goto(W.url + '#' + hash);
   for (let i = 0; i < 50 && !(await p.evaluate(() => window.LL?.s.load === 'ready')); i++) { await p.clock.runFor(100); await new Promise((r) => setTimeout(r, 60)); }
   await p.clock.runFor(1500);
+  await p.evaluate(() => LL.toMountain?.(true));
+  await new Promise((r) => setTimeout(r, 200));
+  await p.clock.runFor(300);
   await p.evaluate(() => {
     window.spoken = [];
     new MutationObserver(() => { const s = document.querySelector('#say').textContent; if (s) spoken.push(s); }).observe(document.querySelector('#say'), { childList: true, characterData: true, subtree: true });

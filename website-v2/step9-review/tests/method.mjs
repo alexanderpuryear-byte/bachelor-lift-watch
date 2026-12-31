@@ -87,7 +87,7 @@ ok('link back to that day on the mountain', (await p.getAttribute('#onmt', 'href
 await p.click('#onmt');
 await p.waitForTimeout(900);
 ok('it opens the mountain on that day, adding up', await p.evaluate(() => LL.day().date === '2026-12-24' && LL.s.view === 'score'));
-await p.click('.top nav a:nth-child(2)');
+await p.click('.top nav a');
 await p.waitForTimeout(900);
 ok(
   'How It Works is marked as the page you are on',
