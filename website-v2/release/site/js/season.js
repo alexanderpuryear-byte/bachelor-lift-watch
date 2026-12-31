@@ -26,12 +26,12 @@
       mob = innerWidth < 900;
     if (!w) return;
     const nums = n <= 20 && !mob;
-    const cap = mob ? w / Math.max(n, 8) : Math.min((w - (n > 20 ? 230 : 0)) / Math.max(n, 6), 58);
+    const cap = mob ? w / Math.max(n, 8) : Math.min((w - 230) / Math.max(n, 4), 76);
     const bot = h - (n <= 20 ? 26 : 22),
       top = Math.max(60, Math.ceil(Math.max(...days.map((d) => d.pct)) / 5) * 5),
       H = bot - 26;
     const Y = (v) => bot - (H * v) / top,
-      bw = cap * (cap > 12 ? 0.74 : 0.86);
+      bw = cap - (cap > 12 ? 2 : cap > 5 ? 1 : 0);
     Object.assign(A, { cap, bw, Y, bot, pieces: [], n });
     for (const m of LL.months)
       if ((m.i1 - m.i0) * cap > 30 || n < 4)
@@ -58,9 +58,14 @@
       base += `M${x.toFixed(2)} ${bot}V${Y(Math.min(d.pct, avg)).toFixed(2)}h${bw.toFixed(2)}V${bot}z`;
       ghost += `M${(x + 0.75).toFixed(2)} ${bot}V${Y(d.pct).toFixed(2)}h${Math.max(0.5, bw - 1.5).toFixed(2)}V${bot}`;
     }
-    el('path', { d: base, fill: '#36B77E' }, s);
+    const g0 = el('linearGradient', { id: 'rock', x1: 0, y1: 0, x2: 0, y2: 1, gradientUnits: 'userSpaceOnUse' }, el('defs', {}, s));
+    g0.setAttribute('y1', Y(avg));
+    g0.setAttribute('y2', bot);
+    el('stop', { offset: 0, 'stop-color': '#7A74D6' }, g0);
+    el('stop', { offset: 1, 'stop-color': '#37309E' }, g0);
+    el('path', { d: base, class: 'rock' }, s);
     const g = el('g', {}, s);
-    for (const p of A.pieces) p.e = el('rect', { class: 'over', width: bw, height: Math.max(0.4, (H * p.v) / top) }, g);
+    for (const p of A.pieces) p.e = el('rect', { class: 'over', width: bw, height: Math.max(0.4, (H * p.v) / top + 0.7) }, g);
     A.ghost = el('path', { d: ghost, class: 'under' }, s);
     A.sel = el('path', { class: 'asel' }, s);
     el('path', { d: `M0 ${Y(avg)}H${n * cap + (mob ? 0 : 18)}`, class: 'aln' }, s);
@@ -93,7 +98,7 @@
       LL.attr(p.e, 'x', lerp(p.f * A.cap, p.t * A.cap, t).toFixed(2));
       LL.attr(p.e, 'y', (lerp(A.Y(p.y0 + p.v), A.Y(p.y1 + p.v), t) - Math.sin(Math.PI * t) * 10).toFixed(2));
     });
-    A.ghost.style.opacity = 0.35 + 0.6 * u;
+    A.ghost.style.opacity = u;
   };
 
   LL.markSeason = () => {

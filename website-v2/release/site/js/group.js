@@ -31,8 +31,10 @@
     const box = q('#group'),
       Q = Array.isArray(all?.[d.date]) ? all[d.date].filter((x) => x && x.text) : [];
     box.hidden = !Q.length;
+    box.parentNode.classList.toggle('said', !!Q.length);
     if (!Q.length || box._d === d.date) return;
     box._d = d.date;
+    LL.txt(q('#h-said'), `Overheard on ${LL.fmt(d.date, 'md')}`);
     const one = (x) => {
       const b = document.createElement('blockquote'),
         p = document.createElement('p'),
@@ -47,12 +49,14 @@
     const lead = brief.find((x) => /^post/i.test(x.time || '')) || brief[0],
       rest = Q.filter((x) => x !== lead);
     q('#gone').replaceChildren(...(lead ? [one(lead)] : []));
+    q('#gone').classList.toggle('long', !!lead && lead.text.length > 130);
     const more = q('#gmore');
     more.hidden = !rest.length;
     more.open = false;
-    more.firstElementChild.textContent = lead
-      ? `${rest.length} more from the group`
-      : `${rest.length} ${rest.length === 1 ? 'comment' : 'comments'} from the group`;
+    const n = rest.length;
+    more.firstElementChild.textContent = lead ? `Larry wrote down ${n === 1 ? 'one' : n} more` : `Larry wrote down ${n === 1 ? 'one' : n}`;
     more.lastElementChild.replaceChildren(...rest.map(one));
   };
+  /* the whole page of them needs the whole width */
+  q('#gmore').addEventListener('toggle', (e) => q('#group').parentNode.classList.toggle('all', e.target.open));
 })();

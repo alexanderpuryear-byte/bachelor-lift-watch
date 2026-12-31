@@ -249,3 +249,12 @@ Baseline through December 29, 2026: Season Lift Score 37.4%, 18 days open.
 - GitHub Pages does not preview this branch. Review locally or in a private preview.
 - The repository is public. So are this branch and this document.
 - Launch is Alex's call. The final merge touches presentation files only.
+
+## Decisions from Step 9 (December 30, 2026)
+
+These replace anything above that disagrees.
+
+- Two primary destinations: The Mountain and How It Works. The method page stays at `/methodology/`.
+- The Instagram feed is back on the homepage, right before Larry's footer. Its script loads only when someone nears it.
+- Paper is for reading: How It Works and the group's comments. The mountain stays at night.
+- Each chart has its own form. Green stacks are for the timeline only.

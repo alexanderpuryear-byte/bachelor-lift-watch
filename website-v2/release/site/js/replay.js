@@ -78,7 +78,9 @@
         : last == null
           ? 'Before the first check.'
           : small()
-            ? `Recorded, not live. Pacific time.<br>The whole day scored ${LL.p(d.pct)}%.`
+            ? LL.G.sm
+              ? `Pacific time. The day scored ${LL.p(d.pct)}%.`
+              : `Recorded, not live. Pacific time.<br>The whole day scored ${LL.p(d.pct)}%.`
             : 'The last check so far. Pacific time.<br>A recording, not the lifts right now.',
     );
     LL.$$('#rlist li').forEach((li, i) => {

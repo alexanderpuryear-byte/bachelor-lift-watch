@@ -39,7 +39,7 @@ for (const z of SZ) {
     });
     const m = /^(\w+):(.*)/.exec(V[v]);
     W0.set(m ? m[1] : 'real');
-    await p.route(/plausible/, (r) => r.abort());
+    await p.route(/plausible|elfsight/, (r) => r.abort());
     await p.addInitScript(() => {
       try {
         localStorage.clear();

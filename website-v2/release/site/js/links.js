@@ -44,6 +44,12 @@
   LL.address = (mode) => {
     if (mode === 'none') return;
     const h = LL.slug();
+    /* so the way back from How It Works leads to the same day */
+    try {
+      sessionStorage.setItem('ll-back', h);
+    } catch {
+      /* private mode. it leads to the latest day instead */
+    }
     if (h === location.hash.slice(1)) return;
     if (mode === 'burst') {
       const t = performance.now();

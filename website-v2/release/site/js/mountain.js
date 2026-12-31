@@ -11,7 +11,7 @@
   const G0 = () => H - (mob ? 278 : H < 840 ? 256 : 304);
   /* readers who enlarge only the text get the picture first and the words under it, so nothing lands on anything */
   const probe = document.createElement('i');
-  probe.style.cssText = 'position:absolute;visibility:hidden;font:400 100px/1 Arial;pointer-events:none';
+  probe.style.cssText = 'position:absolute;top:0;visibility:hidden;font:400 100px/1 Arial;pointer-events:none';
   probe.textContent = 'M';
   B.append(probe);
   LL.geo = () => {
@@ -60,10 +60,10 @@
       ft = fy - (tall ? 0.1 : 0.13) * fw * fr;
     q('#fg').style.cssText = `top:${ft}px;width:${fw}px;left:${(W - fw) / 2}px`;
     const S = {
-      x0: mob ? 10 : W < 1280 ? 300 : W < 1440 ? 362 : 400,
-      x1: mob ? W - (W > 600 ? 120 : 72) : W < 1280 ? W - 200 : W < 1440 ? W - 230 : W - 300,
+      x0: mob ? 6 : W < 1280 ? 300 : W < 1440 ? 362 : 400,
+      x1: mob ? W - (W > 600 ? 120 : 60) : W < 1280 ? W - 200 : W < 1440 ? W - 230 : W - 300,
       base: mob
-        ? Math.min(fy - (W > 600 ? 100 : 92 + (sm ? 14 : 0)), tall ? 1e4 : G0() - (W < 720 ? 92 : 76))
+        ? Math.min(fy - (W > 600 ? 100 : 92 + (sm ? 24 : 4)), tall ? 1e4 : G0() - (W < 720 ? 92 : 76))
         : Math.min(fy - (W < 1280 ? 150 : 78), G0() - (W < 1280 ? 142 : 78)),
       top: mob ? (sm ? 160 : 178) : 130,
     };
@@ -72,7 +72,7 @@
     G.S = S;
     G.cw = (S.x1 - S.x0) / N;
     S.tw = W < 600 ? 22 : W < 900 ? 34 : 54;
-    S.tx = W < 600 ? W - 38 : W < 900 ? W - 66 : W < 1440 ? W - (W < 1280 ? 140 : 150) : W - 190;
+    S.tx = W < 600 ? W - 31 : W < 900 ? W - 66 : W < 1440 ? W - (W < 1280 ? 140 : 150) : W - 190;
     G.stand = {};
     (LL.lifts || []).forEach((l, i) => (G.stand[l.id] = { x: S.x0 + ((S.x1 - S.x0) * (i + 0.5)) / N, y: S.base, h: l.vertical * S.k }));
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -105,6 +105,7 @@
       o.s = {};
       for (const [k] of LL.ST) o.s[k] = el('path', { class: 's ' + k }, g);
       o.car = el('path', { class: 'car' }, g);
+      o.lit = el('path', { class: 'litedge' }, g);
       o.hid = el('path', { class: 'hid' }, g);
       o.b = el('circle', { class: 'end' }, g);
       o.t = el('circle', { class: 'end' }, g);
@@ -209,6 +210,10 @@
       LL.attr(o.hit, 'd', full);
       LL.attr(o.case, 'd', full);
       for (const [k] of LL.ST) LL.attr(o.s[k], 'd', blank ? '' : ds[k] || '');
+      /* the evening light comes with them: a warm edge on the side that faced the sunset */
+      const lit = t > 0.02 ? 1 : 0;
+      LL.attr(o.lit, 'd', lit ? LL.path(P.map((q) => [q[0] + (W < 600 ? 8.6 : 11.2) * t, q[1]])) : '');
+      if (lit) o.lit.style.opacity = (0.75 * clamp(t * 1.5) * (1 - 0.45 * clamp(p - 1))).toFixed(2);
       LL.attr(o.car, 'd', R && lim > chk + 0.004 ? LL.path(LL.sub(P, chk, lim, C)) : '');
       o.cur = cur;
       const still = (p < 0.02 || p === 1 || p >= 2) && !blank;
@@ -297,7 +302,7 @@
             outback: [0, -20, 5, 'l'],
             northwest: [0, 6, -38, 'r'],
             'red-chair': [0.36, 12, -3, 'l'],
-            rainbow: [0, 5, 6, 'l'],
+            rainbow: [0, W < 360 ? 14 : 5, 6, 'l'],
             sunrise: [0, 8, -10, 'l'],
           }
         : mob && !tall
@@ -305,7 +310,9 @@
           : !mob && W < 1440
             ? {
                 ...PL.desktop,
-                ...(W < 1200 ? { cloudchaser: [0.22, -8, -40, 'r'], rainbow: [0, -62, 9, 'l'] } : { rainbow: [0, -42, 9, 'l'] }),
+                ...(W < 1200
+                  ? { cloudchaser: [0, -14, 9, 'l'], rainbow: [0, -28, 9, 'l'], sunrise: [0, -2, 9, 'l'] }
+                  : { rainbow: [0, -42, 9, 'l'] }),
               }
             : PL[G.n],
       st = p >= 0.98,
@@ -370,7 +377,8 @@
           ? LL.curWord(l.id)
           : LL.word(d, l.id)
               .replace(' of the day', '')
-              .replace(/, gap.*/, ', gaps');
+              .replace(/, gap.*/, ', gaps')
+              .replace(/^Not opened yet$/, W < 1280 ? 'Not yet' : '$&');
         LL.txt(b, '');
         LL.txt(m, tall || mob ? '' : cw);
         LL.attr(t, 'aria-label', R ? `${l.name}. ${cw}` : `${l.name}. ${LL.word(d, l.id)}`);
@@ -392,6 +400,7 @@
   function total(d, p) {
     const u = clamp(p - 2);
     show(V.tot, p > 2);
+    show(V.t100, W >= 360);
     if (p <= 2) return;
     const S = G.S,
       H = S.base - S.top,
@@ -502,6 +511,43 @@
       LL.emit({ still: 1 });
     } else raf = requestAnimationFrame(tick);
   };
+  /* standing up on a phone, a lift is a whole column to the finger: tap anywhere in it, or slide across to read them one by one */
+  const col = (e) => {
+    const S = G?.S,
+      r = box.getBoundingClientRect(),
+      x = e.clientX - r.left,
+      y = e.clientY - r.top;
+    if (!S || !mob || LL.s.view !== 'score' || V.p < 3 || y < S.top - 20 || y > S.base + 96 || x < S.x0 || x > S.x1) return null;
+    return LL.lifts[Math.min(LL.lifts.length - 1, Math.floor((x - S.x0) / G.cw))].id;
+  };
+  let from = null,
+    slid = false;
+  box.addEventListener('pointerdown', (e) => {
+    slid = false;
+    from = col(e) && !e.target.closest('.how') ? { x: e.clientX, y: e.clientY } : null;
+  });
+  box.addEventListener('pointermove', (e) => {
+    if (!from) return;
+    const dx = Math.abs(e.clientX - from.x);
+    if (!slid && (dx < 9 || Math.abs(e.clientY - from.y) > dx)) return;
+    slid = true;
+    const id = col(e);
+    if (id && id !== LL.s.lift) LL.go({ lift: id }, 'replace', { scrub: 1 });
+  });
+  for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => (from = null));
+  box.addEventListener(
+    'click',
+    (e) => {
+      if (slid) {
+        slid = false;
+        e.stopPropagation();
+        return;
+      }
+      const id = !e.target.closest('button,.lift') && col(e);
+      if (id) pick(id);
+    },
+    true,
+  );
   /* the ranges lean a few pixels as the season passes. only the far layer: the lifts never move off the mountain */
   LL.depth = (f) => {
     const v = LL.s.reduced || V.p > 0 ? '' : `translateX(${((0.5 - f) * 16).toFixed(1)}px)`,

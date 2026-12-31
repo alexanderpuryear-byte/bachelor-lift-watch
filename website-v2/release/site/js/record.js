@@ -53,6 +53,35 @@
     };
   };
 
+  /* a record that came ready made is trusted only if it adds up: every day rebuilt from its own parts, then the season */
+  LL.sound = (r) => {
+    try {
+      let sum = 0,
+        last = '';
+      for (const d of r.days) {
+        let feet = 0,
+          pts = 0;
+        if (!(d.date > last) || !r.replay[d.date]) return false;
+        last = d.date;
+        for (const l of r.lifts) if (d.segs[l.id]) feet += l.vertical;
+        for (const l of r.lifts) {
+          let all = 0,
+            open = 0;
+          for (const m of (d.segs[l.id] || '').matchAll(/([a-z])(\d+)/g)) {
+            all += +m[2];
+            if (m[1] === CODE.open) open += +m[2];
+          }
+          if (all) pts += ((100 * l.vertical) / feet) * (open / all);
+        }
+        if (!(Math.abs(pts - d.pct) < 1e-9)) return false;
+        sum += d.pct;
+      }
+      return r.days.length > 0 && Math.abs(sum / r.days.length - r.season) < 1e-9 && r.rows.length === r.lifts.length;
+    } catch {
+      return false;
+    }
+  };
+
   /* record in, everything the page asks for out. missing: published dates whose files did not load */
   LL.use = (rec, missing = []) => {
     LL.rec = rec;
@@ -134,4 +163,9 @@
     /* three weeks without an open day: talk about the winter in the past tense */
     LL.past = !!LL.latest && (Date.parse(window.LEDGER.pacific().date) - Date.parse(LL.latest.date)) / 864e5 > 21;
   };
+  /* another day with the same number of lifts and a clearly different score. the best question the page can raise */
+  LL.twin = (d) =>
+    LL.days
+      .filter((x) => x !== d && x.ran === d.ran && Math.abs(x.pct - d.pct) >= 5)
+      .sort((a, b) => Math.abs(b.pct - d.pct) - Math.abs(a.pct - d.pct))[0];
 })();

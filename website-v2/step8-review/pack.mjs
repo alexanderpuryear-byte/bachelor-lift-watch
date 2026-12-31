@@ -42,7 +42,7 @@ const about = {
   site: `Private preview of The Lift Ledger V2, a record of how much scheduled lift time runs at Mt. Bachelor. Real published data through ${last}.`,
   review:
     'Review mode for The Lift Ledger V2. Switches between the real record, clearly labelled simulated seasons and the failure states.',
-  math: 'Private preview of the methodology page of The Lift Ledger V2.',
+  math: 'Private preview of How It Works, the method page of The Lift Ledger V2.',
 };
 const page = (f, what, base, folder, up = '') => {
   let h = fs.readFileSync(path.join(RELEASE, f), 'utf8');
@@ -80,7 +80,7 @@ const build = (to, review, base, folder) => {
       x,
       fs
         .readFileSync(x, 'utf8')
-        .replace(/(['"])methodology\/(#\w+)?\1/g, (_, q, a = '') => `${q}methodology/index.html${a}${q}`)
+        .replace(/(['"])methodology\/(#[^'"]*)?\1/g, (_, q, a = '') => `${q}methodology/index.html${a}${q}`)
         .replace(/\.\.\/#/g, '../index.html#'),
     );
   }
@@ -98,11 +98,10 @@ const build = (to, review, base, folder) => {
 fs.rmSync(OUT, { recursive: true, force: true });
 build(OUT + '/web', false, SU, false);
 build(OUT + '/web-review', true, RU, false);
-/* the previews carry AVIF pictures only, and review mode reads its days from the snapshot */
+/* the previews carry AVIF pictures only. How It Works reads the real day files in both */
 for (const w of ['web', 'web-review'])
   for (const d of ['art', 'img'])
     for (const f of fs.readdirSync(`${OUT}/${w}/site/${d}`)) if (f.endsWith('.webp')) fs.rmSync(`${OUT}/${w}/site/${d}/${f}`);
-for (const f of fs.readdirSync(OUT + '/web-review/data/days')) if (!/12-2[24]/.test(f)) fs.rmSync(`${OUT}/web-review/data/days/${f}`);
 const P = OUT + '/package/lift-ledger-v2';
 build(P + '/look', false, '', true);
 build(P + '/review-mode', true, '', true);

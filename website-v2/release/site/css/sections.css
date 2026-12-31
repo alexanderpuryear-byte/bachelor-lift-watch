@@ -71,15 +71,15 @@
   position: relative;
 }
 .s-day {
-  padding: 84px 0 300px;
+  padding: 76px 0 330px;
   background: linear-gradient(var(--night-1) 0 40%, var(--night-3));
 }
 .s-lifts {
-  padding: 40px 0 320px;
-  background: linear-gradient(#131055, #131055 55%, var(--night-3));
+  padding: 24px 0 90px;
+  background: linear-gradient(#131055, var(--night-1));
 }
 .s-sum {
-  padding: 40px 0 90px;
+  padding: 40px 0 60px;
   background: var(--night-1);
 }
 /* tree lines between the bands. loaded when someone gets near */
@@ -91,12 +91,6 @@
   height: 220px;
   background: 50% 100% / max(100%, 1500px) 100% no-repeat;
   pointer-events: none;
-}
-.ridge.a.in {
-  background-image: url(../img/trees-a.svg);
-}
-.ridge.b.in {
-  background-image: url(../img/trees-b.svg);
 }
 
 i.open {
@@ -373,7 +367,7 @@ i.expected {
 }
 #avg {
   margin: 18px 0 10px;
-  height: 330px;
+  height: 360px;
 }
 #avg svg {
   display: block;
@@ -496,72 +490,7 @@ tfoot th {
   font-weight: 900;
 }
 
-/* the group. voices, set large, in the snow */
-#group {
-  margin-top: 54px;
-}
-#group h3 {
-  font-size: 22px;
-  font-weight: 900;
-}
-#group blockquote {
-  margin: 0;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-#gone blockquote {
-  font-size: clamp(22px, 2.3vw, 30px);
-  line-height: 1.35;
-  max-width: 900px;
-  margin-top: 12px;
-}
-#gone blockquote::before {
-  content: "“";
-}
-#gone blockquote p {
-  display: inline;
-}
-#gone blockquote p::after {
-  content: "”";
-}
-#group cite {
-  display: block;
-  font-size: 15px;
-  margin-top: 6px;
-  color: var(--violet-20);
-  font-style: normal;
-}
-#gmore {
-  margin-top: 10px;
-}
-#gmore > div {
-  columns: 2;
-  column-gap: 56px;
-  margin-top: 14px;
-}
-#gmore blockquote {
-  break-inside: avoid;
-  margin-bottom: 26px;
-  font-size: 18px;
-  line-height: 1.5;
-}
-.att {
-  font-size: 15px;
-  color: var(--violet-20);
-  margin-top: 8px;
-}
-
 /* the base */
-footer {
-  padding: 470px 0 90px;
-  background: var(--night-1);
-}
-footer.in {
-  background:
-    linear-gradient(var(--night-1), rgba(13, 10, 66, 0.08) 210px, rgba(13, 10, 66, 0.4) 480px, var(--night-1) 790px),
-    image-set(url(../art/flat-desktop-1440.avif) type("image/avif"), url(../art/flat-desktop-1440.webp) type("image/webp")) 50% 0 / max(100%, 1200px) auto
-      no-repeat var(--night-1);
-}
 footer .wrap {
   display: flex;
   gap: 56px;
@@ -662,17 +591,13 @@ footer img {
 
 @media (max-width: 899px) {
   .s-day {
-    padding: 56px 0 190px;
+    padding: 48px 0 200px;
   }
   .s-lifts {
-    padding: 20px 0 200px;
+    padding: 12px 0 56px;
   }
   .s-sum {
     padding: 20px 0 50px;
-  }
-  .ridge {
-    height: 130px;
-    background-size: 900px 100%;
   }
   .s-day h2,
   .s-lifts h2,
@@ -774,18 +699,6 @@ footer img {
   #proof td {
     padding-left: 6px;
   }
-  #gmore > div {
-    columns: 1;
-  }
-  footer {
-    padding: 250px 0 60px;
-  }
-  footer.in {
-    background:
-      linear-gradient(var(--night-1), rgba(13, 10, 66, 0.08) 130px, rgba(13, 10, 66, 0.4) 300px, var(--night-1) 490px),
-      image-set(url(../art/flat-desktop-1440.avif) type("image/avif"), url(../art/flat-desktop-1440.webp) type("image/webp")) 50% 0 / 760px auto no-repeat
-        var(--night-1);
-  }
   footer .wrap {
     flex-direction: column;
     align-items: flex-start;
@@ -823,4 +736,11 @@ footer img {
 
 .lead {
   text-wrap: pretty;
+}
+
+/* a lift that has not opened keeps the mountain's own sign for that: thin and dashed */
+.r .sb.ny i {
+  height: 6px;
+  align-self: center;
+  background: repeating-linear-gradient(90deg, var(--c) 0 12px, transparent 12px 20px);
 }

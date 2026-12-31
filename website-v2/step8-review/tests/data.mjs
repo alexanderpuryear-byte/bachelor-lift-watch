@@ -243,28 +243,18 @@ G = 'Season line';
   ok('season of July 31', L.seasonOf('2027-07-31'), 2026);
   ok('season of August 1', L.seasonOf('2027-08-01'), 2027);
 }
+const LL_ft = (v) => b.LL.ft(v);
 G = 'Methodology page';
 {
-  const html = fs.readFileSync(path.join(RELEASE, 'methodology/index.html'), 'utf8'),
-    LL = b.LL,
-    d = LL.byDate['2026-12-24'];
-  for (const l of LL.lifts) {
-    ok(l.name + ' weight printed', html.includes(`<td>${LL.ft(l.vertical)} ft</td><td>${LL.p(LL.L[l.id].w * 100)}%</td>`));
-    ok(
-      l.name + ' example row printed',
-      html.includes(
-        `<th scope="row">${l.name}</th><td>${(LL.L[l.id].w * 100).toFixed(2)}%</td><td>${(d.frac[l.id] * 100).toFixed(2)}%</td><td>${d.pts[l.id].toFixed(2)}</td>`,
-      ),
-    );
-  }
-  ok('example total printed', html.includes(`<td>${d.pct.toFixed(2)}</td>`));
+  /* no score, weight or height is typed into the page. step9-review/tests/method.mjs checks what it shows, day by day */
+  const html = fs.readFileSync(path.join(RELEASE, 'methodology/index.html'), 'utf8').replace(/<(head|svg|style|script)[\s\S]*?<\/\1>/g, '');
+  const text = html.replace(/<[^>]+>/g, ' ');
+  ok('no percentage typed in', /\d%/.test(text.replace('100%', '')), false);
   ok(
-    'sentence',
-    html.includes(
-      `was open for ${LL.p(d.frac.outback * 100)}% of its scheduled time. So it adds ${LL.p(d.pts.outback)} points. All nine together make ${LL.p(d.pct)}%`,
-    ),
+    'no lift height typed in',
+    b.LL.lifts.some((l) => text.includes(LL_ft(l.vertical))),
+    false,
   );
-  ok('December 22 total', html.includes(`${LL.p(LL.byDate['2026-12-22'].pct)}%</strong>`));
 }
 for (const [k, [p, t]] of Object.entries(groups)) console.log(`${p === t ? 'ok   ' : 'FAIL '} ${k}: ${p} of ${t}`);
 console.log(

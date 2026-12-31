@@ -1,232 +1,706 @@
-/* The methodology page. Same night, set for reading. */
+/* How It Works. The cover is the mountain at night. Inside is paper: one coral margin, violet rules, numbers in the margin. */
 .doc {
   font-size: 19px;
   line-height: 1.6;
+  background: var(--paper);
+  color: var(--midnight);
 }
-.doc .band {
-  height: 440px;
+.doc .top {
+  color: #fff;
+  flex-wrap: wrap;
+}
+.doc .top nav {
+  flex-wrap: wrap;
+}
+.doc main :focus-visible {
+  outline-color: var(--chairline-violet);
+}
+.cover {
+  color: #fff;
+  min-height: min(66vh, 620px);
+  display: flex;
+  align-items: flex-end;
   background:
-    linear-gradient(rgba(13, 10, 66, 0.55), rgba(13, 10, 66, 0.05) 40%, var(--night-1) 97%),
-    image-set(url(../art/flat-desktop-1440.avif) type("image/avif"), url(../art/flat-desktop-1440.webp) type("image/webp")) 50% 26% / cover var(--night-1);
+    linear-gradient(rgba(13, 10, 66, 0.35), rgba(13, 10, 66, 0) 40%, rgba(13, 10, 66, 0.86) 88%),
+    image-set(url(../art/flat-desktop-1440.avif) type("image/avif"), url(../art/flat-desktop-1440.webp) type("image/webp")) 50% 30% / cover var(--night-deep);
 }
-.doc main {
-  max-width: 1180px;
-  margin: -150px auto 0;
-  padding: 0 var(--px) 40px;
-  position: relative;
-  display: grid;
-  grid-template-columns: 220px minmax(0, 720px);
-  gap: 0 72px;
-}
-.doc .intro {
-  grid-column: 1 / 3;
-  margin-bottom: 56px;
+.in-cover {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 190px var(--px) 54px;
 }
 .doc h1 {
-  font-size: clamp(52px, 7.4vw, 104px);
+  font-size: clamp(50px, 7.4vw, 108px);
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.95;
   text-shadow: 0 0 30px rgba(11, 8, 56, 0.6);
 }
-.doc .intro p {
-  font-size: 24px;
-  line-height: 1.45;
-  max-width: 760px;
+.in-cover p {
+  font-size: 25px;
+  line-height: 1.4;
+  max-width: 800px;
   margin-top: 22px;
+  text-shadow: 0 0 14px rgba(11, 8, 56, 0.9);
 }
-.toc {
-  align-self: start;
-  position: sticky;
-  top: 28px;
-  font-size: 16px;
+
+/* the margin line runs the length of the page */
+.book {
+  --m: 150px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--px) 100px;
+  position: relative;
 }
-.toc a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  text-decoration: none;
-  color: var(--violet-20);
+.book::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--px) + var(--m) - 38px);
+  width: 2px;
+  background: var(--signal-coral);
+  opacity: 0.55;
 }
-.toc a:hover {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.book > * {
+  margin-left: var(--m);
 }
-.doc section {
-  margin-bottom: 68px;
-  scroll-margin-top: 24px;
+.book section {
+  padding-top: 92px;
 }
-.doc section h2 {
-  font-size: 36px;
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  margin-bottom: 16px;
+.book section > p,
+.step > p {
+  max-width: 700px;
 }
-.doc section h3 {
-  font-size: 21px;
-  font-weight: 900;
-  margin: 26px 0 4px;
+.book p {
+  margin-top: 14px;
 }
-.doc section p {
-  margin-bottom: 14px;
-}
-.doc a {
-  text-underline-offset: 4px;
-}
-.doc .copy {
-  font-size: 15px;
-  font-weight: 700;
-  min-height: 44px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  color: var(--violet-20);
-}
-.doc dl {
-  margin: 18px 0;
-}
-.doc dt + dd {
-  margin-bottom: 14px;
-}
-.doc dt {
-  font-weight: 900;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.doc dd {
-  margin-left: 28px;
-}
-.doc ul.plain li {
-  padding: 12px 0;
-  box-shadow: 0 1px rgba(255, 255, 255, 0.16);
-}
-.formula {
-  font-size: 21px;
-  font-weight: 700;
-  border-top: 2px solid #4fe0a0;
-  border-bottom: 2px solid #4fe0a0;
-  padding: 16px 0;
-  margin: 20px 0;
-  line-height: 1.45;
-}
-.doc table {
-  font-size: 18px;
-}
-#worth .b {
-  width: 40%;
-  padding-right: 8px;
-}
-#worth .b i {
-  display: block;
-  height: 7px;
-  background: #fff;
-}
-#two {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  margin-top: 22px;
-}
-#two a {
-  text-decoration: none;
-  display: block;
-}
-#two .hd {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-#two strong {
-  font-size: 44px;
+.book h2 {
+  font-size: clamp(36px, 4.4vw, 60px);
   font-weight: 900;
   letter-spacing: -0.04em;
+  line-height: 1.02;
+  max-width: 800px;
+  margin-bottom: 22px;
 }
-#two svg {
+.book h3 {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.book a {
+  text-underline-offset: 4px;
+}
+.book .strong {
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+/* the short version: three entries */
+.short {
+  padding-top: 40px;
+  counter-reset: s;
+}
+.short li {
+  border-bottom: 1px solid #cfccdf;
+}
+.short a {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.short a::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: solid;
+  border-width: 0 2.6px 2.6px 0;
+  transform: rotate(45deg);
+  margin: -5px 6px 0 auto;
+  flex: none;
+  transition: translate 0.18s var(--e-out);
+}
+.short a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.short a:hover::after {
+  translate: 0 3px;
+}
+
+.side.by {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 30px 70px;
+  align-items: center;
+}
+.doc figure svg {
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
-#two text {
-  fill: #fff;
-  font-size: 20px;
+.doc figure text {
+  fill: var(--midnight);
+  font-size: 18px;
   font-weight: 700;
 }
-#two .go {
+#pair {
+  min-height: 430px;
+}
+#pair figcaption {
+  font-size: 17px;
+  font-style: italic;
+  margin-top: 4px;
+}
+#pair .rl,
+.doc .rl {
+  stroke: #cfccdf;
+  stroke-width: 1;
+}
+.post {
+  stroke-width: 14;
+  stroke: var(--chairline-violet);
+}
+#pair circle {
+  fill: #fff;
+  stroke: var(--midnight);
+  stroke-width: 3;
+}
+#pair .v {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.more {
+  fill: none;
+  stroke: var(--violet-50);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+}
+#ticks {
+  max-width: 900px;
+  margin: 34px 0 26px;
+  min-height: 80px;
+}
+.tk {
+  stroke: var(--midnight);
+  stroke-width: 3;
+}
+.pubd {
+  fill: var(--signal-coral);
+}
+#ticks .up {
+  font-weight: 400;
+  font-size: 16px;
+}
+.two-up {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 60px;
+  margin-top: 40px;
+}
+.two-up h3 {
+  font-size: 23px;
+}
+
+/* five steps, numbered in the margin */
+#calculate {
+  counter-reset: step;
+}
+.step {
+  counter-increment: step;
+  position: relative;
+  padding: 40px 0 44px;
+  scroll-margin-top: 0;
+}
+.step + .step {
+  border-top: 1px solid #cfccdf;
+}
+.step::before {
+  content: "0" counter(step);
+  position: absolute;
+  right: calc(100% + 58px);
+  top: 32px;
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--chairline-violet);
+}
+.exhibit {
+  position: relative;
+  margin-top: 32px;
+}
+.aside {
+  font-style: italic;
+  font-size: 21px;
+}
+.lar {
+  position: absolute;
+  right: calc(100% + 30px);
+  bottom: 60px;
+  width: 128px;
+  height: auto;
+  transform: translateX(-26px);
+}
+.doc table {
+  max-width: 900px;
+  font-size: 19px;
+}
+.doc th,
+.doc td {
+  box-shadow: 0 1px #cfccdf;
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+.doc thead th {
+  font-size: 16px;
+}
+.doc tfoot th,
+.doc tfoot td {
+  box-shadow: 0 -2px var(--midnight);
+}
+#worth {
+  min-height: 560px;
+}
+#worth tbody th {
+  position: relative;
+  width: 52%;
+}
+#worth tbody th i {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 4px;
+  background: var(--chairline-violet);
+}
+#worth td:last-child,
+#example td:last-child {
+  font-weight: 900;
+}
+.doc .fine {
+  font-size: 16px;
+  color: var(--muted);
+  color: #55527a;
+}
+
+/* try it */
+.try {
+  margin-top: 34px;
+  max-width: 900px;
+  background: #ecebf6;
+  padding: 24px 28px 22px;
+  border-radius: 6px;
+}
+.try h4 {
+  font-size: 20px;
+  font-weight: 900;
+  margin: 0;
+}
+.try p {
+  margin-top: 4px;
+}
+.doc select {
+  font: inherit;
+  font-weight: 900;
+  color: inherit;
+  background: #fff;
+  border: 2px solid var(--midnight);
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  max-width: 100%;
+}
+.try output {
+  font-weight: 900;
+}
+#ts {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 8px 0 0;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+#ts::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #20865a var(--f, 50%), #b9b6d8 var(--f, 50%));
+}
+#ts::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #20865a var(--f, 50%), #b9b6d8 var(--f, 50%));
+}
+#ts::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--midnight);
+  border: 3px solid #fff;
+}
+#ts::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--midnight);
+  border: 3px solid #fff;
+}
+#tr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+#tr i {
+  font-style: normal;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.signs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  margin-top: 22px;
+}
+.signs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* the worked day */
+#worked {
+  min-height: 900px;
+}
+.none #worked,
+.none .exhibit {
+  min-height: 0;
+}
+.none #charts,
+.none #cmp,
+.none .pickday,
+.none #worked .scroll,
+.none #worked p:not(.sum),
+.none #s-sum,
+.none .aside,
+.none .lar {
+  display: none;
+}
+.pickday {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -12px;
+}
+.pickday button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.pickday button:disabled {
+  opacity: 0.3;
+}
+.pickday select {
+  font-size: 22px;
+  min-height: 48px;
+}
+.doc .sum {
+  font-size: 24px;
+}
+.doc .sum b {
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+#charts {
+  margin-top: 20px;
+  max-width: 900px;
+}
+#charts.both {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 50px;
+}
+#charts figcaption {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+#charts text {
+  font-size: 15px;
+}
+#charts .pt {
+  font-size: 18px;
+  font-weight: 900;
+}
+#charts .nm {
+  font-weight: 400;
+  font-size: 12.5px;
+}
+#charts .tt {
+  font-size: 22px;
+  font-weight: 900;
+}
+.b.open {
+  fill: var(--pine-green);
+}
+.b.closed {
+  fill: var(--signal-coral);
+}
+.b.hold {
+  fill: var(--alpine-gold);
+}
+.b.expected {
+  fill: var(--expected);
+}
+.b.none {
+  fill: #c9c6dc;
+}
+.all {
+  fill: #dddbea;
+}
+.cmp {
+  display: block;
+  min-height: 48px;
+  margin-top: 8px;
+  font-weight: 900;
   text-decoration: underline;
   text-underline-offset: 4px;
-  font-size: 16px;
-  font-weight: 700;
-  min-height: 44px;
+  line-height: 1.35;
+}
+#take {
+  max-width: 700px;
+}
+.go {
   display: inline-flex;
   align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-weight: 900;
 }
+.go:hover .ar {
+  transform: translateX(5px);
+}
+
+/* the season on paper: gold where a day stands above the line */
+.doc #avg {
+  height: 340px;
+}
+.doc #avg .rock {
+  fill: var(--chairline-violet);
+}
+.doc #avg .over {
+  fill: var(--alpine-gold);
+}
+.doc #avg .under,
+.doc #avg .aln {
+  stroke: var(--midnight);
+}
+.doc #avg .under {
+  stroke-width: 1.8;
+}
+.doc #avg .asel {
+  fill: var(--signal-coral);
+}
+.doc .pill {
+  background: var(--midnight);
+  color: #fff;
+}
+#every ol {
+  columns: 5 130px;
+  column-gap: 36px;
+  font-variant-numeric: tabular-nums;
+  font-size: 17px;
+}
+#every li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #dddbea;
+  break-inside: avoid;
+  padding: 4px 0;
+}
+.doc dl {
+  max-width: 700px;
+}
+.doc dt {
+  font-weight: 900;
+  margin-top: 18px;
+}
+.doc dd {
+  margin: 0;
+}
+.book .home {
+  padding-top: 64px;
+  font-size: 24px;
+}
+.doc footer .horizon {
+  height: min(40vw, 560px);
+}
+.doc footer {
+  padding-top: 0;
+}
+.doc footer .wrap {
+  padding-top: 24px;
+}
+
 @media (max-width: 899px) {
   .doc {
     font-size: 17px;
   }
-  .doc .band {
-    height: 300px;
+  .cover {
+    min-height: 0;
   }
-  .doc main {
-    display: block;
-    margin-top: -110px;
+  .in-cover {
+    padding: 200px var(--px) 34px;
   }
-  .doc .intro {
-    margin-bottom: 26px;
-  }
-  .doc .intro p {
-    font-size: 19px;
+  .in-cover p {
+    font-size: 20px;
     margin-top: 16px;
   }
-  .toc {
+  .book {
+    --m: 30px;
+    padding: 0 var(--px) 64px 12px;
+  }
+  .book::before {
+    left: 22px;
+  }
+  .book section {
+    padding-top: 60px;
+  }
+  .short {
+    padding-top: 18px;
+  }
+  .short a {
+    font-size: 19px;
+    min-height: 54px;
+  }
+  .book h2 {
+    margin-bottom: 14px;
+  }
+  .book h3 {
+    font-size: 22px;
+  }
+  .book .strong {
+    font-size: 21px;
+  }
+  .side.by,
+  .two-up {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #pair {
+    min-height: 330px;
+    max-width: 380px;
+  }
+  .step {
+    padding: 30px 0 34px;
+  }
+  .step::before {
     position: static;
-    margin-bottom: 48px;
-    columns: 2;
-    column-gap: 20px;
+    display: block;
+    font-size: 26px;
+    margin-bottom: 6px;
   }
-  .toc a {
-    min-height: 44px;
-    line-height: 1.2;
-    break-inside: avoid;
-  }
-  .doc section {
-    margin-bottom: 52px;
-  }
-  .doc section h2 {
-    font-size: 29px;
-  }
-  .formula {
-    font-size: 18px;
+  .lar {
+    display: none;
   }
   .doc table {
-    font-size: 15px;
+    font-size: 16px;
+  }
+  .doc thead th {
+    font-size: 14px;
   }
   .doc th,
   .doc td {
     padding-left: 8px;
+    overflow-wrap: anywhere;
   }
   .doc th:first-child {
     padding-left: 0;
   }
-  #worth .b {
-    width: 26%;
+  .aside {
+    font-size: 19px;
   }
-  #two {
-    grid-template-columns: 1fr;
+  .try {
+    padding: 18px 16px;
+  }
+  #tr {
+    font-size: 23px;
+    display: block;
+  }
+  #tr span {
+    display: block;
+  }
+  .pickday select {
+    font-size: 18px;
+    flex: 1;
+    min-width: 0;
+  }
+  #charts.both {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doc #avg {
+    height: 210px;
+  }
+  .doc footer .horizon {
+    height: 360px;
+  }
+  .doc .sum b {
+    font-size: 34px;
   }
 }
-
-.doc .top,
-.doc .top nav {
-  flex-wrap: wrap;
+@media (max-width: 1100px) and (min-width: 900px) {
+  .lar {
+    width: 104px;
+    transform: translateX(-20px);
+  }
+}
+@media (max-width: 359px) {
+  .doc table {
+    font-size: 14px;
+  }
+  .doc thead th {
+    font-size: 12.5px;
+  }
+  .doc th,
+  .doc td {
+    padding-left: 4px;
+  }
+  .pickday {
+    gap: 0;
+    margin-right: -10px;
+  }
+  .pickday button {
+    flex: none;
+    width: 40px;
+  }
+  .pickday select {
+    font-size: 15px;
+    padding: 0 4px;
+  }
+}
+.book h2 {
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 @media (max-width: 899px) {
-  .doc th {
-    overflow-wrap: anywhere;
+  .exhibit {
+    overflow-x: auto;
   }
-}
-#two .hd {
-  flex-wrap: wrap;
 }

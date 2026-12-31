@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="site/css/scene.css">
   <link rel="stylesheet" href="site/css/replay.css">
   <link rel="stylesheet" href="site/css/sections.css">
+  <link rel="stylesheet" href="site/css/ledger.css">
   <script>/* ask for the two small lists before anything else is parsed */
   document.documentElement.className='js';window.LL_EARLY={};for(const f of['index','lifts']){(LL_EARLY[f]=fetch('data/'+f+'.json?t='+Math.floor(Date.now()/3e5))).catch(()=>{})}</script>
   <script type="application/ld+json">
@@ -46,7 +47,7 @@
 <div id="page">
 <header class="top">
   <a href="./" data-home aria-label="The Lift Ledger, home"><img src="site/img/logo.svg" alt="" class="logo" width="178" height="50"></a>
-  <nav aria-label="Main"><a href="#s-lifts" data-jump="s-lifts"><i>The </i><span>lifts</span></a><a href="#s-sum" data-jump="s-sum"><i>The </i><span>season</span></a><a href="methodology/"><i>The </i><span>math</span></a></nav>
+  <nav aria-label="Main"><a href="./" data-home aria-current="page">The Mountain</a><a href="methodology/">How It Works</a></nav>
 </header>
 <main id="home">
   <section class="scene" aria-label="Mt. Bachelor and the season so far">
@@ -60,7 +61,7 @@
     <div class="key" id="key" role="group" aria-label="How to read a lift line"></div>
     <div class="how" id="how"></div>
    <div class="day" id="day"><div class="when"><button data-step="-1" aria-label="Previous open day"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2><button id="dd" aria-haspopup="dialog"><span></span><svg viewBox="0 0 14 9" width="14" height="9" aria-hidden="true"><path d="M1.5 1.5L7 7l5.500-5.500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2><button data-step="1" aria-label="Next open day"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="latest" id="latest"><span></span><svg class="ar" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M1 7h18M13.5 1.5L19 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-  <button class="res" id="res"><span class="n" id="dn"></span><span class="w"><b id="dk"></b><span id="dr"></span></span></button>
+  <button class="res" id="res"><span id="dr"></span><span class="w"><b id="dk"></b> <span class="n" id="dn"></span></span></button>
   <div class="two"><button class="add" id="add"><svg id="mini" viewBox="0 0 62 34" width="62" height="34" aria-hidden="true"></svg><span id="addt"></span><svg class="ar" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M1 7h18M13.5 1.5L19 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="add rb" id="rb"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 3.500v13l11-6.500z" fill="currentColor"/></svg><span></span></button></div></div>
     <p id="metric"></p>
     <div id="tl"></div>
@@ -82,10 +83,14 @@
         <div class="acts"><button class="act" data-share><span class="sharew">Copy a link to this day</span></button><button class="act" data-pic>Make a picture</button></div>
       </header>
       <p class="note" id="note"></p>
-      <p class="ax" aria-hidden="true"><span></span><span class="oc"><i>Opening</i><i>Closing</i></span><span></span></p>
-      <ul id="strips"></ul>
-      <details id="proof"><summary>Check the math</summary><div></div></details>
-      <div id="group" hidden><h3>What the Facebook group said</h3><div id="gone"></div><details id="gmore"><summary></summary><div></div></details><p class="att">Exact quotes from Mt. Bachelor Conditions. Names left out.</p></div>
+      <div class="duo">
+        <div>
+          <p class="ax" aria-hidden="true"><span></span><span class="oc"><i>Opening</i><i>Closing</i></span><span></span></p>
+          <ul id="strips"></ul>
+          <details id="proof"><summary>Check the math</summary><div></div></details>
+        </div>
+        <aside id="group" class="sheet" aria-labelledby="h-said" hidden><h3 id="h-said"></h3><div id="gone"></div><details id="gmore"><summary></summary><div></div></details><p class="att">Exact quotes from Mt. Bachelor Conditions on Facebook. Names left out.</p></aside>
+      </div>
     </div>
     <div class="ridge a" aria-hidden="true"></div>
   </section>
@@ -97,7 +102,6 @@
       <ul class="skey" id="k2" aria-label="Status colors"></ul>
       <ol id="rows"></ol>
     </div>
-    <div class="ridge b" aria-hidden="true"></div>
   </section>
 
   <section class="s-sum" id="s-sum" aria-labelledby="h-sum">
@@ -110,15 +114,26 @@
       <p class="more"><a href="methodology/">Read the whole method <svg class="ar" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M1 7h18M13.5 1.5L19 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
     </div>
   </section>
+  <section class="s-ig snowy" id="s-ig" aria-labelledby="h-ig">
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <h2 id="h-ig">Meanwhile, on Instagram.</h2>
+        <p class="lead">Apparently, keeping a record of every chairlift wasn’t enough.</p>
+        <a class="iglink" href="https://www.instagram.com/larrytheyeti3/" rel="noopener">@larrytheyeti3 on Instagram</a>
+      </div>
+      <!-- Elfsight Instagram Feed. Its script is added by site/js/instagram.js when someone gets near -->
+      <div id="feed" class="asleep"><div class="wait" role="status"></div><div class="elfsight-app-dd76e1a4-dbb7-4511-85f9-ee6575457fc2" data-elfsight-app-lazy></div></div>
+    </div>
+  </section>
 </main>
-<footer id="s-larry">
+<footer id="s-larry" class="snowy">
   <div class="wrap">
     <picture><source type="image/avif" srcset="site/img/larry-apres.avif"><img loading="lazy" width="270" height="252" src="site/img/larry-apres.webp" alt="Larry the yeti in a deck chair with a mug"></picture>
     <div>
       <h2 class="hi">Hi. I’m Larry.</h2><p class="who">I kept hearing that Northwest is never open. So I started writing it down.</p><p class="bye">Anyway, that’s the ledger. I’m going skiing.</p>
       <ul class="links">
-        <li><a href="methodology/">How it’s counted</a></li>
-        <li><a href="https://www.instagram.com/larrytheyeti3/" rel="noopener">Larry on Instagram</a></li>
+        <li><a href="methodology/">How It Works</a></li>
         <li><a href="https://www.mtbachelor.com/the-mountain/lift-trail-report/" rel="noopener">Mt. Bachelor’s official lift report, for conditions right now</a></li>
       </ul>
       <p class="fine"><b>The Lift Ledger is independent and is not affiliated with Mt. Bachelor.</b> It is a record, updated daily at 5 PM Pacific. It is not live. Lift status and hours come from Mt. Bachelor’s public lift report. Terrain is from USGS elevation data. Lift, run and forest positions © OpenStreetMap contributors. The sky and foreground are artwork.</p>
@@ -146,6 +161,7 @@
 <script src="site/js/replay.js" defer></script>
 <script src="site/js/larry.js" defer></script>
 <script src="site/js/group.js" defer></script>
+<script src="site/js/instagram.js" defer></script>
 <script src="site/js/share.js" defer></script>
 <script src="site/js/page.js" defer></script>
 </body>

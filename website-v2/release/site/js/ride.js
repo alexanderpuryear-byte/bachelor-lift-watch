@@ -68,6 +68,13 @@
         d += `M${(T.pl + (e.i + 0.5) * T.p - T.bw / 2).toFixed(2)} ${T.top}h${T.bw.toFixed(2)}v${T.H}h${(-T.bw).toFixed(2)}z`;
       el('path', { d, class: 'gh' }, g);
     }
+    /* a young ledger shows its blank lines: two weeks of empty columns, waiting */
+    if (n < 14) {
+      let d = '';
+      for (let i = n; i < 14; i++)
+        d += `M${(T.pl + (i + 0.5) * T.p - T.bw / 2).toFixed(2)} ${T.top}h${T.bw.toFixed(2)}v${T.H}h${(-T.bw).toFixed(2)}z`;
+      el('path', { d, class: 'gh blank' }, g);
+    }
     T.gs = el('rect', { class: 'gs1', y: T.top, width: T.bw, height: T.H }, g);
     const all = {};
     for (const e of D) col(e, L, all);

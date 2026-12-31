@@ -1,7 +1,7 @@
 // Load weight and how smoothly it moves, on the complete page with its real data files. Headless Chromium.
 // The phone is emulated: a slowed processor and a slowed connection, not a phone.
 import os from 'node:os';
-import { world, chromium } from './world.mjs';
+import { world, chromium, summaryFor } from './world.mjs';
 const W = await world(),
   b = await chromium.launch();
 console.log('machine', os.cpus()[0].model, os.cpus().length, 'cores. Chromium', b.version());
@@ -16,12 +16,13 @@ for (const set of (process.env.SETS || 'real,sim90,sim180').split(','))
       R = [];
     for (let i = 0; i < 3; i++) {
       W.set(set);
+      W.summary = process.env.SUMMARY ? summaryFor(W).text : null;
       const c = await b.newContext({ ...o, ignoreHTTPSErrors: true }),
         p = await c.newPage(),
         s = await c.newCDPSession(p),
         url = {},
         by = {};
-      await p.route(/plausible/, (r) => r.abort());
+      await p.route(/plausible|elfsight/, (r) => r.abort());
       await s.send('Network.enable');
       s.on('Network.responseReceived', (e) => {
         url[e.requestId] = e.response.url;
@@ -94,7 +95,7 @@ for (const [k, set] of [
     s = await c.newCDPSession(p);
   let req = 0;
   W.set(set || 'real');
-  await p.route(/plausible/, (r) => r.abort());
+  await p.route(/plausible|elfsight/, (r) => r.abort());
   await p.clock.setFixedTime(new Date(W.now));
   await p.goto(W.url);
   await p.waitForTimeout(2500);

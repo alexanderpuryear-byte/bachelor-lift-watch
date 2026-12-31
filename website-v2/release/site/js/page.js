@@ -79,7 +79,15 @@
     );
     set(
       '#addt',
-      replay ? 'Exit replay' : score ? 'Back to the mountain' : id ? `All ${LL.num(LL.lifts.length)} lifts` : `How ${LL.p(d.pct)}% adds up`,
+      replay
+        ? 'Exit replay'
+        : score
+          ? innerWidth < 360
+            ? 'The mountain'
+            : 'Back to the mountain'
+          : id
+            ? `All ${LL.num(LL.lifts.length)} lifts`
+            : `How ${LL.p(d.pct)}% adds up`,
     );
     LL.attr(q('#add'), 'class', 'add' + (score || replay || id ? ' bk' : ''));
     /* second button: replay on the mountain, compare in the score on phones */
@@ -201,7 +209,7 @@
     if (x.home != null) {
       e.preventDefault();
       if (LL.latest) go({ view: 'mountain', lift: null });
-      scrollTo(0, 0);
+      scrollTo({ top: 0, behavior: behave() });
     } else if (x.jump) {
       e.preventDefault();
       LL.jump(x.jump);
@@ -306,6 +314,7 @@
       LL.drawDay();
       LL.markSeason();
       if (!k.scrub && !k.view) glint(was);
+      if (!k.scrub && !S.reduced) q('#res').animate?.([{ opacity: 0.3 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
     }
     if (k.lift && !k.day) LL.drawDay();
     const t = target();
@@ -415,12 +424,13 @@
         if (!e.isIntersecting) return;
         near.unobserve(e.target);
         if (e.target.id === 's-day') LL.loadGroup();
+        else if (e.target.id === 'feed') LL.loadFeed();
         else e.target.classList.add('in');
       }),
     { rootMargin: '500px' },
   );
   const watch = () => {
-    for (const e of qq('#s-day, .ridge, footer')) near.observe(e);
+    for (const e of qq('#s-day, .ridge, .horizon, #feed')) near.observe(e);
   };
 
   let timer,

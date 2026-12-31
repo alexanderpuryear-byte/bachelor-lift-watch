@@ -9,12 +9,6 @@
     ['Time open', 'Green is recorded time open.', 'Same day, regrouped: open time moved to the bottom.'],
     ['Score', 'All the green is the score.', ''],
   ];
-  /* another day with the same number of lifts and a clearly different score. the best question the page can raise */
-  LL.twin = (d) =>
-    LL.days
-      .filter((x) => x !== d && x.ran === d.ran && Math.abs(x.pct - d.pct) >= 5)
-      .sort((a, b) => Math.abs(b.pct - d.pct) - Math.abs(a.pct - d.pct))[0];
-
   LL.openScore = () => {
     S.stage = 3;
     go({ view: 'score', vs: null });
@@ -100,7 +94,7 @@
       <div class="scroll" tabindex="0" role="region" aria-label="The math as a table"><table><thead><tr><th scope="col">Lift</th><th scope="col">Vertical</th><th scope="col">Share of height</th><th scope="col">Time open</th><th scope="col">Points</th></tr></thead>
       <tbody>${LL.lifts.map((l) => `<tr><th scope="row">${LL.esc(l.name)}</th><td>${LL.ft(l.vertical)} ft</td><td>${f(LL.L[l.id].w * 100)}%</td><td>${f(d.frac[l.id] * 100)}%</td><td>${f(d.pts[l.id])}</td></tr>`).join('')}</tbody>
       <tfoot><tr><th scope="row">All ${LL.num(LL.lifts.length)}</th><td>${LL.ft(LL.total)} ft</td><td>100%</td><td></td><td>${f(d.pct)}</td></tr></tfoot></table></div>
-      <p class="fine">Shown to two decimals. The score adds the unrounded numbers, then rounds once: ${LL.p(d.pct)}%. <a href="methodology/">The whole method</a></p>`,
+      <p class="fine">Shown to two decimals. The score adds the unrounded numbers, then rounds once: ${LL.p(d.pct)}%. <a href="methodology/#day-${d.date}">Every step, on one page</a></p>`,
     );
   };
   q('#proof').addEventListener('toggle', () => LL.latest && LL.drawProof(LL.day()));

@@ -1,6 +1,7 @@
 // A browser, the release, and one scenario's clock and files. Used by every browser test.
 import { createRequire } from 'node:module';
-import { execSync } from 'node:child_process';
+import { execSync, spawnSync } from 'node:child_process';
+import os from 'node:os';
 import '../scenarios.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,6 +20,13 @@ export const world = async (key = 'real', port = 0) => {
   };
   w.set(key);
   const s = await serve(port, '127.0.0.1', async (p) => {
+    /* the proposed nightly summary. off unless a test sets w.summary to the text to serve */
+    if (w.summary && p.endsWith('.html') && !w.clock)
+      return { body: fs.readFileSync(path.join(RELEASE, p), 'utf8').replace(/(["'])lifts\1\]/, '$1lifts$1,$1summary$1]') };
+    if (w.summary && p === 'data/summary.json') {
+      w.count[p] = (w.count[p] || 0) + 1;
+      return typeof w.summary === 'string' ? { body: w.summary } : w.summary;
+    }
     /* WebDriver browsers cannot fake a clock, so the page is handed one */
     if (w.clock && p.endsWith('.html'))
       return {
@@ -36,6 +44,20 @@ export const world = async (key = 'real', port = 0) => {
     return r;
   });
   return Object.assign(w, { url: s.url + '/', close: s.close });
+};
+/* the summary the proposed job would write for a scenario, made by the proposed script itself */
+export const summaryFor = (w, now = w.now) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sum-'));
+  fs.mkdirSync(dir + '/data/days', { recursive: true });
+  const get = (p) => w.file.reply('data/' + p).body;
+  for (const f of ['index.json', 'lifts.json']) fs.writeFileSync(`${dir}/data/${f}`, get(f));
+  for (const d of JSON.parse(get('index.json'))) fs.writeFileSync(`${dir}/data/days/${d}.json`, get(`days/${d}.json`));
+  const r = spawnSync('node', [path.join(RELEASE, '../step9-review/summary/scripts/summary.mjs'), dir, now], {
+    env: { ...process.env, SITE: RELEASE },
+    maxBuffer: 1 << 28,
+  });
+  fs.rmSync(dir, { recursive: true });
+  return { code: r.status, text: r.stdout.toString(), err: r.stderr.toString() };
 };
 export const tally = () => {
   const t = { n: 0, bad: 0 };

@@ -8,7 +8,7 @@ const t0 = tally(),
 const open = async (o = {}, h = '') => {
   const c = await b.newContext({ viewport: { width: 1440, height: 900 }, ...o });
   await c.clock.setFixedTime(new Date(W.now));
-  await c.route(/plausible/, (r) => r.abort());
+  await c.route(/plausible|elfsight/, (r) => r.abort());
   const p = await c.newPage();
   p.on('pageerror', (e) => ok('page error', 0, e.stack.slice(0, 300)));
   await p.goto(U + h);

@@ -5,6 +5,8 @@
   const LL = window.LL,
     EVERY = 5 * 60e3,
     KEY = 'record-1';
+  /* pages one folder down read the same files */
+  LL.HERE = document.body.classList.contains('doc') ? '../' : '';
   const ISO = /^\d{4}-\d{2}-\d{2}$/;
   /* same five minute cache step as the live site, for the files that change during the day */
   const stamp = () => '?t=' + Math.floor(Date.now() / EVERY);
@@ -30,7 +32,7 @@
     return p;
   };
   async function lists() {
-    const [a, b] = await Promise.all(['index', 'lifts'].map((f) => text(`data/${f}.json${stamp()}`, early(f))));
+    const [a, b] = await Promise.all(['index', 'lifts'].map((f) => text(LL.HERE + `data/${f}.json${stamp()}`, early(f))));
     const dates = [...new Set(JSON.parse(a))].sort(),
       lifts = JSON.parse(b);
     if (!dates.every((d) => ISO.test(d))) throw new Error('The list of days is not a list of days');
@@ -44,10 +46,31 @@
     return { dates: open, listed: dates, lifts, liftText: b };
   }
   const dayFile = async (date, fresh) => {
-    const body = await text(`data/days/${date}.json${fresh ? stamp() : ''}`),
+    const body = await text(LL.HERE + `data/days/${date}.json${fresh ? stamp() : ''}`),
       d = JSON.parse(body);
     if (d.date !== date || !d.obs || typeof d.obs !== 'object') throw new Error(date + ' is not a day');
     return { d, body };
+  };
+
+  /* a nightly summary, if this copy of the site has one. it is a head start and never the last word: the page shows it
+     only when it covers exactly the published days, was made from this very lift list and adds up. every day file is
+     still read and scored right after, and what they say wins */
+  async function headStart(L) {
+    const p = early('summary');
+    if (!p) return null;
+    try {
+      const r = await Promise.race([p, wait(4000)]);
+      if (!r?.ok) return null;
+      const s = await r.json();
+      return s.v === 1 && s.dates === L.dates.join() && s.lifts === L.liftText && LL.sound(s.rec) ? s.rec : null;
+    } catch {
+      return null;
+    }
+  }
+  /* let the page paint and settle before reading a whole winter behind it */
+  const settled = async () => {
+    if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
+    await wait(600);
   };
 
   /* one winter at a time. an older one loads only if the newest has no open day yet */
@@ -116,6 +139,13 @@
       L = await lists();
       /* the same days as last time: show them now, then read every file again behind the page */
       if (LL.src.state === 'none' && old && old.dates === L.dates.join() && old.lifts === L.liftText) put({ rec: old.rec }, 'checking');
+      if (LL.src.state === 'none') {
+        const s = await headStart(L);
+        if (s) {
+          put({ rec: s }, 'checking');
+          await settled();
+        }
+      }
       const slow =
         LL.src.state === 'none' && old
           ? setTimeout(() => {

@@ -89,7 +89,7 @@
               .filter((r) => r.pct != null)
               .map((r) => {
                 const s = LL.ST.map(([k]) => [k, r.share[k] || 0]).filter((x) => x[1] > 1e-6);
-                return `<li><button class="r" data-pick="${r.id}" data-up aria-label="${LL.esc(r.name)}. ${LL.p(r.pct)}% of scheduled time open. ${s.map(([k, v]) => `${LL.STN[k]} ${LL.p(v * 100)}%`).join(', ')}. ${LL.ranText(r)}. Follow this lift">${where(r.id)}<span class="nm"><b>${LL.esc(r.name)}</b><small>${LL.ft(r.vertical)} ft</small></span><span class="sb">${s.map(([k, v]) => `<i class="${k}" style="flex-grow:${v.toFixed(5)}"></i>`).join('')}</span><span class="p">${LL.pc(r.pct)}</span><span class="d">${r.days ? `Ran <b>${r.days}</b> of ${LL.days.length} ${LL.days.length === 1 ? 'day' : 'days'}` : LL.ranText(r)}</span></button></li>`;
+                return `<li><button class="r" data-pick="${r.id}" data-up aria-label="${LL.esc(r.name)}. ${LL.p(r.pct)}% of scheduled time open. ${s.map(([k, v]) => `${LL.STN[k]} ${LL.p(v * 100)}%`).join(', ')}. ${LL.ranText(r)}. Follow this lift">${where(r.id)}<span class="nm"><b>${LL.esc(r.name)}</b><small>${LL.ft(r.vertical)} ft</small></span><span class="sb${r.days ? '' : ' ny'}">${s.map(([k, v]) => `<i class="${k}" style="flex-grow:${v.toFixed(5)}"></i>`).join('')}</span><span class="p">${LL.pc(r.pct)}</span><span class="d">${r.days ? `Ran <b>${r.days}</b> of ${LL.days.length} ${LL.days.length === 1 ? 'day' : 'days'}` : LL.ranText(r)}</span></button></li>`;
               })
               .join('');
       LL.html(

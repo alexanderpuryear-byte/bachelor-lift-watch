@@ -2378,3 +2378,95 @@ body.loading #lines {
     letter-spacing: -0.025em;
   }
 }
+
+/* the day is one thing: its date, what ran, and its score, in that order. only the season gets a giant number */
+.scene > .day .res {
+  display: block;
+  text-align: left;
+}
+#dr {
+  display: block;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.scene > .day .res .w {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 17px;
+  margin-top: 3px;
+}
+.scene > .day .res .n {
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.scene > .day .res .n i {
+  font-size: 0.72em;
+  vertical-align: 0;
+}
+@media (max-width: 899px) {
+  #dr {
+    font-size: 21px;
+  }
+  .scene > .day .res .w {
+    font-size: 16px;
+    margin-top: 1px;
+  }
+  .scene > .day .res .n {
+    font-size: 25px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1279px) {
+  #dr {
+    font-size: 21px;
+  }
+}
+
+/* the mountain's last light, carried into the math */
+.litedge {
+  stroke: var(--sun);
+  stroke-width: 1.6 !important;
+}
+.dim {
+  background:
+    linear-gradient(transparent 55%, rgba(255, 176, 122, 0.1) 78%, rgba(255, 176, 122, 0) 92%),
+    linear-gradient(rgba(13, 10, 66, 0.95), rgba(13, 10, 66, 0.88) 62%, rgba(13, 10, 66, 0.78));
+}
+@media (max-width: 899px) {
+  .v-score .scene {
+    touch-action: pan-y;
+  }
+}
+.gh.blank {
+  opacity: 0.035;
+}
+/* the narrowest phones: the key lies in one row under the mountain, clear of the season score */
+@media (max-width: 359px) {
+  body:not(.v-replay, .big) .key {
+    top: auto;
+    left: var(--px);
+    right: var(--px);
+    bottom: 268px;
+  }
+  body:not(.v-replay, .big) .key ul {
+    display: flex;
+    justify-content: space-between;
+  }
+  body:not(.v-replay, .big) .key li {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .v-replay .key {
+    display: none;
+  }
+}
+/* short, narrow desktops: the way back to the newest day sits between the date and the cable, touching neither */
+@media (min-width: 900px) and (max-width: 1279px) {
+  body:not(.big) .latest {
+    translate: 0 -8px;
+  }
+}

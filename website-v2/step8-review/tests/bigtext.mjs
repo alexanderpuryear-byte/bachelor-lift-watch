@@ -15,7 +15,7 @@ for (const [n, w, h, path] of [
   ['desktop methodology', 1440, 900, 'methodology/'],
 ]) {
   const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
-  await p.route(/plausible/, (r) => r.abort());
+  await p.route(/plausible|elfsight/, (r) => r.abort());
   await p.clock.setFixedTime(new Date(W.now));
   await p.goto(W.url + path);
   await p.waitForTimeout(900);

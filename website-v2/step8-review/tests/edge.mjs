@@ -34,7 +34,7 @@ const open = async (W, hash = '', o = {}) => {
     errs = [];
   if (o.live) await c.clock.install({ time: new Date(o.at || W.now) });
   else await c.clock.setFixedTime(new Date(o.at || W.now));
-  await c.route(/plausible/, (r) => r.abort());
+  await c.route(/plausible|elfsight/, (r) => r.abort());
   p.on('pageerror', (e) => errs.push(e.message));
   p.errs = errs;
   await p.goto(W.url + hash);

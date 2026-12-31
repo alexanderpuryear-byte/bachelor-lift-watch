@@ -7,7 +7,7 @@ const t = tally(),
 const open = async (path, o = {}) => {
   const c = await b.newContext({ viewport: { width: 1440, height: 900 }, ...o }),
     p = await c.newPage();
-  await p.route(/plausible/, (r) => r.abort());
+  await p.route(/plausible|elfsight/, (r) => r.abort());
   await p.clock.setFixedTime(new Date(W.now));
   await p.goto(W.url + path);
   await p.waitForTimeout(900);
