@@ -94,10 +94,10 @@
     return null;
   };
   let timer;
-  LL.larry = (now) => {
+  LL.larry = (now, scrub) => {
     clearTimeout(timer);
     /* blank under a moving hand. its height would move everything below it on every day passed */
-    if (LL.day()) LL.txt(LL.$('#note'), S.ui === 'drag' ? '' : LL.noticed(LL.day())?.t || '');
+    if (LL.day()) LL.txt(LL.$('#note'), scrub || S.ui === 'drag' ? '' : LL.noticed(LL.day())?.t || '');
     const f = LL.$('#larry'),
       c = f.querySelector('figcaption'),
       d = LL.day(),

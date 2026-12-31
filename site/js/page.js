@@ -281,6 +281,7 @@
     LL.drawRank();
     LL.drawSeason();
     LL.larry(true);
+    watch();
   };
   /* a replay link to a day with nothing to replay is just that day */
   const guard = () => {
@@ -342,7 +343,7 @@
       if (!LL.levelled()) setTimeout(() => LL.levelTo(true), S.reduced ? 0 : 650);
     }
     if (k.route && S.view !== 'season') scrollTo(0, 0);
-    LL.larry();
+    LL.larry(false, k.scrub);
     if (k.scrub) return;
     if (S.notice) {
       LL.toast(S.notice);
@@ -375,7 +376,8 @@
       .join('')}</ul>`;
   function start() {
     B.classList.remove('loading');
-    requestAnimationFrame(watch);
+    /* nothing further down is fetched until the page has its full length */
+    requestAnimationFrame(() => later || watch());
     q('#fail').hidden = true;
     if (!window.ART) {
       LL.fail();

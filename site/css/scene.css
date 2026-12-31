@@ -926,6 +926,7 @@ svg text {
   }
 }
 .season {
+  will-change: transform; /* its own layer, so its soft shadows aren't painted again on every frame of a drag */
   position: absolute;
   left: var(--px);
   top: 118px;
