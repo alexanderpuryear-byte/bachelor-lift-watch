@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="site/css/replay.css">
   <link rel="stylesheet" href="site/css/sections.css">
   <link rel="stylesheet" href="site/css/ledger.css">
+  <link rel="stylesheet" href="site/css/open.css">
   <script>/* ask for the two small lists before anything else is parsed */
   document.documentElement.className='js';window.LL_EARLY={};for(const f of['index','lifts']){(LL_EARLY[f]=fetch('data/'+f+'.json?t='+Math.floor(Date.now()/3e5))).catch(()=>{})}</script>
   <script type="application/ld+json">
@@ -45,19 +46,34 @@
 <a class="skip" href="#s-lifts" data-jump="s-lifts">Skip to the lift list</a>
 <div id="fresh" role="status" hidden><span></span> <button>Try again</button></div>
 <div id="page">
-<header class="top">
-  <a href="./" data-home aria-label="The Lift Ledger, home"><img src="site/img/logo.svg" alt="" class="logo" width="178" height="50"></a>
-  <nav aria-label="Main"><a href="./" data-home aria-current="page">The Mountain</a><a href="methodology/">How It Works</a></nav>
-</header>
+<div class="topw"><header class="top">
+  <a href="./" data-home aria-label="The Lift Ledger, back to the top"><img src="site/img/logo.svg" alt="" class="logo" width="178" height="50"></a>
+  <nav aria-label="Main"><a href="methodology/">How It Works <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M2 12L12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+</header></div>
 <main id="home">
-  <section class="scene" aria-label="Mt. Bachelor and the season so far">
+<div class="stage">
+  <section class="intro" aria-label="The season so far">
+    <p class="place">Mt. Bachelor</p>
+    <h1><span class="nb">How often did the</span> <span class="nb">lifts <span class="act1">actually<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 9.500C38 4.800 86 3.400 128 5.200C156 6.400 178 6.200 196 3.600C170 8.200 120 8.800 74 9.600"/></svg></span> run?</span></h1>
+    <div class="sum" id="sum1">
+      <a class="fig" href="methodology/"><span class="pt n" id="n1">&nbsp;</span> <span class="pt l" id="l1">Season Lift Score</span></a>
+      <button class="fig" data-season><span class="pt n" id="n2">&nbsp;</span> <span class="pt l" id="l2">Days open</span></button>
+      <i class="dv" aria-hidden="true"></i>
+    </div>
+    <p class="none1"></p>
+    <div class="fail" id="fail" role="alert" hidden><p class="k">The ledger didn’t load.</p><p>The record is fine. The connection probably isn’t.</p><button class="add" id="retry"><span>Try again</span></button></div>
+    <div class="ropeway" aria-hidden="true"><svg><path/></svg><div class="go"><div class="drift"><div class="seat">
+      <svg viewBox="0 0 220 330"><path class="grip" d="M95 6h30"/><path d="M110 8v26q0 10-6 14t-6 14v12"/><path d="M22 268L41 92q2-16 16-16h106q14 0 16 16l19 176"/><path class="thin" d="M36 196H184M33 222H187"/><rect x="17" y="262" width="186" height="17" rx="8.500"/></svg>
+      <picture class="leg a"><source type="image/avif" srcset="site/img/larry-phone-v1.avif"><img src="site/img/larry-phone-v1.webp" alt="" decoding="async" fetchpriority="low" width="342" height="480"></picture><picture class="leg b"><source type="image/avif" srcset="site/img/larry-phone-v1.avif"><img src="site/img/larry-phone-v1.webp" alt="" decoding="async" fetchpriority="low" width="342" height="480"></picture><picture class="bod"><source type="image/avif" srcset="site/img/larry-phone-v1.avif"><img src="site/img/larry-phone-v1.webp" alt="" decoding="async" fetchpriority="low" width="342" height="480"></picture></div></div></div></div>
+    <button class="down" id="down" aria-label="Go to the mountain and the daily report"><svg viewBox="0 0 34 18" width="34" height="18" aria-hidden="true"><path d="M3 3l14 11L31 3" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </section>
+  <section class="scene" id="mountain" aria-label="The interactive mountain">
    <div class="art" id="back"><picture><source media="(max-width:599px),(max-aspect-ratio:13/16) and (max-width:1130px)" type="image/avif" srcset="site/art/sky-phone-880.avif 880w, site/art/sky-phone-1320.avif 1320w" sizes="112vw"><source type="image/avif" srcset="site/art/sky-desktop-1600.avif 1600w, site/art/sky-desktop-2400.avif 2400w" sizes="(max-aspect-ratio:3/2) 142vh, 100vw"><source media="(max-width:599px),(max-aspect-ratio:13/16) and (max-width:1130px)" type="image/webp" srcset="site/art/sky-phone-880.webp 880w, site/art/sky-phone-1320.webp 1320w" sizes="112vw"><img src="site/art/sky-desktop-1600.webp" srcset="site/art/sky-desktop-1600.webp 1600w, site/art/sky-desktop-2400.webp 2400w" sizes="(max-aspect-ratio:3/2) 142vh, 100vw" alt="" decoding="async" fetchpriority="high"></picture></div>
     <div class="art" id="mid" role="img" aria-label="Mt. Bachelor at dusk, an artist’s view, with its lift lines in their real places"><picture><source media="(max-width:599px),(max-aspect-ratio:13/16) and (max-width:1130px)" type="image/avif" srcset="site/art/mountain-phone-880.avif 880w, site/art/mountain-phone-1320.avif 1320w, site/art/mountain-phone-1760.avif 1760w" sizes="112vw"><source type="image/avif" srcset="site/art/mountain-desktop-1920.avif 1920w, site/art/mountain-desktop-2880.avif 2880w, site/art/mountain-desktop-3840.avif 3840w" sizes="(max-aspect-ratio:3/2) 142vh, 100vw"><source media="(max-width:599px),(max-aspect-ratio:13/16) and (max-width:1130px)" type="image/webp" srcset="site/art/mountain-phone-880.webp 880w, site/art/mountain-phone-1320.webp 1320w, site/art/mountain-phone-1760.webp 1760w" sizes="112vw"><img src="site/art/mountain-desktop-1920.webp" srcset="site/art/mountain-desktop-1920.webp 1920w, site/art/mountain-desktop-2880.webp 2880w, site/art/mountain-desktop-3840.webp 3840w" sizes="(max-aspect-ratio:3/2) 142vh, 100vw" alt="" decoding="async" fetchpriority="high"></picture></div>
-    <div class="veil"></div><div class="dim"></div>
+    <div class="veil"></div><div class="dimw"><div class="dim"></div></div>
  <svg id="lines" aria-hidden="true"></svg>
  <div id="fg"><picture><source media="(max-width:599px),(max-aspect-ratio:13/16) and (max-width:1130px)" type="image/avif" srcset="site/art/snow-phone-880.avif 880w, site/art/snow-phone-1320.avif 1320w" sizes="100vw"><source type="image/avif" srcset="site/art/snow-desktop-1920.avif 1920w, site/art/snow-desktop-2880.avif 2880w, site/art/snow-desktop-3840.avif 3840w" sizes="100vw"><source media="(max-width:599px),(max-aspect-ratio:13/16) and (max-width:1130px)" type="image/webp" srcset="site/art/snow-phone-880.webp 880w, site/art/snow-phone-1320.webp 1320w" sizes="100vw"><img fetchpriority="low" src="site/art/snow-desktop-1920.webp" srcset="site/art/snow-desktop-1920.webp 1920w, site/art/snow-desktop-2880.webp 2880w, site/art/snow-desktop-3840.webp 3840w" sizes="100vw" alt="" decoding="async"></picture></div><div id="labels"></div>
-    <div class="season"><h1 class="k" id="sk">How often did the lifts actually run?</h1><p class="n" id="sn"></p><div class="c" id="sc"></div></div>
-    <div class="fail" id="fail" role="alert" hidden><p class="k">The ledger didn’t load.</p><p>The record is fine. The connection probably isn’t.</p><button class="add" id="retry"><span>Try again</span></button></div>
+    <div class="season"><h2 class="k" id="sk"></h2><p class="n" id="sn"></p><div class="c" id="sc"></div></div>
     <div class="key" id="key" role="group" aria-label="How to read a lift line"></div>
     <div class="how" id="how"></div>
    <div class="day" id="day"><div class="when"><button data-step="-1" aria-label="Previous open day"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2><button id="dd" aria-haspopup="dialog"><span></span><svg viewBox="0 0 14 9" width="14" height="9" aria-hidden="true"><path d="M1.5 1.5L7 7l5.500-5.500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2><button data-step="1" aria-label="Next open day"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="latest" id="latest"><span></span><svg class="ar" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M1 7h18M13.5 1.5L19 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -75,6 +91,7 @@
    <figure id="larry"><img id="lsh" src="site/img/larry-shadow.svg" alt=""><picture><source media="(max-width:599px)" type="image/avif" srcset="site/img/larry-phone-v1.avif"><source media="(max-width:599px)" srcset="site/img/larry-phone-v1.webp"><source type="image/avif" srcset="site/img/larry-desktop-v1.avif"><img fetchpriority="low" id="lar" src="site/img/larry-desktop-v1.webp" alt="Larry, a yeti with a clipboard, keeps the ledger" width="479" height="660"></picture><img id="lsn" src="site/img/larry-snow-front.svg" alt=""><figcaption></figcaption></figure>
     <p class="pub" id="pub"></p>
   </section>
+  </div>
 
   <section class="s-day" id="s-day" aria-labelledby="d2">
     <div class="wrap">
@@ -108,6 +125,7 @@
     <div class="wrap">
       <h2 id="h-sum">Every day counts the same</h2>
       <p class="lead" id="sum"></p>
+      <p class="lead def1">The Season Lift Score is that average. Each day is the share of scheduled lift time recorded open. Taller lifts count for more.</p>
       <div class="lvb"><button class="pill" id="lev"><span></span></button><p id="lvn" role="status"></p></div>
       <div id="avg" role="img"></div>
       <dl class="trio" id="trio"></dl>
@@ -153,6 +171,7 @@
 <script src="site/js/data.js" defer></script>
 <script src="site/js/terrain.js" defer></script>
 <script src="site/js/mountain.js" defer></script>
+<script src="site/js/open.js" defer></script>
 <script src="site/js/ride.js" defer></script>
 <script src="site/js/calendar.js" defer></script>
 <script src="site/js/math.js" defer></script>

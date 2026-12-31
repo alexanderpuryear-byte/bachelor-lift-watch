@@ -26,16 +26,21 @@
   /* ---------- the words */
   const seasonWords = (l, r) => {
     const n = LL.days.length,
-      compact = (LL.G?.sm && phone) || (innerWidth >= 900 && innerWidth < 1280);
+      compact = phone || (innerWidth >= 900 && innerWidth < 1280);
     if (l) {
       const ran = LL.missing.length ? '' : LL.ranText(r);
       return `${compact ? (ran ? ran.replace(' open', '').replace(' this season', '') + '. ' : '') : ran ? ran + '.<br>' : ''}${LL.ft(l.vertical)} feet. <button class="lk" data-share>${LL.shareWord()}</button>`;
     }
-    if (LL.season == null) return '';
-    const def = compact
-      ? `Share of scheduled time open.${innerWidth < 360 ? '' : ' Taller lifts count more.'}`
-      : 'The share of scheduled lift time recorded open. Taller lifts count for more.';
-    return `<b class="lb">Mt. Bachelor Season Lift Score</b><span class="def">${def}</span><span class="fx"><button class="lk open" data-season aria-label="${LL.openDays(n)}. See how each day counts"><b>${n}</b> ${n === 1 ? 'day' : 'days'} open</button><a class="lk" href="methodology/">How it works</a></span>`;
+    return '';
+  };
+  /* the season's two numbers. once on the page, large in the sky and small over the mountain */
+  const seasonTwo = () => {
+    const n = LL.days.length;
+    LL.html(q('#n1'), LL.season == null ? '<small>No total</small>' : LL.pc(LL.season));
+    LL.txt(q('#n2'), String(n));
+    LL.txt(q('#l2'), n === 1 ? 'Day open' : 'Days open');
+    LL.attr(q('#l1').parentNode, 'aria-label', LL.season == null ? 'Season Lift Score, no total yet. How it works' : `Season Lift Score, ${LL.p(LL.season)} percent. How it works`);
+    LL.attr(q('#l2').parentNode, 'aria-label', `${LL.openDays(n)}. See how each day counts`);
   };
   function text() {
     const d = LL.day(),
@@ -60,7 +65,8 @@
     const t = LL.titleOf();
     if (title !== t) document.title = title = t;
     if (!replay) {
-      set('#sk', id ? `${l.name}, this season` : 'How often did the lifts actually run?');
+      set('#sk', id ? `${l.name}, this season` : 'This season');
+      seasonTwo();
       LL.html(q('#sn'), LL.season == null || (id && r.pct == null) ? '<small>No total</small>' : LL.pc(id ? r.pct : LL.season));
       LL.html(q('#sc'), seasonWords(l, r));
     }
@@ -182,7 +188,7 @@
     if (S.day && !LL.byDate[S.day]) S.day = null;
     if (S.lift && !LL.L[S.lift]) S.lift = null;
     if (fresh) {
-      if (seen && S.view === 'mountain' && y < innerHeight / 2) LL.toast(`${LL.fmt(LL.latest.date, 'md')} is in the ledger.`);
+      if (seen && S.view === 'mountain' && y < LL.atMountain() + innerHeight / 2) LL.toast(`${LL.fmt(LL.latest.date, 'md')} is in the ledger.`);
       else if (LL.byDate[old]) {
         if (seen) S.day = old;
         news = LL.latest.date;
@@ -201,7 +207,7 @@
     if (e) e.scrollIntoView({ behavior: behave() });
     else scrollTo({ top: 0, behavior: behave() });
   };
-  const top = () => scene.scrollIntoView({ behavior: behave() });
+  const top = () => LL.toMountain();
   document.addEventListener('click', (e) => {
     const t = e.target.closest('a,button');
     if (!t || t.disabled) return;
@@ -249,7 +255,7 @@
     else if (
       (e.key === 'ArrowLeft' || e.key === 'ArrowRight') &&
       document.activeElement === B &&
-      scrollY < innerHeight / 2 &&
+      scrollY < LL.atMountain() + innerHeight / 2 &&
       S.view !== 'replay'
     ) {
       e.preventDefault();
@@ -263,6 +269,7 @@
     LL.geo();
     if (!LL.latest) return;
     text();
+    LL.openGeo(LL.G);
     LL.drawRide();
     LL.morph(target(), true);
     if (later) return;
@@ -342,7 +349,10 @@
       LL.jump('s-sum');
       if (!LL.levelled()) setTimeout(() => LL.levelTo(true), S.reduced ? 0 : 650);
     }
-    if (k.route && S.view !== 'season') scrollTo(0, 0);
+    if (k.route && S.view !== 'season') {
+      if (S.view === 'mountain' && !S.day && !S.lift) scrollTo(0, 0);
+      else LL.toMountain(true);
+    } else if (k.view && (S.view === 'score' || S.view === 'replay')) LL.toMountain();
     LL.larry(false, k.scrub);
     if (k.scrub) return;
     if (S.notice) {
@@ -368,12 +378,12 @@
 
   /* ---------- the start, and the two ways it can have nothing to show */
   const KEY = (n) =>
-    `<svg viewBox="-8 -14 150 96" width="150" height="96" role="img" aria-label="Each line runs from opening at the bottom to closing at the top"><text x="14" y="76">Opening</text><text x="90" y="8">Closing</text><path d="M12 56L80 12" class="case"/><path d="M12 56L27 46.3" class="s expected"/><path d="M29.5 44.7L50 31.4" class="s open"/><path d="M52.5 29.8L63 23" class="s hold"/><path d="M65.5 21.4L80 12" class="s closed"/><circle cx="12" cy="56" r="3.4" class="end"/><circle cx="80" cy="12" r="3.4" class="end"/></svg><ul>${LL.ST.slice(
+    `<ul>${LL.ST.slice(
       0,
       n,
     )
       .map(([k, t]) => `<li>${LL.icon(k)}${t}</li>`)
-      .join('')}</ul>`;
+      .join('')}</ul><p>Bottom of a line is opening. Top is closing.</p>`;
   function start() {
     B.classList.remove('loading');
     /* nothing further down is fetched until the page has its full length */
@@ -387,9 +397,9 @@
       S.load = 'empty';
       B.className = 'empty';
       LL.geo();
-      set('#sk', 'Mt. Bachelor Season Lift Score');
-      LL.html(q('#sn'), '<small>No score yet</small>');
-      LL.html(q('#sc'), 'No open day in the record. The ledger starts with the first day a public lift runs, at 5 PM Pacific.');
+      LL.html(q('#n1'), '');
+      LL.html(q('.none1') || q('#sc'), 'No open day in the record. The ledger starts with the first day a public lift runs, at 5 PM Pacific.');
+      LL.openGeo(LL.G);
       return;
     }
     S.load = LL.missing.length ? 'partial' : 'ready';
@@ -409,11 +419,14 @@
       requestAnimationFrame(() => setTimeout(rest));
     }
     all();
+    LL.openGeo(LL.G);
     if (S.view === 'season') {
       LL.levelTo(true, true);
       requestAnimationFrame(() => LL.jump('s-sum'));
     }
+    /* a link to a day, a lift or a view opens on the mountain. a plain visit opens on the sky */
     if (section) requestAnimationFrame(() => LL.jump(section));
+    else if ((S.day || S.lift || S.view === 'score' || S.view === 'replay') && scrollY < 2) LL.toMountain(true);
     if (S.notice) {
       LL.toast(S.notice);
       S.notice = '';

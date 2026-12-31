@@ -6,7 +6,7 @@
     svg = q('#lines'),
     B = document.body;
   let W, H, mob, tall, ART0, G;
-  const V = (LL.V = { p: 0, target: 0 });
+  const V = (LL.V = { p: 0, target: 0, r: 1 });
   /* where the words under the mountain begin. short laptop screens get a lower, tighter ledger */
   const G0 = () => H - (mob ? 278 : H < 840 ? 256 : 304);
   /* readers who enlarge only the text get the picture first and the words under it, so nothing lands on anything */
@@ -42,7 +42,7 @@
       w0 = tall ? W * (W > 600 || sm ? 1 : 1.13) : Math.max(W, Math.min(H * 1.42, mob ? 1e4 : W / 0.9)); /* a squarish window crops the painting, but never the foot of a lift */
     let w = w0,
       h = (w * ART0.h) / ART0.w;
-    const peak = tall ? (sm ? 190 : W > 600 ? Math.min(270, 270 - (1024 - H) * 0.6) : Math.min(252, H * 0.29)) : H * 0.215;
+    const peak = tall ? (sm ? 168 : W > 600 ? Math.min(232, 232 - (1024 - H) * 0.5) : clamp(H * 0.24, 172, 214)) : H * 0.215;
     let oy = Math.min(0, peak - pk * h);
     if (!tall) oy = Math.min(oy, G0() - (mob ? 32 : 48) - Math.max(...ART0.lifts.northwest.map((p) => p[1])) * h);
     const floor = H * 0.8;
@@ -63,7 +63,7 @@
     /* a lift with no place on the map yet waits off the edge. it still counts, and still joins the math */ for (const k in ART0.lifts)
       map[k] = ART0.lifts[k].map((p) => [ox + p[0] * w, oy + p[1] * h]);
     paint();
-    G = LL.G = { n, map, sm, W, H, mob, tall };
+    G = LL.G = { n, map, sm, W, H, mob, tall, big, summit: oy + pk * h, g0: G0(), art: { ox, oy, w, h } };
     for (const [i, b] of [
       ['back', 14],
       ['mid', 0],
@@ -92,6 +92,7 @@
     (LL.lifts || []).forEach((l, i) => (G.stand[l.id] = { x: S.x0 + ((S.x1 - S.x0) * (i + 0.5)) / N, y: S.base, h: l.vertical * S.k }));
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.style.setProperty('--ho', W < 600 ? 0 : 1);
+    LL.openGeo?.(G);
     return G;
   };
 
@@ -192,35 +193,38 @@
         a += w;
       }
       a = 0;
-      const { lim, chk, cur } = R ? R.lifts[l.id] : { lim: 1, chk: 0, cur: null };
+      const { lim: lim0, chk, cur } = R ? R.lifts[l.id] : { lim: 1, chk: 0, cur: null },
+        /* scrolling into the mountain draws each line from its bottom station up, one just after another */
+        seen = V.r >= 1 ? 1 : E.inout(clamp(V.r * 1.5 - (0.5 * i) / Math.max(1, LL.lifts.length - 1))),
+        lim = Math.min(lim0, seen);
       for (const [k, w] of d.segs[l.id]) {
         const u = lerp(a, to[k], r),
           v = Math.min(1, u + w);
         to[k] += w;
         a += w;
-        const x = R ? Math.min(v, lim) : v;
+        const x = Math.min(v, lim);
         if (x <= u) continue;
         const g0 = u > 0.004 ? gap : 0,
           g1 = v < 0.996 ? gap : 0;
         if (x - u > g0 + g1) ds[k] = (ds[k] || '') + LL.path(LL.sub(P, u + g0, x - g1, C));
         if (!big[k] || w > big[k][1]) big[k] = [lerp(u, v, r > 0.5 ? 0.5 : i % 2 ? 0.4 : 0.6), w];
       }
-      const full = LL.path(P),
-        hv = ART0.hid[l.id];
+      const full = seen >= 1 ? LL.path(P) : seen > 0 ? LL.path(LL.sub(P, 0, seen, C)) : '',
+        hv = seen >= 1 && ART0.hid[l.id];
       LL.attr(o.hid, 'd', hv && t < 0.02 && !blank ? LL.path(LL.sub(P, 0.012, hv, C)) : '');
       LL.attr(o.hit, 'd', full);
       LL.attr(o.case, 'd', full);
       for (const [k] of LL.ST) LL.attr(o.s[k], 'd', blank ? '' : ds[k] || '');
       /* the evening light comes with them: a warm edge on the side that faced the sunset */
-      const lit = t > 0.02 ? 1 : 0;
+      const lit = t > 0.02 && seen >= 1 ? 1 : 0;
       LL.attr(o.lit, 'd', lit ? LL.path(P.map((q) => [q[0] + (W < 600 ? 8.6 : 11.2) * t, q[1]])) : '');
       if (lit) o.lit.style.opacity = (0.75 * clamp(t * 1.5) * (1 - 0.45 * clamp(p - 1))).toFixed(2);
       LL.attr(o.car, 'd', R && lim > chk + 0.004 ? LL.path(LL.sub(P, chk, lim, C)) : '');
-      const still = (p < 0.02 || p === 1 || p >= 2) && !blank;
+      const still = (p < 0.02 || p === 1 || p >= 2) && !blank && seen >= 1;
       for (const k in GL) {
         let at = null;
         if (R) {
-          if (cur === k) at = LL.at(P, lim, C);
+          if (cur === k && seen >= 1) at = LL.at(P, lim, C);
         } else {
           const b = big[k];
           if (k !== 'open' && still && b && b[1] * len > (tall ? 46 : 40)) at = LL.at(P, b[0], C);
@@ -239,7 +243,7 @@
       ]) {
         LL.attr(c, 'cx', q[0].toFixed(1));
         LL.attr(c, 'cy', q[1].toFixed(1));
-        LL.attr(c, 'r', tall && W < 600 ? 2.8 : 3.6);
+        LL.attr(c, 'r', (c === o.b ? seen > 0 : seen >= 1) ? (tall && W < 600 ? 2.8 : 3.6) : 0);
       }
       LL.attr(
         o.vs,
