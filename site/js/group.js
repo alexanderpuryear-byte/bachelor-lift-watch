@@ -2,6 +2,7 @@
 (() => {
   const LL = window.LL,
     q = LL.$;
+  const PAGE = 9;
   let all = null,
     asked = false;
   const get = async () => {
@@ -55,7 +56,26 @@
     more.open = false;
     const n = rest.length;
     more.firstElementChild.textContent = lead ? `Larry wrote down ${n === 1 ? 'one' : n} more` : `Larry wrote down ${n === 1 ? 'one' : n}`;
-    more.lastElementChild.replaceChildren(...rest.map(one));
+    /* nine at a time. a loud day has more than forty, and nobody asked for a wall */
+    const list = document.createElement('div'),
+      next = document.createElement('button');
+    list.className = 'said9';
+    next.className = 'nx9';
+    const turn = () => {
+      const from = list.children.length;
+      list.append(...rest.slice(from, from + PAGE).map(one));
+      const left = n - list.children.length;
+      next.hidden = !left;
+      next.textContent = left > PAGE ? `${LL.Num(PAGE)} more. ${left} to go` : left === 1 ? 'The last one' : `The last ${LL.num(left)}`;
+      if (from) {
+        const at = list.children[from];
+        at.tabIndex = -1;
+        at.focus({ preventScroll: true });
+      }
+    };
+    next.onclick = turn;
+    turn();
+    more.lastElementChild.replaceChildren(list, next);
   };
   /* the whole page of them needs the whole width */
   q('#gmore').addEventListener('toggle', (e) => q('#group').parentNode.classList.toggle('all', e.target.open));

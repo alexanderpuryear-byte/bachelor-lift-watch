@@ -167,7 +167,9 @@ body {
   height: 100svh;
   min-height: 720px;
   max-height: 1240px;
+  /* clip, not only hidden: a hidden box can still be scrolled by focus or find in page, and nothing scrolls it back */
   overflow: hidden;
+  overflow: clip;
   background: #0b0838;
 }
 .art {
@@ -924,6 +926,7 @@ svg text {
   }
 }
 .season {
+  will-change: transform; /* its own layer, so its soft shadows aren't painted again on every frame of a drag */
   position: absolute;
   left: var(--px);
   top: 118px;
@@ -1692,10 +1695,11 @@ body.loading .lk {
 .piece.off {
   opacity: 0.55;
 }
+/* the other day in a comparison: a solid white line. dashes are kept for the season average, here and on the timeline */
 .vs {
   stroke: #fff;
-  stroke-width: 2.6;
-  stroke-dasharray: 5 4;
+  stroke-width: 4;
+  stroke-linecap: round;
   fill: none;
 }
 .v-score .lead,
@@ -2468,5 +2472,15 @@ body.loading #lines {
 @media (min-width: 900px) and (max-width: 1279px) {
   body:not(.big) .latest {
     translate: 0 -8px;
+  }
+}
+/* four figures in a narrow column */
+.tag.sta.ft b {
+  font-size: 13px;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 359px) {
+  .tag.sta.ft b {
+    font-size: 11.25px;
   }
 }

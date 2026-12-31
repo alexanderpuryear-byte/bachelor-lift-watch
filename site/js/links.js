@@ -4,7 +4,7 @@
   const LL = window.LL,
     VIEWS = ['score', 'replay', 'season'];
   /* addresses the first version of the site used */
-  const OLD = { top: '', days: '', lifts: 's-lifts', larry: 's-larry', instagram: 's-larry', talk: 's-day' };
+  const OLD = { top: '', days: '', lifts: 's-lifts', larry: 's-larry', instagram: 's-ig', talk: 's-day' };
   const PAGE = { how: 'methodology/', math: 'methodology/', notes: 'methodology/#limits' };
 
   LL.slug = (s = LL.s, pin) =>
@@ -15,7 +15,7 @@
     const o = { day: null, lift: null, view: 'mountain', vs: null, notice: '' };
     if (!r) return o;
     if (PAGE[r]) return { ...o, leave: PAGE[r] };
-    if (r in OLD || /^s-(day|lifts|sum|larry)$/.test(r)) return { ...o, section: OLD[r] ?? r };
+    if (r in OLD || /^s-(day|lifts|sum|ig|larry)$/.test(r)) return { ...o, section: OLD[r] ?? r };
     const m = /^(\d{4}-\d{2}-\d{2})(?:-|$)/.exec(r);
     if (m) {
       r = r.slice(m[0].length);

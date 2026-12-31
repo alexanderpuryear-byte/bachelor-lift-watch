@@ -105,7 +105,8 @@
     if (!l) return;
     run.style.setProperty('--f', v + '%');
     LL.txt(q('#tp'), v + '%');
-    LL.attr(run, 'aria-valuetext', `${v}% of the day`);
+    LL.attr(run, 'aria-label', `${l.name} operating time as a percentage of scheduled hours`);
+    LL.attr(run, 'aria-valuetext', `${v}% of the scheduled day, ${LL.p(l.w * v)} points`);
     LL.html(
       q('#tr'),
       `<span>${LL.p(l.w * 100)}% <i>of the vertical</i></span><span>× ${v}% <i>of the day</i></span><span class="is">= ${LL.p(l.w * v)} <i>points</i></span>`,
@@ -134,7 +135,7 @@
         y -= h;
         s += `<rect class="b ${st}" x="${(x - bw / 2).toFixed(1)}" y="${(y + 0.6).toFixed(1)}" width="${bw}" height="${Math.max(0.5, h - 1.2).toFixed(1)}"/>`;
       }
-      s += `<text class="pt" x="${x.toFixed(1)}" y="${base + (small ? 18 : 22)}" text-anchor="middle">${d.pts[l.id] ? LL.p(d.pts[l.id]) : '0'}</text>`;
+      s += `<text class="pt${small ? ' s' : ''}" x="${x.toFixed(1)}" y="${base + (small ? 18 : 22)}" text-anchor="middle">${d.pts[l.id] ? LL.p(d.pts[l.id]) : '0'}</text>`;
       if (!small) s += `<text class="nm" x="${x.toFixed(1)}" y="${base + 42}" text-anchor="middle">${LL.esc(l.name)}</text>`;
     });
     /* the same green, stacked against everything that could have been green */
@@ -148,7 +149,7 @@
       t -= h;
       s += `<rect class="b open" x="${tx}" y="${(t + 0.6).toFixed(1)}" width="${tw}" height="${Math.max(0.5, h - 1.2).toFixed(1)}"/>`;
     }
-    s += `<text class="tt" x="${tx + tw / 2}" y="${base + (small ? 20 : 26)}" text-anchor="middle">${LL.p(d.pct)}%</text>`;
+    s += `<text class="tt${small ? ' s' : ''}" x="${tx + tw / 2}" y="${base + (small ? 20 : 26)}" text-anchor="middle">${LL.p(d.pct)}%</text>`;
     return `<figure><figcaption><b>${LL.fmt(d.date, 'md')}</b> ${LL.ranOf(d)}</figcaption>${svg(W, H, s, `${LL.dayText(d)} Points by lift: ${LL.lifts.map((l) => l.name + ' ' + LL.p(d.pts[l.id])).join(', ')}.`)}</figure>`;
   };
   let both = false;
@@ -165,7 +166,7 @@
             `<optgroup label="${LL.fmt(m.k + '-01', 'm')}">${LL.days
               .slice(m.i0, m.i1)
               .reverse()
-              .map((x) => `<option value="${x.date}">${LL.fmt(x.date)}</option>`)
+              .map((x) => `<option value="${x.date}">${LL.fmt(x.date, innerWidth < 360 ? 'short' : 'long')}</option>`)
               .join('')}</optgroup>`,
         )
         .reverse()

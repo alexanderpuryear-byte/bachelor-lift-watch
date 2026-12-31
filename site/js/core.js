@@ -238,16 +238,26 @@
   };
 
   /* ---------- speaking. one quiet announcement after things settle, never one per day passed */
-  let sayTimer;
-  LL.say = (s, ms = LL.M.quiet) => {
+  let sayTimer, sayFrame;
+  const unsay = () => {
     clearTimeout(sayTimer);
+    cancelAnimationFrame(sayFrame);
+  };
+  LL.say = (s, ms = LL.M.quiet) => {
+    unsay();
     sayTimer = setTimeout(() => {
       const e = LL.$('#say');
       e.textContent = '';
-      requestAnimationFrame(() => {
+      /* a function is read at the moment of speaking, so it can only describe what is on screen then */
+      sayFrame = requestAnimationFrame(() => {
         e.textContent = typeof s === 'function' ? s() : s;
       });
     }, ms);
+  };
+  /* drop whatever is waiting, and clear what was said, when its subject has left the screen */
+  LL.hush = () => {
+    unsay();
+    LL.$('#say').textContent = '';
   };
   LL.toast = (s) => {
     const t = LL.$('#toast');

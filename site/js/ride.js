@@ -127,7 +127,7 @@
     T.hint = null;
     if (!LL.mem.get('rode') && !T.rode && n > 1) {
       T.hint = el('text', { class: 'hint', y: CY + 28 }, s);
-      T.hint.textContent = innerWidth < 1280 ? 'Drag the chair' : 'Drag the chair through the season';
+      T.hint.textContent = innerWidth < 1280 ? 'Drag the chair' : 'Drag the chair. Pick any lift';
     }
     over();
     P = null;
@@ -328,7 +328,7 @@
       rode();
       LL.go({}, 'push');
       LL.emit({ settled: 1 });
-    }
+    } else LL.larry();
   };
   let D0 = null;
   box.addEventListener('pointerdown', (e) => {
@@ -479,11 +479,12 @@
     } else far(e, 'push');
   });
   ov.addEventListener('pointercancel', () => {
-    if (O0?.on) {
+    const o = O0;
+    O0 = null;
+    LL.s.ui = 'idle';
+    if (o?.on) {
       LL.go({}, 'push');
       LL.emit({ settled: 1 });
     }
-    O0 = null;
-    LL.s.ui = 'idle';
   });
 })();

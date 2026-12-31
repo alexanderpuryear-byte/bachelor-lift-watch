@@ -77,7 +77,7 @@
       q('#rk'),
       LL.season == null
         ? 'The ranking needs every day. It comes back when they have all loaded.'
-        : `Share of scheduled time open, ${LL.label}. Pick a lift to follow it.`,
+        : 'Ranked by how often each lift ran during its scheduled hours. Height only breaks a tie. Pick a lift to see its season.',
     );
     if (box._rec !== LL.rec || box._gap !== LL.missing.length) {
       box._rec = LL.rec;

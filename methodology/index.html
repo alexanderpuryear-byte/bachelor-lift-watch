@@ -44,22 +44,17 @@
 <div class="cover">
   <div class="in-cover">
     <h1>How the score works.</h1>
-    <p>The question is pretty simple. How much of the time that the lifts could have been running were they actually running?</p>
+    <p>The question is pretty simple. How often did the lifts actually run?</p>
   </div>
 </div>
 <main class="book">
-  <ol class="short" aria-label="The short version">
-    <li><a href="#how-much">Taller lifts count for more.</a></li>
-    <li><a href="#status">Only time recorded as open counts.</a></li>
-    <li><a href="#season">Every open day counts the same.</a></li>
-  </ol>
-
   <section id="why" aria-labelledby="h-why"><span id="measures"></span>
     <div class="side by">
       <div>
         <h2 id="h-why">There is, however, one small complication.</h2>
         <p>Rainbow gives you <span data-fill="ft:rainbow"></span> feet of vertical per ride. Northwest gives you <span data-fill="ft:northwest"></span>. Giving those two lifts the same weight didn’t make a whole lot of sense to me.</p>
         <p class="strong">So taller lifts count for more.</p>
+        <p>Every open day counts equally. The rest is arithmetic.</p>
       </div>
       <figure id="pair"></figure>
     </div>
@@ -101,8 +96,8 @@
       </div>
       <div class="try" id="try" role="group" aria-labelledby="h-try">
         <h4 id="h-try">Try it</h4>
-        <p><label for="tl1">If</label> <select id="tl1" aria-label="Lift"></select> <label for="ts">were open for <output id="tp" for="ts"></output> of its scheduled day</label></p>
-        <input type="range" id="ts" min="0" max="100" step="5" value="50">
+        <p>If <select id="tl1" aria-label="Lift"></select> were open for <output id="tp" for="ts tl1"></output> of its scheduled day</p>
+        <input type="range" id="ts" aria-label="Operating time as a percentage of scheduled hours" min="0" max="100" step="5" value="50">
         <p id="tr" aria-live="polite"></p>
       </div>
     </div>
@@ -134,7 +129,7 @@
         <div id="avg" role="img"></div>
         <p class="sum" id="divide"></p>
         <details id="every"><summary>Every day, added up</summary><div></div></details>
-        <p id="trio" hidden></p>
+        <dl id="trio" hidden></dl>
       </div>
     </div>
   </section>
@@ -146,6 +141,7 @@
 
   <section id="limits" aria-labelledby="h-limits">
     <h2 id="h-limits">A few things worth mentioning.</h2>
+    <p>The Lift Ledger measures lift availability. It doesn’t measure accessible terrain, snow quality, lift capacity, wait times or whether you had a good day skiing.</p>
     <p>A low score doesn’t necessarily mean it was a bad day to go skiing. Some of my best days on the mountain have been spent lapping the same chair.</p>
     <p>The score also doesn’t tell you whether a lift should have been open. Wind, snow coverage, avalanche mitigation, maintenance and a long list of other things go into those decisions. I’ll leave those to the people who know what they’re doing.</p>
     <p>Every tracked lift is included from opening day, even the ones that typically open later in the season. Northwest and Summit alone account for <span data-fill="pair-share"></span> of the score, so that makes a pretty big difference early in the winter.</p>
@@ -161,7 +157,7 @@
   </section>
   <p class="home"><a class="go" href="../" data-back><span>Back to The Mountain</span> <svg class="ar" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M1 7h18M13.5 1.5L19 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </main>
-<footer id="s-larry" class="snowy"><span id="who"></span>
+<footer id="s-larry"><span id="who"></span>
   <div class="horizon" aria-hidden="true"></div>
   <div class="wrap">
     <picture><source type="image/avif" srcset="../site/img/larry-apres.avif"><img loading="lazy" width="270" height="252" src="../site/img/larry-apres.webp" alt="Larry the yeti in a deck chair with a mug"></picture>
