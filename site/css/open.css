@@ -261,61 +261,36 @@ body.loading .sum {
   transform: translate(calc(var(--cx) * 0.735), calc(var(--cy) * 0.735));
 }
 .seat {
-  --w: 100px;
+  /* the clamp on the cable sits at 36.94% across the drawing and 1.87% down */
+  --w: 112px;
   position: absolute;
   width: var(--w);
-  aspect-ratio: 220/330;
-  left: calc(var(--w) / -2);
-  top: calc(var(--w) * -0.028);
-  transform-origin: 50% 2%;
-}
-.seat > * {
-  position: absolute;
+  aspect-ratio: 1570/2140;
+  left: calc(var(--w) * -0.3694);
+  top: calc(var(--w) * -0.0255);
+  transform-origin: 36.94% 1.87%;
 }
 .seat > svg {
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 6.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.seat > svg * {
-  opacity: 1;
-  stroke-opacity: 1;
-}
-.seat .grip {
-  stroke-width: 11;
-}
-.seat .thin {
-  stroke-width: 4;
-}
-.seat rect {
-  fill: #2a2390;
 }
 .seat picture {
-  width: 64%;
-  left: 19%;
-  top: 30%;
+  position: absolute;
+  left: 5.732%;
+  top: 21.963%;
+  width: 72.994%;
 }
 .seat img {
+  display: block;
   width: 100%;
   height: auto;
 }
-.seat .bod {
-  clip-path: polygon(0 0, 100% 0, 100% 86%, 74% 86%, 70% 81.5%, 50% 82%, 22% 81.5%, 16% 78%, 0 78%);
-}
 .seat .leg {
-  transform-origin: 36% 78%;
-  clip-path: polygon(0 78%, 48.2% 78%, 48.2% 100%, 0 100%);
-  translate: 0 3%;
-}
-.seat .leg.b {
-  transform-origin: 62% 78%;
-  clip-path: polygon(48.2% 78%, 100% 78%, 100% 100%, 48.2% 100%);
+  transform-box: fill-box;
+  transform-origin: 52% 0;
 }
 
 /* ---------- the way down */
@@ -738,12 +713,12 @@ body.loading .sum {
     right: var(--px) !important;
   }
   .seat {
-    --w: clamp(72px, 11svh, 112px);
+    --w: clamp(80px, 12svh, 124px);
   }
 }
 @media (max-width: 599px) and (max-height: 700px) {
   .seat {
-    --w: 80px;
+    --w: 88px;
   }
 }
 
@@ -850,7 +825,7 @@ body.loading .sum {
     margin-top: clamp(4px, 1svh, 12px);
   }
   .seat {
-    --w: clamp(92px, 12.5svh, 140px);
+    --w: clamp(102px, 14svh, 156px);
   }
   .down {
     bottom: 18px;
