@@ -1,6 +1,6 @@
 """Reads one "Facebook group update" email body and writes its quotes into data/quotes.json.
 
-Usage: python3 scripts/quotes.py YYYY-MM-DD email-body.txt [--tag "Full Name" ...]
+Usage: python3 scripts/quotes.py YYYY-MM-DD email-body.txt [--tag "Full Name" ...] [--skip "Full Name" ...]
 
 YYYY-MM-DD is the date in the email's subject. Since Dec 16 the email has two sections:
   Previous day — YYYY-MM-DD (after 4:00pm PT)    comments made after the last email
@@ -18,6 +18,8 @@ Names are not kept. Facebook puts the name of the person being answered at the s
 that name is dropped when it belongs to anyone who wrote an entry in the email or is given with
 --tag. A reply that still seems to start with a name is printed as CHECK. An age-only entry keeps its kind (Post, Comment, Reply) but no clock time,
 because the age only places it within the hour.
+Entries written by a --skip name are left out. The section is for what other people say, so the
+daily run skips the accounts behind this site. Always pass them, on reruns too.
 A section that says no posts were found writes nothing new for that day.
 """
 import argparse, datetime, json, re
@@ -42,7 +44,12 @@ def untag(text, names):
     return text
 
 
-def parse(body, date, names=()):
+def author(head):
+    """The name an entry line starts with."""
+    return head.split(' — ')[0].strip()
+
+
+def parse(body, date, names=(), skip=()):
     """Quotes in one section's text. date is the section's day."""
     heads = list(HEAD.finditer(body))
     loose = len(ANY_HEAD.findall(body))
@@ -57,6 +64,9 @@ def parse(body, date, names=()):
         dated = m.group(1) or m.group(5)
         if dated and dated != date:
             raise SystemExit('Entry dated ' + dated + ' in the section for ' + date)
+        if author(m.group(0)).casefold() in {n.strip().casefold() for n in skip}:
+            print(date, 'skipped one', m.group(6).lower(), 'from a --skip name')
+            continue
         if m.group(1):
             h, mm, ap = int(m.group(2)), m.group(3), m.group(4).upper()
             label = f'{m.group(6)}, {h}:{mm} {ap}'
@@ -73,12 +83,12 @@ def parse(body, date, names=()):
     return out
 
 
-def sections(body, date, tags=()):
+def sections(body, date, tags=(), skip=()):
     """[(kind, day, quotes)] for the email dated date."""
-    names = {m.group(0).split(' — ')[0].strip() for m in HEAD.finditer(body)} | set(tags)
+    names = {author(m.group(0)) for m in HEAD.finditer(body)} | set(tags) | set(skip)
     marks = list(SECTION.finditer(body))
     if not marks:
-        return [('Current', date, parse(body, date, names))]
+        return [('Current', date, parse(body, date, names, skip))]
     if body[:marks[0].start()].strip():
         raise SystemExit('Text before the first section line. Check the email format.')
     prev = (datetime.date.fromisoformat(date) - datetime.timedelta(days=1)).isoformat()
@@ -92,7 +102,7 @@ def sections(body, date, tags=()):
         if day != want[kind]:
             raise SystemExit(kind + ' day section is dated ' + day + ', expected ' + want[kind])
         end = marks[i + 1].start() if i + 1 < len(marks) else len(body)
-        out.append((kind, day, parse(body[m.end():end], day, names)))
+        out.append((kind, day, parse(body[m.end():end], day, names, skip)))
     if 'Current' not in seen:
         raise SystemExit('No current day section.')
     return out
@@ -103,12 +113,13 @@ def main():
     ap.add_argument('date')
     ap.add_argument('path')
     ap.add_argument('--tag', action='append', default=[], help='a tagged name to drop from the start of replies')
+    ap.add_argument('--skip', action='append', default=[], help='an author whose entries are left out')
     args = ap.parse_args()
     date, path = args.date, args.path
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
         raise SystemExit('Date must be YYYY-MM-DD')
     body = open(path, encoding='utf-8').read().replace('\r\n', '\n')
-    parts = sections(body, date, args.tag)
+    parts = sections(body, date, args.tag, args.skip)
     try:
         data = json.load(open('data/quotes.json', encoding='utf-8'))
     except FileNotFoundError:
